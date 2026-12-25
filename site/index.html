@@ -74,15 +74,7 @@
         <span id="highlight-status" class="highlight-status" role="status"></span>
         <div id="highlight-chips" class="chips"></div>
       </form>
-      <div class="plots">
-        <figure class="plot-wrap">
-          <figcaption id="caption-a" class="caption"></figcaption>
-          <svg id="snakeplot" role="img" aria-label="Snake plot of the receptor"></svg>
-        </figure>
-        <figure class="plot-wrap side-only">
-          <figcaption id="caption-b" class="caption"></figcaption>
-          <svg id="snakeplot-b" role="img" aria-label="Snake plot of the comparison receptor"></svg>
-        </figure>
+      <div class="plots" id="plots">
       </div>
       <div id="legend" class="legend"></div>
       <p class="hint">Hover a residue for details. Click it to show it in 3D. Click a grey bead to expand a long loop.</p>
@@ -92,6 +84,7 @@
     <section class="panel viewer-panel" aria-label="3D structure">
       <div class="viewer-head">
         <span id="model-label">AlphaFold model</span>
+        <div id="model-toggles" class="model-toggles" role="group" aria-label="Show or hide proteins in 3D"></div>
         <span id="selection-label" class="selection"></span>
       </div>
       <div id="viewer3d"></div>

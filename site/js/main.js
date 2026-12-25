@@ -3,24 +3,23 @@
 // Tabs along the top hold the open receptors (tabs.js). The address hash says
 // what is showing below them:
 //   (no hash)       the first tab, so the site opens on a receptor
-//   #adrb2_human    one receptor page: snake plot(s) + 3D viewer
+//   #adrb2_human    one receptor page: snake plot + 3D viewer
+//   #adrb2_human+drd2_human   a comparison of 2 to 4 receptors of one class
 //   #all            every receptor, searchable; picking one opens it in a tab
 //
-// View modes on a receptor page
-//   single   one receptor (A)
-//   side     A and a partner B as two plots
-//   overlay  A and B drawn into the same template slots in one plot
-// In both compare modes the 3D viewer shows the two models superposed,
-// A in blue and B in orange.
+// A comparison is drawn in one of two ways:
+//   side     one plot per receptor, in rows of two
+//   overlay  two receptors drawn into the same template slots in one plot
+// In both, the 3D viewer shows the models superposed, one colour per receptor.
 import { createSnakePlot, bounds } from './snakeplot.js';
 import { createViewer3D } from './viewer3d.js';
 import { layoutReceptor } from './layout.js';
-import { PLDDT_BANDS, COMPARE_CLASSES, RECEPTOR_COLORS, CHARGE_CLASSES, TYPE_CLASSES, hydroScale } from './colors.js';
+import { PLDDT_BANDS, COMPARE_CLASSES, COMPARE_LABELS_MANY, CHARGE_CLASSES, TYPE_CLASSES, hydroScale } from './colors.js';
 import { parseSelection, resolveSelection } from './selection.js';
 import { buildSvg, svgToPng, toCsv, saveFile } from './export.js';
 import { motifsForClass } from './motifs.js';
 import { renderIndex } from './index-page.js';
-import { createTabs } from './tabs.js';
+import { createTabs, MAX_COMPARE } from './tabs.js';
 
 const hex = c => parseInt(c.slice(1), 16);
 const getJSON = async url => {
@@ -62,20 +61,24 @@ const short = rec => rec.gene || rec.entry_name;
 const view = { mode: 'single', color: 'segment', label: 'aa', motifs: new Set(), custom: [] };   // toolbar choices
 // view.custom: the user's highlight groups, [{id, text, color, tokens}]. They
 // are kept as typed and resolved again for each receptor shown.
-let A = null, B = null, template = null, frame = null;
-let plotA = null, plotB = null, viewer = null;
+// view.mode follows from what is open: 'single' for one receptor, else view.compareAs.
+view.compareAs = 'side';
+let recs = [];               // the receptors on screen: one, or the comparison
+let A = null;                // recs[0]
+let template = null, frame = null;
+let plots = [], viewer = null;   // plots: one per receptor, or a single one in overlay
 
 // Residue of `rec` with the same generic number as residue r (or null).
 const counterpart = (r, rec) => (r && r.generic && rec ? rec.residues.find(x => x.generic === r.generic) || null : null);
-const compareMode = () => view.mode !== 'single';
+const compareMode = () => recs.length > 1;
+const colorOf = rec => tabs.colorOf(rec.entry_name);
 
-// The plot frame: the reference receptor's box, grown to fit A and B. Using
+// The plot frame: the reference receptor's box, grown to fit those on screen. Using
 // the same frame for every receptor keeps residues with the same generic
 // number on the same spot on screen when you move between receptors.
 async function computeFrame() {
   const ref = await loadReceptor(template.reference);
-  const recs = [ref, A, ...(compareMode() ? [B] : [])];
-  return recs.map(rec => bounds(layoutReceptor(rec, template, new Set()), template.membrane_half_px))
+  return [ref, ...recs].map(rec => bounds(layoutReceptor(rec, template, new Set()), template.membrane_half_px))
     .reduce((a, b) => ({ x0: Math.min(a.x0, b.x0), x1: Math.max(a.x1, b.x1),
                          y0: Math.min(a.y0, b.y0), y1: Math.max(a.y1, b.y1) }));
 }
@@ -88,9 +91,10 @@ function tipRow(r, rec, color) {
   return `<div class="row">${dot}<b>${r.aa}${r.seq}</b> <span class="muted">${r.display || 'no generic number'}</span></div>
     <div class="muted">${compareMode() ? short(rec) + ' · ' : ''}${r.segment} · pLDDT ${r.plddt ?? '–'}</div>`;
 }
-function showTip(ra, rb, event) {
-  if (!ra && !rb) { tip.hidden = true; return; }
-  tip.innerHTML = compareMode() ? tipRow(ra, A, RECEPTOR_COLORS.a) + tipRow(rb, B, RECEPTOR_COLORS.b) : tipRow(ra, A);
+// rs: one residue (or null) per receptor on screen, in the order of recs.
+function showTip(rs, event) {
+  if (!rs?.some(Boolean)) { tip.hidden = true; return; }
+  tip.innerHTML = rs.map((r, i) => tipRow(r, recs[i], compareMode() ? colorOf(recs[i]) : null)).join('');
   tip.hidden = false;
   const pad = 14;
   let x = event.clientX + pad, y = event.clientY + pad;
@@ -103,47 +107,66 @@ function showTip(ra, rb, event) {
 // -------------------------------------------------------------- selection
 const selectionLabel = document.getElementById('selection-label');
 
-// Select residue ra of A and/or rb of B everywhere: plots, 3D, label.
-function selectPair(ra, rb, { focus3d = true } = {}) {
-  if (compareMode()) { ra = ra || counterpart(rb, A); rb = rb || counterpart(ra, B); }
+// Fill the gaps: the residue with the same generic number in the other receptors.
+function withCounterparts(rs) {
+  const first = rs.find(Boolean);
+  return recs.map((rec, i) => rs[i] || counterpart(first, rec));
+}
+const targets3D = rs => rs.map((r, index) => ({ index, seq: r?.seq }));
+
+// Select these residues everywhere: plots, 3D, label.
+function select(rs, { focus3d = true } = {}) {
+  rs = withCounterparts(rs);
+  const first = rs.find(Boolean);
+  if (!first) return;
   const fmt = r => (r ? `${r.aa}${r.seq}` : '–');
-  selectionLabel.textContent = compareMode()
-    ? `${short(A)} ${fmt(ra)} · ${short(B)} ${fmt(rb)} · ${(ra || rb).display || (ra || rb).segment}`
-    : ra ? `${fmt(ra)} · ${ra.display || ra.segment}` : '';
-  if (view.mode === 'side') { plotA.select(ra?.seq ?? null); plotB.select(rb?.seq ?? null); }
-  else plotA.select(ra?.seq ?? null, rb?.seq ?? null);
-  if (focus3d) viewer?.focus([{ index: 0, seq: ra?.seq }, { index: 1, seq: rb?.seq }]);
+  selectionLabel.textContent = [...rs.map((r, i) => (compareMode() ? `${short(recs[i])} ${fmt(r)}` : fmt(r))),
+    first.display || first.segment].join(' · ');
+  if (view.mode === 'overlay') plots[0].select(rs[0]?.seq ?? null, rs[1]?.seq ?? null);
+  else plots.forEach((p, i) => p.select(rs[i]?.seq ?? null));
+  if (focus3d) viewer?.focus(targets3D(rs));
 }
 
-function hoverPair(ra, rb, event) {
-  if (compareMode() && (ra || rb)) { ra = ra || counterpart(rb, A); rb = rb || counterpart(ra, B); }
-  showTip(ra, rb, event);
-  viewer?.highlight(ra || rb ? [{ index: 0, seq: ra?.seq }, { index: 1, seq: rb?.seq }] : null);
+function hover(rs, event) {
+  if (rs) rs = withCounterparts(rs);
+  showTip(rs, event);
+  viewer?.highlight(rs ? targets3D(rs) : null);
 }
 
 // ------------------------------------------------------------------ render
 function renderHeader() {
-  document.title = `${A.name} · GPCR Snake Plot`;
-  document.getElementById('receptor-name').textContent = A.name;
-  document.getElementById('receptor-gene').textContent = A.gene;
-  const meta = byEntry.get(A.entry_name);
-  document.getElementById('crumb-path').textContent =
-    meta ? `${meta.ligand_type} › ${meta.family}` : '';
-  document.getElementById('receptor-meta').innerHTML = [
-    A.class,
-    `<a href="https://gpcrdb.org/protein/${A.entry_name}/" target="_blank" rel="noopener">GPCRdb</a>`,
-    `<a href="https://www.uniprot.org/uniprotkb/${A.accession}" target="_blank" rel="noopener">UniProt ${A.accession}</a>`,
-    `<a href="https://alphafold.ebi.ac.uk/entry/${A.accession}" target="_blank" rel="noopener">AlphaFold ${A.model.id}</a>`,
-  ].join(' · ');
-  const m = rec => `${rec.model.id} (mean pLDDT ${rec.model.mean_plddt.toFixed(1)})`;
-  document.getElementById('model-label').textContent = compareMode()
-    ? `AlphaFold ${m(A)} and ${m(B)}, both superposed on ${short(byEntry.get(template.reference) || { entry_name: template.reference })} TM C-alphas`
-    : `AlphaFold model ${A.model.id} v${A.model.version} · mean pLDDT ${A.model.mean_plddt.toFixed(1)}`;
-  const cap = (rec, c) => `<span class="dot" style="background:${c}"></span>${rec.name} (${short(rec)})`;
-  document.getElementById('caption-a').innerHTML = view.mode === 'overlay'
-    ? `${cap(A, RECEPTOR_COLORS.a)} &nbsp; ${cap(B, RECEPTOR_COLORS.b)}`
-    : cap(A, RECEPTOR_COLORS.a);
-  document.getElementById('caption-b').innerHTML = cap(B, RECEPTOR_COLORS.b);
+  const el = id => document.getElementById(id);
+  const link = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
+  const links = rec => [
+    link(`https://gpcrdb.org/protein/${rec.entry_name}/`, 'GPCRdb'),
+    link(`https://www.uniprot.org/uniprotkb/${rec.accession}`, `UniProt ${rec.accession}`),
+    link(`https://alphafold.ebi.ac.uk/entry/${rec.accession}`, `AlphaFold ${rec.model.id}`)].join(' · ');
+  if (compareMode()) {
+    const names = recs.map(short).join(', ');
+    document.title = `${names} · GPCR Snake Plot`;
+    el('receptor-name').textContent = names;
+    el('receptor-gene').textContent = 'compared';
+    el('crumb-path').textContent = A.class;
+    el('receptor-meta').innerHTML = recs.map(rec => `<span class="meta-row">${dot(rec)}${rec.name}: ${links(rec)}</span>`).join('');
+    el('model-label').textContent = `AlphaFold models, superposed on ${short(byEntry.get(template.reference) || { entry_name: template.reference })} TM C-alphas`;
+  } else {
+    document.title = `${A.name} · GPCR Snake Plot`;
+    el('receptor-name').textContent = A.name;
+    el('receptor-gene').textContent = A.gene;
+    const meta = byEntry.get(A.entry_name);
+    el('crumb-path').textContent = meta ? `${meta.ligand_type} › ${meta.family}` : '';
+    el('receptor-meta').innerHTML = `${A.class} · ${links(A)}`;
+    el('model-label').textContent = `AlphaFold model ${A.model.id} v${A.model.version} · mean pLDDT ${A.model.mean_plddt.toFixed(1)}`;
+  }
+}
+const dot = rec => `<span class="tab-dot" style="background:${colorOf(rec)}"></span>`;
+
+// One <figure> with a caption and an empty <svg> per plot.
+function makeFigures(captions) {
+  const box = document.getElementById('plots');
+  box.innerHTML = captions.map(c => `<figure class="plot-wrap"><figcaption class="caption">${c}</figcaption>
+    <svg role="img"></svg></figure>`).join('');
+  return [...box.querySelectorAll('svg')];
 }
 
 let plotRequest = 0;
@@ -153,25 +176,28 @@ async function renderPlots() {
   if (request !== plotRequest) return;   // another tab or mode was picked meanwhile
   frame = newFrame;
   document.body.className = `mode-${view.mode}`;
-  const opts = (rec, partner, overlay) => ({
-    frame, color: view.color, label: view.label, partner, overlay, motifs: activeMotifs(), custom: resolvedCustom(),
-    onHover(r, event, rOther) {
-      if (!r && !rOther) return showTip(null);
-      rec === A ? hoverPair(r, rOther, event) : hoverPair(rOther, r, event);
-    },
-    onClick(r, rOther) { rec === A ? selectPair(r, rOther) : selectPair(rOther, r); },
-  });
-  plotA = createSnakePlot(document.getElementById('snakeplot'), A, template,
-    opts(A, compareMode() ? B : null, view.mode === 'overlay'));
-  plotB = view.mode === 'side'
-    ? createSnakePlot(document.getElementById('snakeplot-b'), B, template, opts(B, A, false))
-    : null;
-  if (view.mode !== 'side') d3.select('#snakeplot-b').selectAll('*').remove();
+  const shared = { frame, color: view.color, label: view.label, motifs: activeMotifs(), custom: resolvedCustom() };
+  const caption = rec => `${dot(rec)}${rec.name} (${short(rec)})`;
+  if (view.mode === 'overlay') {
+    const [svg] = makeFigures([recs.map(caption).join(' &nbsp; ')]);
+    svg.setAttribute('aria-label', `Snake plots of ${recs.map(short).join(' and ')}, overlaid`);
+    plots = [createSnakePlot(svg, A, template, { ...shared, partners: [recs[1]], overlay: true, colors: recs.map(colorOf),
+      onHover: (r, event, r2) => hover(r || r2 ? [r, r2] : null, event),
+      onClick: (r, r2) => select([r, r2]) })];
+  } else {
+    const svgs = makeFigures(recs.map(caption));
+    plots = recs.map((rec, i) => {
+      svgs[i].setAttribute('aria-label', `Snake plot of ${short(rec)}`);
+      const only = r => recs.map((_, k) => (k === i ? r : null));   // this receptor's residue, in its place
+      return createSnakePlot(svgs[i], rec, template, { ...shared, partners: recs.filter(x => x !== rec),
+        onHover: (r, event) => hover(r ? only(r) : null, event),
+        onClick: r => select(only(r)) });
+    });
+  }
   selectionLabel.textContent = '';
   renderTemplateNote();
   renderHeader();
   renderLegend();
-  tabs.show(A.entry_name, B.entry_name, compareMode());
   alignViewer();
 }
 
@@ -181,7 +207,7 @@ async function renderPlots() {
 const plotPanel = document.querySelector('.plot-panel');
 const layoutEl = document.querySelector('.layout');
 function alignViewer() {
-  const label = document.querySelector('#snakeplot .helix-label');
+  const label = document.querySelector('#plots .helix-label');
   if (!label || !plotPanel.offsetParent) return;   // nothing drawn, or the list is showing
   // Only when plot and viewer sit next to each other, not when stacked.
   const beside = getComputedStyle(layoutEl).gridTemplateColumns.split(' ').length > 1;
@@ -203,20 +229,44 @@ function render3D() {
   return running3D;
 }
 
+const hidden3D = new Set();   // entry names switched off in the 3D viewer
+let loaded3D = '';            // what the viewer holds, to skip loading the same again
 async function draw3D() {
-  if (!viewer) {
-    viewer = await createViewer3D(document.getElementById('viewer3d'), [A.model], {
-      onPick(index, seq) {
-        const rec = index === 1 && compareMode() ? B : A;
-        const r = rec.residues.find(x => x.seq === seq);
-        rec === A ? selectPair(r, null, { focus3d: false }) : selectPair(null, r, { focus3d: false });
-      },
-    });
-    if (!compareMode()) { viewer.mark(motifTargets()); return; }
+  viewer ??= await createViewer3D(document.getElementById('viewer3d'), {
+    onPick(index, seq) {
+      const rs = recs.map((rec, i) => (i === index ? rec.residues.find(x => x.seq === seq) : null));
+      if (rs.some(Boolean)) select(rs, { focus3d: false });
+    },
+  });
+  const now = recs, colors = compareMode() ? now.map(colorOf) : null;
+  const key = now.map((rec, i) => rec.entry_name + (colors ? colors[i] : '')).join();
+  if (key !== loaded3D) {
+    loaded3D = '';
+    await viewer.load(now.map(rec => rec.model), colors?.map(hex));
+    loaded3D = key;
   }
-  if (compareMode()) await viewer.load([A.model, B.model], [hex(RECEPTOR_COLORS.a), hex(RECEPTOR_COLORS.b)]);
-  else await viewer.load([A.model]);
+  if (now !== recs) return;   // something else was picked during the load: render3D runs again
+  renderToggles();
   viewer.mark(motifTargets());
+}
+
+// Show/hide buttons for the superposed models. Only in a comparison.
+const toggles = document.getElementById('model-toggles');
+function renderToggles() {
+  toggles.replaceChildren(...(compareMode() ? recs : []).map((rec, i) => {
+    const on = !hidden3D.has(rec.entry_name), b = document.createElement('button');
+    b.innerHTML = `${dot(rec)}${escapeHtml(short(rec))}`;
+    b.title = `${on ? 'Hide' : 'Show'} ${short(rec)} in 3D (${rec.model.id}, mean pLDDT ${rec.model.mean_plddt.toFixed(1)})`;
+    b.setAttribute('aria-pressed', String(on));
+    b.addEventListener('click', () => {
+      on ? hidden3D.add(rec.entry_name) : hidden3D.delete(rec.entry_name);
+      renderToggles();
+      toggles.children[i]?.focus();
+      viewer.mark(motifTargets());
+    });
+    viewer.setVisible(i, on);
+    return b;
+  }));
 }
 
 // Where the class template's helix positions come from.
@@ -243,13 +293,14 @@ function renderLegend() {
     [-4.5, -2.25, 0, 2.25, 4.5].map(hydroScale).join(',')})"></span>+4.5 Hydrophobic (Kyte–Doolittle)</span>`];
   else if (view.color === 'charge') entries = CHARGE_CLASSES.map(c => `${sw(c.color)}${c.label}</span>`);
   else if (view.color === 'type') entries = TYPE_CLASSES.map(c => `${sw(c.color)}${c.label}</span>`);
-  else if (view.color === 'compare') entries = COMPARE_CLASSES.map(c => `${sw(c.color, c.edge)}${c.label}</span>`);
+  else if (view.color === 'compare') entries = COMPARE_CLASSES.map(c =>
+    `${sw(c.color, c.edge)}${recs.length > 2 ? COMPARE_LABELS_MANY[c.key] : c.label}</span>`);
   else entries = [`${sw('var(--tm)', 'var(--tm-edge)')}TM helix</span>`,
                   `${sw('var(--h8)', 'var(--h8-edge)')}Helix 8</span>`,
                   `${sw('var(--loop)', 'var(--loop-edge)')}Loop / terminus</span>`];
   if (view.mode === 'overlay') entries.push(
-    `<span>Split bead = residues differ (<b style="color:${RECEPTOR_COLORS.a}">${short(A)}</b> left, ` +
-    `<b style="color:${RECEPTOR_COLORS.b}">${short(B)}</b> right); dashed = ${short(B)} only</span>`);
+    `<span>Split bead = residues differ (<b style="color:${colorOf(A)}">${short(A)}</b> left, ` +
+    `<b style="color:${colorOf(recs[1])}">${short(recs[1])}</b> right); dashed = ${short(recs[1])} only</span>`);
   activeMotifs().forEach(m => entries.push(
     `<span><span class="ring" style="border-color:${m.color}"></span>${m.name} (${m.generic.join(', ')})</span>`));
   view.custom.forEach(g => entries.push(`<span>${sw(g.color)}${escapeHtml(g.text)}</span>`));
@@ -280,7 +331,6 @@ function renderMotifButtons() {
 // (Also the residues of the user's highlight groups.)
 function motifTargets() {
   const generics = new Set(activeMotifs().flatMap(m => m.generic));
-  const recs = compareMode() ? [A, B] : [A];
   const custom = resolvedCustom();
   return recs.flatMap((rec, index) => rec.residues
     .filter(r => generics.has(r.generic) || custom.some(g => g.seqs.get(rec.entry_name)?.has(r.seq)))
@@ -301,8 +351,7 @@ let nextId = 1;
 function resolvedCustom() {
   if (!A) return [];
   return view.custom.map(g => {
-    const seqs = new Map([[A.entry_name, resolveSelection(g.tokens, A, true).seqs]]);
-    if (compareMode() && B) seqs.set(B.entry_name, resolveSelection(g.tokens, B, false).seqs);
+    const seqs = new Map(recs.map((rec, i) => [rec.entry_name, resolveSelection(g.tokens, rec, i === 0).seqs]));
     return { color: g.color, seqs };
   });
 }
@@ -327,7 +376,7 @@ function renderChips() {
 
 function customChanged() {
   const groups = resolvedCustom();
-  plotA?.set('custom', groups); plotB?.set('custom', groups);
+  plots.forEach(p => p.set('custom', groups));
   renderChips(); renderLegend();
   viewer?.mark(motifTargets());
 }
@@ -358,20 +407,19 @@ document.getElementById('highlight-clear').addEventListener('click', () => {
 // ------------------------------------------------------------------ export
 const COLOR_NAMES = { segment: 'segment', plddt: 'pLDDT', compare: 'compare', hydro: 'hydrophobicity (Kyte–Doolittle)', charge: 'charge', type: 'residue type' };
 function exportName(ext) {
-  const parts = [short(A)];
-  if (compareMode()) parts.push(view.mode === 'overlay' ? 'overlay' : 'vs', short(B));
+  const parts = [recs.map(short).join('_vs_'), ...(view.mode === 'overlay' ? ['overlay'] : [])];
   return `${parts.join('_')}_snakeplot.${ext}`.replace(/[^\w.+-]+/g, '_');
 }
 function currentSvg() {
-  const els = [document.getElementById('snakeplot')];
-  if (view.mode === 'side') els.push(document.getElementById('snakeplot-b'));
-  const title = compareMode()
-    ? `${A.name} (${short(A)}) ${view.mode === 'overlay' ? 'overlaid with' : 'and'} ${B.name} (${short(B)})`
-    : `${A.name} (${short(A)})`;
+  const els = [...document.querySelectorAll('#plots svg')];
+  const full = rec => `${rec.name} (${short(rec)})`;
+  const title = !compareMode() ? full(A)
+    : view.mode === 'overlay' ? recs.map(full).join(' overlaid with ') : `${recs.map(short).join(', ')} compared`;
+  const captions = view.mode === 'side' ? recs.map(rec => ({ text: full(rec), color: colorOf(rec) })) : [];
   const subtitle = [A.class, `colour: ${COLOR_NAMES[view.color]}`,
     ...view.custom.map(g => `highlight ${g.text}`),
     ...activeMotifs().map(m => `motif ${m.name}`)].join(' · ');
-  return buildSvg(els, { title, subtitle });
+  return buildSvg(els, { title, subtitle, captions });
 }
 async function runExport(btn, job) {
   const label = btn.textContent;
@@ -389,7 +437,6 @@ document.getElementById('export-png').addEventListener('click', e =>
   runExport(e.currentTarget, async () => saveFile(exportName('png'), await svgToPng(currentSvg(), 3))));
 document.getElementById('export-list').addEventListener('click', e => runExport(e.currentTarget, () => {
   // One row per residue: each highlight group and each active motif, for every receptor on screen.
-  const recs = compareMode() ? [A, B] : [A];
   const rows = [['group', 'colour', 'receptor', 'residue', 'number', 'generic_number', 'segment', 'plddt']];
   const add = (group, color, rec, set) => rec.residues.filter(r => set(r)).forEach(r =>
     rows.push([group, color, short(rec), `${r.aa}${r.seq}`, r.seq, r.display || '', r.segment, r.plddt ?? '']));
@@ -408,51 +455,29 @@ motifGroup.addEventListener('click', e => {
   view.motifs.has(id) ? view.motifs.delete(id) : view.motifs.add(id);
   btn.classList.toggle('on', view.motifs.has(id));
   btn.setAttribute('aria-pressed', String(view.motifs.has(id)));
-  plotA.set('motifs', activeMotifs()); plotB?.set('motifs', activeMotifs());
+  plots.forEach(p => p.set('motifs', activeMotifs()));
   renderLegend();
   viewer?.mark(motifTargets());
 });
 
-// ------------------------------------------------- partner (compare with)
-// Chosen from the "Compare with" pull-down or the "vs" button on a tab (tabs.js).
-// Default partner: another open tab, else the next receptor in A's family, else
-// the class reference.
-// preferred: entry names to try first, in order.
-function choosePartner(entry, preferred) {
-  const meta = byEntry.get(entry);
-  const others = index.filter(r => r.class === meta.class && r.entry !== entry);
-  const usable = new Set(others.map(r => r.entry));
-  return [...preferred, ...tabs.open].find(e => usable.has(e))
-    || others.find(r => r.family === meta.family)?.entry
-    || others.find(r => r.entry === template?.reference)?.entry
-    || others[0].entry;
-}
-async function setPartner(entry) {
-  const a = A, rec = await loadReceptor(entry);
-  if (A !== a) return;   // the tab was switched while loading
-  B = rec;
-}
-
 // ------------------------------------------------------------------ routing
-const tabs = createTabs(document.getElementById('tabs'), byEntry, {
-  // "vs" on a tab, or a choice in the pull-down: show it next to the current receptor (or stay in Overlay).
-  async onCompare(entry) {
-    await setPartner(entry);
-    if (compareMode()) { await renderPlots(); await render3D(); }
-    else await setMode('side');
-  },
-});
+const tabs = createTabs(document.getElementById('tabs'), byEntry, { onChange: updateModeButtons });
 
+// Show these receptors (entry names of one class): one page, or a comparison.
 let routeRequest = 0;
-async function showReceptor(entry) {
+async function show(entries) {
   const request = ++routeRequest;
-  const cls = byEntry.get(entry).class;
-  const [rec, tpl] = await Promise.all([loadReceptor(entry), loadTemplate(cls)]);
-  // Keep the comparison partner. If its own tab was clicked, swap the two.
-  const partnerEntry = choosePartner(entry, compareMode() && A ? [B.entry_name, A.entry_name] : []);
-  const partner = await loadReceptor(partnerEntry);
+  const [tpl, ...loaded] = await Promise.all([loadTemplate(byEntry.get(entries[0]).class), ...entries.map(loadReceptor)]);
   if (request !== routeRequest) return;   // another tab was clicked meanwhile
-  A = rec; B = partner; template = tpl;
+  const was = compareMode();
+  recs = loaded; A = recs[0]; template = tpl;
+  if (recs.length > 2) view.compareAs = 'side';   // an overlay holds two
+  view.mode = compareMode() ? view.compareAs : 'single';
+  // Compare colouring only makes sense in a comparison; switch it on/off with it.
+  if (compareMode() && !was) view.color = 'compare';
+  if (!compareMode() && view.color === 'compare') view.color = 'segment';
+  setOn(document.querySelector('.group[data-control="color"]'), view.color);
+  tabs.show(entries);
   const fromList = document.documentElement.dataset.view !== 'receptor';
   document.documentElement.dataset.view = 'receptor';
   if (fromList) scrollTo(0, 0);
@@ -465,7 +490,7 @@ async function showReceptor(entry) {
 
 function showIndex() {
   routeRequest++;   // drop a receptor that is still loading
-  tabs.show(null);
+  tabs.show([]);
   document.documentElement.dataset.view = 'index';
   document.title = 'GPCR Snake Plot';
   tip.hidden = true;
@@ -474,26 +499,48 @@ function showIndex() {
 }
 
 async function route() {
-  const entry = location.hash.slice(1);
-  if (entry === 'all') showIndex();
-  else await showReceptor(byEntry.has(entry) ? entry : tabs.open[0]);
+  const hash = location.hash.slice(1);
+  if (hash === 'all') return showIndex();
+  // Names that do not exist, repeats and other classes are dropped.
+  const names = [...new Set(hash.split('+'))].filter(e => byEntry.has(e));
+  const entries = names.filter(e => byEntry.get(e).class === byEntry.get(names[0]).class).slice(0, MAX_COMPARE);
+  await show(entries.length ? entries : [tabs.open[0]]);
 }
 addEventListener('hashchange', route);
 
 // Toolbar buttons
-const setOn = (group, value) =>
+function setOn(group, value) {
   group.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.value === value));
-// Single, side by side or overlay.
+}
+// Overlay is only offered for two receptors: a split bead has room for two letters.
+function updateModeButtons() {
+  const group = document.querySelector('.group[data-control="mode"]');
+  setOn(group, view.mode);
+  const overlay = group.querySelector('[data-value="overlay"]');
+  overlay.disabled = tabs.base.length > 2;
+  overlay.title = overlay.disabled ? 'Overlay works with two GPCRs. Untick some to use it.' : '';
+}
+// Single, side by side or overlay. The first and the others are different
+// addresses, so switching between them goes through route() like a tab click.
 async function setMode(value) {
-  const was = compareMode();
+  if (value === 'single') { location.hash = A.entry_name; return; }
+  view.compareAs = value;
+  if (!compareMode()) {
+    const group = tabs.base;   // the remembered comparison, or just this receptor
+    location.hash = (group.length > 1 ? group : [A.entry_name, defaultPartner()]).join('+');
+    return;
+  }
   view.mode = value;
-  setOn(document.querySelector('.group[data-control="mode"]'), value);
-  // Compare colouring only makes sense with two receptors; switch it on/off with the mode.
-  if (compareMode() && !was) view.color = 'compare';
-  if (!compareMode() && view.color === 'compare') view.color = 'segment';
-  setOn(document.querySelector('.group[data-control="color"]'), view.color);
+  updateModeButtons();
   await renderPlots();
-  if (compareMode() !== was) await render3D();
+  await render3D();
+}
+// Who to compare with when nothing is ticked: another open tab of the class,
+// else the next receptor in the family, else any of the class.
+function defaultPartner() {
+  const meta = byEntry.get(A.entry_name);
+  const others = index.filter(r => r.class === meta.class && r.entry !== A.entry_name);
+  return (others.find(r => tabs.open.includes(r.entry)) || others.find(r => r.family === meta.family) || others[0]).entry;
 }
 document.querySelectorAll('.toolbar .group[data-control]').forEach(group => {
   group.addEventListener('click', async e => {
@@ -505,7 +552,7 @@ document.querySelectorAll('.toolbar .group[data-control]').forEach(group => {
     else {
       view[control] = value;
       setOn(group, value);
-      plotA.set(control, value); plotB?.set(control, value);
+      plots.forEach(p => p.set(control, value));
       if (control === 'color') renderLegend();
     }
   });

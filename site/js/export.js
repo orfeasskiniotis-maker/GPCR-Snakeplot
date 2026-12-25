@@ -30,26 +30,28 @@ function inlineCopy(svgEl) {
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// One SVG document with the given plots side by side, a title line on top
+// One SVG document with the given plots in rows of two, a title line on top
 // and a credit line at the bottom. Returns {text, width, height}.
-export function buildSvg(svgEls, { title, subtitle }) {
-  const TOP = 46, BOTTOM = 22, GAP = 20;
+export function buildSvg(svgEls, { title, subtitle, captions = [] }) {
+  const TOP = 46, BOTTOM = 22, GAP = 20, CAPTION = captions.length ? 22 : 0;
   const parts = svgEls.map(el => {
     const [x, y, w, h] = el.getAttribute('viewBox').split(/\s+/).map(Number);
     return { el, x, y, w, h };
   });
-  const width = parts.reduce((s, p) => s + p.w, 0) + GAP * (parts.length - 1);
-  const height = Math.max(...parts.map(p => p.h)) + TOP + BOTTOM;
-  let offset = 0;
-  const inner = parts.map(p => {
+  const cols = Math.min(parts.length, 2), rows = Math.ceil(parts.length / 2);
+  const cellW = Math.max(...parts.map(p => p.w)) + GAP, cellH = Math.max(...parts.map(p => p.h)) + CAPTION;
+  const width = cols * cellW - GAP;
+  const height = rows * cellH + TOP + BOTTOM;
+  const font = 'font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+  const inner = parts.map((p, i) => {
+    const x = (i % 2) * cellW, y = TOP + Math.floor(i / 2) * cellH;
     const copy = inlineCopy(p.el);
-    copy.setAttribute('x', offset); copy.setAttribute('y', TOP);
+    copy.setAttribute('x', x); copy.setAttribute('y', y + CAPTION);
     copy.setAttribute('width', p.w); copy.setAttribute('height', p.h);
     copy.removeAttribute('id'); copy.removeAttribute('role');
-    offset += p.w + GAP;
-    return new XMLSerializer().serializeToString(copy);
+    const caption = captions[i] ? `<text x="${x + 16}" y="${y + 16}" style="${font};font-size:13px;font-weight:600;fill:${captions[i].color}">${esc(captions[i].text)}</text>\n` : '';
+    return caption + new XMLSerializer().serializeToString(copy);
   }).join('\n');
-  const font = 'font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
   const text = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
 <rect width="100%" height="100%" fill="#ffffff"/>

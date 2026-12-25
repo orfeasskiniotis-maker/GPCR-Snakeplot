@@ -13,11 +13,10 @@ export function plddtColor(v) {
   return PLDDT_BANDS.find(b => v >= b.min).color;
 }
 
-// The two receptors in a comparison: A is the selected tab, B the partner.
-// The same colours are used for the two models in 3D.
-export const RECEPTOR_COLORS = { a: '#2f6fd6', b: '#e0702b' };
+// One colour per receptor in a comparison (tabs, captions and the models in 3D).
+export const COMPARE_COLORS = ['#2f6fd6', '#e0702b', '#0f8f7e', '#b8409a'];
 
-// Comparing two residues at the same generic number.
+// Comparing the residues that 2 to 4 receptors have at the same generic number.
 // Groups of amino acids with similar side chains count as "similar".
 const GROUPS = ['AVLIM', 'FWY', 'ST', 'NQ', 'DE', 'KRH', 'G', 'P', 'C'];
 export const COMPARE_CLASSES = [
@@ -27,11 +26,17 @@ export const COMPARE_CLASSES = [
   { key: 'unmatched', color: 'var(--loop)', edge: 'var(--loop-edge)', label: 'No counterpart' },
 ];
 
-export function compareClass(aa, bb) {
-  if (!aa || !bb) return 'unmatched';
-  if (aa === bb) return 'identical';
-  return GROUPS.some(g => g.includes(aa) && g.includes(bb)) ? 'similar' : 'different';
+// aas: the amino acid of every compared receptor (undefined where it has none).
+export function compareClass(aas) {
+  if (aas.length < 2 || aas.some(a => !a)) return 'unmatched';
+  if (aas.every(a => a === aas[0])) return 'identical';
+  return GROUPS.some(g => aas.every(a => g.includes(a))) ? 'similar' : 'different';
 }
+// With three or more receptors the labels say that a class is about all of them.
+export const COMPARE_LABELS_MANY = {
+  identical: 'Same in all', similar: 'Similar side chain in all',
+  different: 'At least one differs', unmatched: 'No counterpart in at least one',
+};
 
 // Segment colours come from CSS variables so they follow the page tokens.
 export function segmentKind(segment) {
@@ -86,12 +91,12 @@ export function isDark(color) {
 }
 const solid = color => ({ fill: color, stroke: d3.rgb(color).darker(0.9).formatHex(), whiteText: isDark(color) });
 
-// r: the residue; partnerAa: the other receptor's amino acid at the same
+// r: the residue; partnerAas: the other receptors' amino acids at the same
 // generic number (only used by the "compare" colouring).
-export function fillFor(r, mode, partnerAa) {
+export function fillFor(r, mode, partnerAas = []) {
   if (mode === 'plddt') return { fill: plddtColor(r.plddt), stroke: 'rgba(0,0,0,.35)', whiteText: r.plddt >= 90 };
   if (mode === 'compare') {
-    const c = COMPARE_CLASSES.find(k => k.key === compareClass(r.aa, partnerAa));
+    const c = COMPARE_CLASSES.find(k => k.key === compareClass([r.aa, ...partnerAas]));
     return { fill: c.color, stroke: c.edge, whiteText: false };
   }
   if (mode === 'hydro') return solid(hydroColor(r.aa));
