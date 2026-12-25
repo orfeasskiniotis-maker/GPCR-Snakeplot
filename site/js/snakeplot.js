@@ -2,15 +2,21 @@
 //
 // Three uses:
 //   single        one receptor
-//   side by side  2 to 4 of these plots, each with `partners` set to the
-//                 other receptors (for the compare colouring)
-//   overlay       one plot with `overlay: true` and one partner, whose residues are
-//                 drawn into the same template slots. Where the two amino
-//                 acids differ the bead is split, A's letter left, B's right.
+//   side by side  two of these plots, each with `partners` set to the other
+//                 receptor (for the compare colouring)
+//   overlay       one plot with `overlay: true` and 1 to 3 partners, drawn into the
+//                 same template slots. With one partner, a bead whose amino
+//                 acids differ is split, A's letter left, B's right. With more,
+//                 a bead only has a letter if all of them share it.
+//
+// Every bead carries d.rs: its residue in the receptor and in each partner, in
+// that order (null where there is none). onHover and onClick receive that list.
 import { layoutReceptor } from './layout.js';
 import { fillFor, isDark } from './colors.js';
 
 const R = 8.5;   // bead radius (px)
+const DOT = 3.2; // the same for loop residues when 3 or 4 receptors are overlaid
+const SPREAD = 5; // and how far apart their loops are drawn
 const PAD = 24;  // margin around the drawing
 
 // frame: optional {x0, x1, y0, y1} the drawing must cover. Passing the same
@@ -18,39 +24,66 @@ const PAD = 24;  // margin around the drawing
 // switching tabs, which shows that the template slots really are shared.
 export function createSnakePlot(svgEl, receptor, template, {
   onHover, onClick, frame = null, color = 'segment', label = 'aa', partners = [], overlay = false, motifs = [],
-  custom = [], colors = [],   // colors: overlay only, [receptor's, partner's]
+  custom = [], colors = [],   // colors: overlay only, the receptor's and then each partner's
 }) {
-  const partner = partners[0] || null;
+  const all = overlay ? [receptor, ...partners] : [receptor];
+  const many = all.length > 2;   // 3 or 4 in one plot
   const svg = d3.select(svgEl);
   // custom: the user's highlight groups, [{color, seqs: Map(entry_name -> Set of seq)}].
   // A later group wins over an earlier one.
-  const state = { color, label, motifs, custom, selA: null, selB: null, expanded: new Set() };
+  const state = { color, label, motifs, custom, selected: [], expanded: new Set() };
   const half = template.membrane_half_px;
   // Each partner's residues by generic number, for colouring and the overlay.
   const byGeneric = partners.map(p => new Map(p.residues.filter(r => r.generic).map(r => [r.generic, r])));
-  const partnerByGeneric = byGeneric[0] || new Map();
   const partnerAas = r => byGeneric.map(m => (r.generic ? m.get(r.generic)?.aa : undefined));
 
+  // Does this layout item sit in a fixed helix slot (rather than on a loop)?
+  const slotOf = d => (d.kind === 'residue' && d.r.generic && template.slots[d.r.generic] ? d.r.generic : null);
+  // A list with r in place k and null everywhere else.
+  const only = (r, k) => all.map((_, i) => (i === k ? r : null));
+
+  // items: the receptor's beads. ghosts: what only partners have (their loops,
+  // and helix slots the receptor does not use). layouts: every receptor's own.
   function buildItems() {
-    const items = layoutReceptor(receptor, template, state.expanded);
-    if (!overlay || !partner) return { items, ghosts: [] };
-    // Attach B's residue to every A helix bead in the same slot.
-    const slotted = new Set();
+    const layouts = all.map(rec => layoutReceptor(rec, template, state.expanded));
+    // Loops of the same length would lie exactly on top of each other, so with 3
+    // or 4 receptors each one's loops are shifted a little: outwards and sideways.
+    if (many) layouts.forEach((layout, k) => layout.filter(d => !slotOf(d)).forEach(d => {
+      d.x += (k - (all.length - 1) / 2) * SPREAD;
+      d.y += Math.sign(d.y) * k * SPREAD;
+    }));
+    const items = layouts[0], bySlot = new Map(), ghosts = [];
     items.forEach(d => {
-      if (d.kind === 'residue' && d.r.generic && template.slots[d.r.generic]) {
-        d.rb = partnerByGeneric.get(d.r.generic) || null;
-        slotted.add(d.r.generic);
-      }
+      const slot = slotOf(d);
+      d.rs = d.kind === 'residue' ? only(d.r, 0) : [];
+      if (slot) bySlot.set(slot, d);
+      d.minor = many && !slot;   // with 3 or 4, all loops are drawn alike: small dots in the receptor's colour
     });
-    // B's own layout gives its loops and any helix slots A does not use.
-    const ghosts = layoutReceptor(partner, template, state.expanded)
-      .filter(d => d.kind !== 'residue' || !slotted.has(d.r.generic))
-      .map(d => ({ ...d, kind: d.kind === 'residue' ? 'ghost' : 'ghost-collapsed', rb: d.r, r: null }));
-    return { items, ghosts };
+    layouts.slice(1).forEach((layout, i) => layout.forEach(d => {
+      const k = i + 1, slot = slotOf(d);
+      if (slot && bySlot.has(slot)) { bySlot.get(slot).rs[k] = d.r; return; }
+      const ghost = { ...d, r: null, k, rs: d.kind === 'residue' ? only(d.r, k) : [], slot: !!slot,
+        kind: d.kind === 'residue' ? 'ghost' : 'ghost-collapsed' };
+      if (slot) bySlot.set(slot, ghost);
+      ghosts.push(ghost);
+    }));
+    return { items, ghosts, layouts };
+  }
+
+  // The loops of one layout as separate stretches, each with the helix ends it joins.
+  function loopRuns(layout) {
+    const runs = [];
+    let run = null;
+    layout.forEach((d, i) => {
+      if (slotOf(d)) { if (run) run.push(d); run = null; return; }
+      if (!run) { run = i ? [layout[i - 1]] : []; runs.push(run); }
+      run.push(d);
+    });
+    return runs;
   }
 
   function render() {
-    const { items, ghosts } = buildItems();
+    const { items, ghosts, layouts } = buildItems();
     svg.selectAll('*').remove();
 
     const { x0, x1, y0, y1 } = bounds([...items, ...ghosts], half, frame);
@@ -73,29 +106,40 @@ export function createSnakePlot(svgEl, receptor, template, {
 
     const line = d3.line().x(d => d.x).y(d => d.y).curve(d3.curveCatmullRom.alpha(0.5));
 
-    // Overlay: B's chain as a dashed line, and B-only residues as small ghost beads.
+    // The receptor's chain: one line through every bead in sequence order.
+    // In an overlay the helices share one grey line and every loop has its
+    // receptor's colour (dashed for the partner when there are two).
+    if (overlay) {
+      const helices = items.filter(slotOf);
+      svg.append('path').attr('class', 'chain').attr('d', d3.groups(helices, d => d.r.segment).map(([, ds]) => line(ds)).join(''));
+      layouts.forEach((layout, k) => svg.append('path').style('stroke', colors[k])
+        .attr('class', `chain loop-chain${k && !many ? ' ghost-chain' : ''}`)
+        .attr('d', loopRuns(layout).map(run => line(run)).join('')));
+    } else svg.append('path').attr('class', 'chain').attr('d', line(items));
+
+    // Beads that only partners have.
     if (ghosts.length) {
-      const bChain = layoutReceptor(partner, template, state.expanded);
-      svg.append('path').attr('class', 'chain ghost-chain').attr('stroke', colors[1]).attr('d', line(bChain));
       const g = svg.append('g').selectAll('g.ghost').data(ghosts).join('g')
         .attr('class', d => `ghost${d.kind === 'ghost-collapsed' ? ' collapsed' : ''}`)
         .attr('transform', d => `translate(${d.x},${d.y})`);
-      g.append('circle').attr('r', d => (d.kind === 'ghost' && d.rb.generic ? R : 5))
-        .attr('stroke', colors[1]);
-      g.filter(d => d.kind === 'ghost' && d.rb.generic).append('text').attr('fill', colors[1]).text(d => d.rb.aa);
-      g.filter(d => d.kind === 'ghost-collapsed').append('text').attr('fill', colors[1]).text(d => `+${d.count}`);
-      g.on('mouseenter', (event, d) => d.rb && onHover(null, event, d.rb))
-        .on('mousemove', (event, d) => d.rb && onHover(null, event, d.rb))
+      // One colour if one partner has this residue, grey if several do.
+      const colorOf = d => (d.rs.filter(Boolean).length > 1 ? 'var(--loop-edge)' : colors[d.k]);
+      const big = d => (many ? d.slot : d.kind === 'ghost' && !!d.rs[d.k].generic);
+      g.append('circle').attr('r', d => (big(d) ? R : many && d.kind === 'ghost' ? DOT : 5)).attr('stroke', colorOf);
+      if (many) {
+        g.classed('minor', d => !big(d));
+        folded(g.filter(d => d.kind === 'ghost-collapsed'), d => colors[d.k]);
+      }
+      if (!many) g.filter(big).append('text').attr('fill', colorOf).text(d => d.rs[d.k].aa);
+      if (!many) g.filter(d => d.kind === 'ghost-collapsed').append('text').attr('fill', colorOf).text(d => `+${d.count}`);
+      if (many) g.filter(d => d.kind === 'ghost').each(function (d) { ring(this, d.rs[d.k], big(d) ? R : DOT); });
+      g.on('mouseenter mousemove', (event, d) => d.kind === 'ghost' && onHover(d.rs, event))
         .on('mouseleave', () => onHover(null))
         .on('click', (event, d) => {
           if (d.kind === 'ghost-collapsed') { state.expanded.add(d.id); render(); return; }
-          onClick(null, d.rb);
+          onClick(d.rs);
         });
     }
-
-    // A's chain: one line through every bead in sequence order.
-    svg.append('path').attr('class', 'chain').attr('d', line(items))
-      .attr('stroke', overlay ? colors[0] : null);
 
     // Back-facing helix residues first, so front-facing ones sit on top.
     const ordered = [...items].sort((a, b) => (a.front === b.front ? 0 : a.front ? 1 : -1));
@@ -104,37 +148,34 @@ export function createSnakePlot(svgEl, receptor, template, {
         'bead',
         d.kind === 'collapsed' ? 'collapsed' : '',
         d.front === false ? 'back' : '',
+        d.minor ? 'minor' : '',
         state.label === 'seq' ? 'small-text' : '',
       ].join(' '))
       .attr('transform', d => `translate(${d.x},${d.y})`);
 
-    beads.append('circle').attr('r', R).each(function (d) {
+    beads.append('circle').attr('r', d => (!d.minor ? R : d.kind === 'collapsed' ? 5 : DOT)).each(function (d) {
+      if (d.minor) d3.select(this).style('stroke', colors[0]);
       if (d.kind !== 'residue') return;
       const c = paint(d.r);
+      if (d.minor && !c.custom) { d3.select(this).attr('fill', 'var(--panel)'); return; }
       d3.select(this).attr('fill', c.fill).attr('stroke', c.stroke);
     });
 
+    if (many) folded(beads.filter(d => d.kind === 'collapsed'), () => colors[0]);
     beads.classed('in-custom', d => d.kind === 'residue' && !!paint(d.r).custom);
 
     const textColor = d => (d.kind === 'residue' && paint(d.r).whiteText ? '#fff' : null);
     // Split beads (overlay, amino acids differ): A's letter left, B's right.
-    const split = d => overlay && d.kind === 'residue' && d.rb && d.rb.aa !== d.r.aa && state.label === 'aa';
+    const split = d => overlay && !many && d.rs[1] && d.rs[1].aa !== d.r.aa && state.label === 'aa';
     beads.filter(d => !split(d)).append('text')
-      .text(d => d.kind === 'collapsed' ? `+${d.count}` : labelFor(d.r))
+      .text(d => d.kind === 'collapsed' ? (many ? '' : `+${d.count}`) : many ? sharedLabel(d.rs) : labelFor(d.r))
       .attr('style', d => (textColor(d) ? `fill:${textColor(d)}` : null));
     const halves = beads.filter(split);
     halves.append('line').attr('class', 'split').attr('y1', -R + 1.5).attr('y2', R - 1.5);
     halves.append('text').attr('class', 'half').attr('x', -3.4).attr('fill', colors[0]).text(d => d.r.aa);
-    halves.append('text').attr('class', 'half').attr('x', 3.4).attr('fill', colors[1]).text(d => d.rb.aa);
+    halves.append('text').attr('class', 'half').attr('x', 3.4).attr('fill', colors[1]).text(d => d.rs[1].aa);
 
-    // Motif rings: one coloured ring per active motif the residue belongs to
-    // (a residue in two motifs, like N7x49, gets two rings).
-    beads.filter(d => d.kind === 'residue' && d.r.generic).each(function (d) {
-      const hits = state.motifs.filter(m => m.generic.includes(d.r.generic));
-      hits.forEach((m, i) => d3.select(this).insert('circle', ':first-child')
-        .attr('class', 'motif-ring').attr('r', R + 3 + i * 2.6).attr('stroke', m.color));
-      if (hits.length) d3.select(this).classed('in-motif', true);
-    });
+    beads.filter(d => d.kind === 'residue').each(function (d) { ring(this, d.r, d.minor ? DOT : R); });
 
     // Mark the x50 reference residue of each helix with its generic number.
     items.filter(d => d.kind === 'residue' && /^[1-8]x50$/.test(d.r.generic)).forEach(d => {
@@ -145,13 +186,13 @@ export function createSnakePlot(svgEl, receptor, template, {
     beads
       .on('mouseenter', function (event, d) {
         d3.select(this).classed('hover', true);
-        if (d.kind === 'residue') onHover(d.r, event, d.rb);
+        if (d.kind === 'residue') onHover(d.rs, event);
       })
-      .on('mousemove', (event, d) => d.kind === 'residue' && onHover(d.r, event, d.rb))
+      .on('mousemove', (event, d) => d.kind === 'residue' && onHover(d.rs, event))
       .on('mouseleave', function () { d3.select(this).classed('hover', false); onHover(null); })
       .on('click', (event, d) => {
         if (d.kind === 'collapsed') { state.expanded.add(d.id); render(); return; }
-        onClick(d.r, d.rb);
+        onClick(d.rs);
       });
 
     markSelected();
@@ -170,9 +211,30 @@ export function createSnakePlot(svgEl, receptor, template, {
     return r.aa;
   }
 
+  // Motif rings: one coloured ring per active motif the residue belongs to
+  // (a residue in two motifs, like N7x49, gets two rings).
+  function ring(node, r, radius) {
+    const hits = r.generic ? state.motifs.filter(m => m.generic.includes(r.generic)) : [];
+    hits.forEach((m, i) => d3.select(node).insert('circle', ':first-child')
+      .attr('class', 'motif-ring').attr('r', radius + 3 + i * 2.6).attr('stroke', m.color));
+    if (hits.length) d3.select(node).classed('in-motif', true);
+  }
+
+  // 3 or 4 overlaid: a folded loop is a filled dot, as "+15" would not be readable.
+  function folded(sel, colorOf) {
+    sel.select('circle').style('fill', colorOf);
+    sel.append('title').text(d => `${d.count} more residues: click to show`);
+  }
+
+  // 3 or 4 overlaid: the label if every receptor has the same one here, else nothing.
+  function sharedLabel(rs) {
+    const labels = rs.map(r => (r ? labelFor(r) : null));
+    return labels.every(l => l != null && l === labels[0]) ? labels[0] : '';
+  }
+
   function markSelected() {
     svg.selectAll('g.bead, g.ghost').classed('selected', d =>
-      (d.r && d.r.seq === state.selA) || (d.rb && d.rb.seq === state.selB));
+      d.rs.some((r, k) => r && r.seq === state.selected[k]));
     svg.selectAll('.selected').raise();
   }
 
@@ -191,7 +253,7 @@ export function createSnakePlot(svgEl, receptor, template, {
   // Make sure every residue of the active motifs is visible (e.g. C45x50 in ECL2).
   function revealMotifs() {
     const generics = new Set(state.motifs.flatMap(m => m.generic));
-    [receptor, overlay ? partner : null].filter(Boolean).forEach(rec =>
+    all.forEach(rec =>
       rec.residues.filter(r => generics.has(r.generic)).forEach(r => reveal(rec, r.seq)));
   }
 
@@ -210,10 +272,10 @@ export function createSnakePlot(svgEl, receptor, template, {
       if (key === 'custom') revealCustom();
       render();
     },
-    // seqA: residue of this plot's receptor; seqB: of the partner (overlay only).
-    select(seqA, seqB = null) {
-      state.selA = seqA; state.selB = seqB;
-      const changed = reveal(receptor, seqA) | (overlay ? reveal(partner, seqB) : false);
+    // seqs: the residue number to select in the receptor and, in an overlay, in each partner.
+    select(seqs) {
+      state.selected = seqs;
+      const changed = all.filter((rec, k) => reveal(rec, seqs[k])).length;
       if (changed) render(); else markSelected();
     },
   };

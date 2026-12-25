@@ -12,7 +12,7 @@ TAS2R46) and the page says so under the plot. Every class has motif presets; the
 individual receptors are listed in site/js/motifs.js. The site opens on
 ADRB2. Tabs along the top hold the open receptors: click one to view
 it, × to close it. **+ Add GPCR** is a pull-down with a search box that opens
-another in a tab. Tick **Compare** on a tab, or search in **Compare with…**, to
+another in a tab. Tick **Compare** on a tab to
 compare up to four receptors of one class; untick to take one out (its tab
 stays). The comparison is remembered while you view single receptors, and the
 **Compare (n)** tab brings it back. The full list by ligand type and family is
@@ -22,9 +22,11 @@ tabs are DEFAULT_TABS in site/js/tabs.js. Each receptor page is at
 Every page uses the same plot frame, so a residue with the same generic number
 sits on the same spot on every receptor.
 
-View modes: **Single**, **Side by side** (2 to 4 plots in rows of two, linked
-selection) and **Overlay** (two receptors in the same template slots; a split
-bead means the amino acids differ). "Compare" colouring: green if all compared
+View modes: **Single**, **Side by side** (two plots, linked selection) and
+**Overlay** (two to four receptors in the same template slots; three or four
+are always overlaid). With two, a split bead means the amino acids differ. With
+three or four, a bead has a letter only if all share it; hover to see each
+residue. Loops are drawn in each receptor's own colour. "Compare" colouring: green if all compared
 receptors have the same residue, yellow if all are similar, red if any differs.
 In a comparison the 3D viewer shows the AlphaFold models superposed on their
 shared TM C-alphas, one colour each, with a show/hide button per model.

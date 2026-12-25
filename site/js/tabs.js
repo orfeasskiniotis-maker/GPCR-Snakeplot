@@ -31,9 +31,9 @@ export function createTabs(el, known, { onChange }) {
 
   read();
 
-  // The tabs are redrawn often; the pull-downs stay, so typing is never interrupted.
-  const strip = node('div', 'tab-strip', ''), addWrap = node('div', '', ''), compareWrap = node('div', '', '');
-  el.replaceChildren(strip, addWrap, compareWrap);
+  // The tabs are redrawn often; the pull-down stays, so typing is never interrupted.
+  const strip = node('div', 'tab-strip', ''), addWrap = node('div', '', '');
+  el.replaceChildren(strip, addWrap);
 
   createPicker(addWrap, {
     label: 'Add a GPCR',
@@ -42,16 +42,6 @@ export function createTabs(el, known, { onChange }) {
     onPick: entry => { location.hash = entry; },   // main.js shows it, which adds the tab
     footer: `<a class="picker-all" href="#all">Browse all ${all.length} by family</a>`,
   }).setLabel('+ Add GPCR');
-
-  const comparePicker = createPicker(compareWrap, {
-    label: 'Compare with a GPCR',
-    rows: () => all.filter(r => !blockedBecause(r.entry) && !base().includes(r.entry)),
-    tag: r => (open.includes(r.entry) ? 'open' : ''),
-    blocked: () => all.filter(r => blockedBecause(r.entry) || base().includes(r.entry)),
-    note: r => blockedBecause(r.entry)
-      || (compared.includes(r.entry) ? `${nameOf(r.entry)} is already in the comparison.` : `${nameOf(r.entry)} is the one you are viewing.`),
-    onPick: add,
-  });
 
   // ------------------------------------------------------------ comparison
   // What the next ticked receptor joins: the comparison, or if there is none
@@ -167,8 +157,6 @@ export function createTabs(el, known, { onChange }) {
     strip.replaceChildren(...tabs);
     const list = !active && !comparing;
     addWrap.classList.toggle('active', list);   // the full list belongs to "+ Add GPCR"
-    compareWrap.hidden = list || base().length >= MAX_COMPARE;
-    comparePicker.setLabel(base() === compared ? 'Add to comparison…' : 'Compare with…');
     onChange();
   }
 

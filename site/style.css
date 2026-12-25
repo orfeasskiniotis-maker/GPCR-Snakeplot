@@ -122,15 +122,21 @@ h1 { margin: 0; font-size: 24px; font-weight: 650; }
 
 /* View modes, set as a class on <body> */
 body.mode-single .compare-only { display: none; }
-body.mode-side .plots { grid-template-columns: 1fr 1fr; }   /* 3 or 4 plots: a second row */
+body.mode-side .plots { grid-template-columns: 1fr 1fr; }
 body:not(.mode-single) .caption { display: block; }
 body.mode-side .layout { grid-template-columns: 1fr; }
 body.mode-side #viewer3d { min-height: 480px; }
-.ghost circle { fill: var(--panel); stroke-width: 1.2; stroke-dasharray: 2.5 1.5; }
+.ghost circle:not(.motif-ring) { fill: var(--panel); stroke-width: 1.2; stroke-dasharray: 2.5 1.5; }
 .ghost text { font-size: 8.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .ghost.collapsed text { font-size: 7.5px; }
 .ghost { cursor: pointer; }
-.ghost.selected circle { stroke: var(--accent); stroke-width: 3; stroke-dasharray: none; }
+.ghost.selected circle:not(.motif-ring) { stroke: var(--accent); stroke-width: 3; stroke-dasharray: none; }
+.loop-chain { opacity: .75; }
+.bead.minor circle:not(.motif-ring) { stroke-width: 1.6; }
+.bead.minor.selected circle { stroke: var(--accent) !important; }
+.bead.minor.collapsed circle { stroke-dasharray: none; }
+.ghost.minor circle:not(.motif-ring) { stroke-width: 1.6; stroke-dasharray: none; }
+.legend .tab-dot { margin-right: 4px; }
 .ghost-chain { stroke-dasharray: 4 3; opacity: .7; }
 .bead text.half { font-size: 7px; font-weight: 700; }
 .bead line.split { stroke: rgba(0,0,0,.35); stroke-width: .8; }

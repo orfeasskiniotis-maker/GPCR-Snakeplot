@@ -8,8 +8,8 @@
 //   #all            every receptor, searchable; picking one opens it in a tab
 //
 // A comparison is drawn in one of two ways:
-//   side     one plot per receptor, in rows of two
-//   overlay  two receptors drawn into the same template slots in one plot
+//   side     one plot each, next to each other (two receptors)
+//   overlay  two to four receptors drawn into the same template slots in one plot
 // In both, the 3D viewer shows the models superposed, one colour per receptor.
 import { createSnakePlot, bounds } from './snakeplot.js';
 import { createViewer3D } from './viewer3d.js';
@@ -61,7 +61,8 @@ const short = rec => rec.gene || rec.entry_name;
 const view = { mode: 'single', color: 'segment', label: 'aa', motifs: new Set(), custom: [] };   // toolbar choices
 // view.custom: the user's highlight groups, [{id, text, color, tokens}]. They
 // are kept as typed and resolved again for each receptor shown.
-// view.mode follows from what is open: 'single' for one receptor, else view.compareAs.
+// view.mode follows from what is open: 'single' for one receptor, view.compareAs
+// for two, and always 'overlay' for three or four.
 view.compareAs = 'side';
 let recs = [];               // the receptors on screen: one, or the comparison
 let A = null;                // recs[0]
@@ -122,8 +123,8 @@ function select(rs, { focus3d = true } = {}) {
   const fmt = r => (r ? `${r.aa}${r.seq}` : '–');
   selectionLabel.textContent = [...rs.map((r, i) => (compareMode() ? `${short(recs[i])} ${fmt(r)}` : fmt(r))),
     first.display || first.segment].join(' · ');
-  if (view.mode === 'overlay') plots[0].select(rs[0]?.seq ?? null, rs[1]?.seq ?? null);
-  else plots.forEach((p, i) => p.select(rs[i]?.seq ?? null));
+  if (view.mode === 'overlay') plots[0].select(rs.map(r => r?.seq));
+  else plots.forEach((p, i) => p.select([rs[i]?.seq]));
   if (focus3d) viewer?.focus(targets3D(rs));
 }
 
@@ -180,18 +181,17 @@ async function renderPlots() {
   const caption = rec => `${dot(rec)}${rec.name} (${short(rec)})`;
   if (view.mode === 'overlay') {
     const [svg] = makeFigures([recs.map(caption).join(' &nbsp; ')]);
-    svg.setAttribute('aria-label', `Snake plots of ${recs.map(short).join(' and ')}, overlaid`);
-    plots = [createSnakePlot(svg, A, template, { ...shared, partners: [recs[1]], overlay: true, colors: recs.map(colorOf),
-      onHover: (r, event, r2) => hover(r || r2 ? [r, r2] : null, event),
-      onClick: (r, r2) => select([r, r2]) })];
+    svg.setAttribute('aria-label', `Snake plots of ${recs.map(short).join(', ')}, overlaid`);
+    plots = [createSnakePlot(svg, A, template, { ...shared, partners: recs.slice(1), overlay: true, colors: recs.map(colorOf),
+      onHover: hover, onClick: rs => select(rs) })];
   } else {
     const svgs = makeFigures(recs.map(caption));
     plots = recs.map((rec, i) => {
       svgs[i].setAttribute('aria-label', `Snake plot of ${short(rec)}`);
-      const only = r => recs.map((_, k) => (k === i ? r : null));   // this receptor's residue, in its place
+      const only = ([r]) => recs.map((_, k) => (k === i ? r : null));   // this receptor's residue, in its place
       return createSnakePlot(svgs[i], rec, template, { ...shared, partners: recs.filter(x => x !== rec),
-        onHover: (r, event) => hover(r ? only(r) : null, event),
-        onClick: r => select(only(r)) });
+        onHover: (rs, event) => hover(rs && only(rs), event),
+        onClick: rs => select(only(rs)) });
     });
   }
   selectionLabel.textContent = '';
@@ -298,7 +298,12 @@ function renderLegend() {
   else entries = [`${sw('var(--tm)', 'var(--tm-edge)')}TM helix</span>`,
                   `${sw('var(--h8)', 'var(--h8-edge)')}Helix 8</span>`,
                   `${sw('var(--loop)', 'var(--loop-edge)')}Loop / terminus</span>`];
-  if (view.mode === 'overlay') entries.push(
+  if (view.mode === 'overlay' && !['compare', 'segment'].includes(view.color)) entries.push(`<span>Bead colours are for ${short(A)}</span>`);
+  if (view.mode === 'overlay' && recs.length > 2) entries.push(
+    '<span>Letter = the same in all; no letter = they differ or one has no residue here (hover to see each)</span>',
+    `<span>Loops and ends: ${recs.map(rec => `${dot(rec)}${short(rec)}`).join(' &nbsp;')}. Filled dot = more residues, click to show</span>`,
+    `<span>Dashed circle = no residue here in ${short(A)}</span>`);
+  else if (view.mode === 'overlay') entries.push(
     `<span>Split bead = residues differ (<b style="color:${colorOf(A)}">${short(A)}</b> left, ` +
     `<b style="color:${colorOf(recs[1])}">${short(recs[1])}</b> right); dashed = ${short(recs[1])} only</span>`);
   activeMotifs().forEach(m => entries.push(
@@ -414,8 +419,10 @@ function currentSvg() {
   const els = [...document.querySelectorAll('#plots svg')];
   const full = rec => `${rec.name} (${short(rec)})`;
   const title = !compareMode() ? full(A)
-    : view.mode === 'overlay' ? recs.map(full).join(' overlaid with ') : `${recs.map(short).join(', ')} compared`;
-  const captions = view.mode === 'side' ? recs.map(rec => ({ text: full(rec), color: colorOf(rec) })) : [];
+    : view.mode === 'overlay' ? `${recs.map(short).join(', ')} overlaid` : `${recs.map(short).join(', ')} compared`;
+  // One caption per plot, each a list of names in their colours.
+  const names = recs.map(rec => ({ text: full(rec), color: colorOf(rec) }));
+  const captions = view.mode === 'overlay' ? [names] : view.mode === 'side' ? names.map(n => [n]) : [];
   const subtitle = [A.class, `colour: ${COLOR_NAMES[view.color]}`,
     ...view.custom.map(g => `highlight ${g.text}`),
     ...activeMotifs().map(m => `motif ${m.name}`)].join(' · ');
@@ -471,8 +478,7 @@ async function show(entries) {
   if (request !== routeRequest) return;   // another tab was clicked meanwhile
   const was = compareMode();
   recs = loaded; A = recs[0]; template = tpl;
-  if (recs.length > 2) view.compareAs = 'side';   // an overlay holds two
-  view.mode = compareMode() ? view.compareAs : 'single';
+  view.mode = !compareMode() ? 'single' : recs.length > 2 ? 'overlay' : view.compareAs;
   // Compare colouring only makes sense in a comparison; switch it on/off with it.
   if (compareMode() && !was) view.color = 'compare';
   if (!compareMode() && view.color === 'compare') view.color = 'segment';
@@ -512,13 +518,13 @@ addEventListener('hashchange', route);
 function setOn(group, value) {
   group.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.value === value));
 }
-// Overlay is only offered for two receptors: a split bead has room for two letters.
+// Side by side is only offered for two receptors; three or four are overlaid.
 function updateModeButtons() {
   const group = document.querySelector('.group[data-control="mode"]');
   setOn(group, view.mode);
-  const overlay = group.querySelector('[data-value="overlay"]');
-  overlay.disabled = tabs.base.length > 2;
-  overlay.title = overlay.disabled ? 'Overlay works with two GPCRs. Untick some to use it.' : '';
+  const side = group.querySelector('[data-value="side"]');
+  side.disabled = tabs.base.length > 2;
+  side.title = side.disabled ? 'Side by side works with two GPCRs. Three or four are overlaid.' : '';
 }
 // Single, side by side or overlay. The first and the others are different
 // addresses, so switching between them goes through route() like a tab click.

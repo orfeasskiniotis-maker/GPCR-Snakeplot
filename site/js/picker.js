@@ -1,5 +1,5 @@
 // A button that opens a pull-down list of receptors with a search box.
-// Used twice in the tab row: "+ Add GPCR" and "Compare with".
+// The tab row uses it for "+ Add GPCR".
 //
 // Keyboard: type to filter, up/down to move, Enter to choose, Escape to close.
 import { escape, searchText } from './index-page.js';
@@ -8,9 +8,7 @@ let count = 0;   // gives every picker its own element ids
 
 // rows():    the receptors to offer (index rows), asked for each time it opens
 // tag(r):    optional small note on the right of a row
-// blocked(): optional receptors that cannot be chosen; if the search matches
-//            some of them, note(r) explains why instead of just showing nothing
-export function createPicker(wrap, { label, rows, onPick, tag = () => '', blocked = () => [], note = () => '', footer = '' }) {
+export function createPicker(wrap, { label, rows, onPick, tag = () => '', footer = '' }) {
   const id = `picker-${++count}`;
   wrap.classList.add('picker');
   wrap.innerHTML = `
@@ -40,8 +38,7 @@ export function createPicker(wrap, { label, rows, onPick, tag = () => '', blocke
       (family ? `<div class="picker-family" role="presentation">${escape(family)}</div>` : '') +
       rs.map(r => `<div class="picker-row" role="option" id="${id}-${i}" data-i="${i++}">
         <b>${escape(r.gene || r.entry)}</b><span>${escape(r.name)}</span><small>${escape(tag(r))}</small></div>`).join('')).join('');
-    const other = q ? blocked().find(r => matches(r, words)) : null;
-    if (!hits.length) list.innerHTML = `<p class="picker-note">${escape(other ? note(other) : `No GPCR matches “${input.value.trim()}”.`)}</p>`;
+    if (!hits.length) list.innerHTML = `<p class="picker-note">No GPCR matches “${escape(input.value.trim())}”.</p>`;
     list.scrollTop = 0;
     move(0);
   }
