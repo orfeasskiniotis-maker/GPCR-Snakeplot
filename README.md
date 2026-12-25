@@ -9,8 +9,12 @@ inactive-state experimental structures placed in the membrane by OPM (one per
 receptor: A 64, B1 5, C 8, F 4). B2 and T2 have no usable inactive
 structures, so their templates are measured on one AlphaFold model (ADGRL3,
 TAS2R46) and the page says so under the plot. Every class has motif presets; the exceptions found on
-individual receptors are listed in site/js/motifs.js. The home page lists them by ligand type and family
-with a search box; each receptor page is at #<entry_name>, e.g. #adrb2_human.
+individual receptors are listed in site/js/motifs.js. The site opens on
+ADRB2. Tabs along the top hold the open receptors: click one to view it, "vs"
+to compare it with the current one, × to close it, and **+ Add GPCR** (#all) to
+pick another from the searchable list by ligand type and family. The opening
+tabs are DEFAULT_TABS in site/js/tabs.js. Each receptor page is at
+#<entry_name>, e.g. #adrb2_human.
 Every page uses the same plot frame, so a residue with the same generic number
 sits on the same spot on every receptor.
 
@@ -49,7 +53,8 @@ pipeline/                Python: download data and write static JSON
   batch_build.py         Every receptor of a class + site/data/index.json
 site/                    Static website, no build step
   index.html, style.css
-  js/main.js             routing (index / receptor), data loading, plot <-> 3D, toolbar
+  js/main.js             routing (receptor / list), data loading, plot <-> 3D, toolbar
+  js/tabs.js             the row of open receptors: switch, compare, add, close
   js/index-page.js       searchable receptor list
   js/layout.js           helix residues from template slots; loops/termini as curves
   js/snakeplot.js        SVG drawing and interaction (D3)

@@ -35,14 +35,25 @@ h1 { margin: 0; font-size: 24px; font-weight: 650; }
 .meta { margin: 4px 0 0; color: var(--muted); }
 .meta a { text-decoration: none; border-bottom: 1px solid var(--line); }
 
-/* Receptor tabs */
-.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 14px; border-bottom: 1px solid var(--line); }
-.tabs button {
-  border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600;
-  padding: 8px 14px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
+/* GPCR tabs: one per open receptor, always at the top of the page */
+.tabs {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px;
+  padding: 10px 24px 0; background: var(--button); border-bottom: 1px solid var(--line);
 }
-.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
-.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tab, .tab-add { display: flex; align-items: center; border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0; margin-bottom: -1px; }
+.tab-link, .tab-add { padding: 8px 12px; color: var(--muted); font-weight: 600; text-decoration: none; }
+.tab:hover, .tab-add:hover { background: var(--line); }
+.tab.active, .tab-add.active { background: var(--panel); border-color: var(--line); }
+.tab.active .tab-link, .tab-add.active { color: var(--text); }
+.tab button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; padding: 3px 6px; border-radius: 5px; }
+.tab button:last-child { margin-right: 6px; }
+.tab button:hover { background: var(--button-on); color: var(--button-on-text); }
+.tab .tab-vs { border: 1px solid var(--chain); padding: 1px 6px; }
+.tab .tab-close { font-size: 15px; line-height: 1; }
+.tab-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.tab-dot.a { background: #2f6fd6; }   /* RECEPTOR_COLORS in js/colors.js */
+.tab-dot.b { background: #e0702b; }
+.tabs a:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 .layout {
   display: grid;
@@ -124,10 +135,12 @@ body.mode-side #viewer3d { min-height: 480px; }
 .legend .swatch { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.25); }
 .hint { margin: 6px 4px 0; font-size: 12px; color: var(--muted); }
 
-.viewer-panel { display: flex; flex-direction: column; overflow: hidden; }
+/* --viewer-inset is set in main.js: the distance from the top of the plot panel to
+   the TM1, TM2... labels. The viewer is shortened by that much at both ends. */
+.viewer-panel { display: flex; flex-direction: column; overflow: hidden; margin-block: var(--viewer-inset, 0px); }
 .viewer-head { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .selection { color: var(--text); font-weight: 600; }
-#viewer3d { position: relative; flex: 1; min-height: 520px; }
+#viewer3d { position: relative; flex: 1; min-height: 360px; }
 
 .credits { padding: 0 24px 24px; color: var(--muted); font-size: 12px; }
 
@@ -146,7 +159,7 @@ body.mode-side #viewer3d { min-height: 480px; }
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; padding: 8px 16px 16px; }
   body.mode-side .plots { grid-template-columns: 1fr; }
-  .page-header, .credits { padding-left: 16px; padding-right: 16px; }
+  .tabs, .page-header, .credits { padding-left: 16px; padding-right: 16px; }
   #viewer3d { min-height: 420px; }
 }
 @media (max-width: 600px) {
@@ -167,9 +180,7 @@ body.mode-side #viewer3d { min-height: 480px; }
 html[data-view="index"] #receptor-view { display: none; }
 html[data-view="receptor"] #index-view { display: none; }
 
-.crumbs { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-.crumbs a { color: var(--accent); text-decoration: none; font-weight: 600; }
-.crumbs a::before { content: "← "; }
+.crumbs { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 
 .index-view { padding: 24px 24px 8px; max-width: 1100px; }
 .index-head h1 { font-size: 26px; }
