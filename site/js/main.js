@@ -414,16 +414,9 @@ motifGroup.addEventListener('click', e => {
 });
 
 // ------------------------------------------------- partner (compare with)
-// A dropdown of every receptor of the same class, grouped by family.
+// Chosen from the "Compare with" pull-down or the "vs" button on a tab (tabs.js).
 // Default partner: another open tab, else the next receptor in A's family, else
 // the class reference.
-const compareSelect = document.getElementById('compare-with');
-function fillPartnerSelect() {
-  const same = index.filter(r => r.class === A.class_template && r.entry !== A.entry_name);
-  const groups = d3.groups(same, r => r.family);
-  compareSelect.innerHTML = groups.map(([fam, rs]) =>
-    `<optgroup label="${fam}">${rs.map(r => `<option value="${r.entry}">${r.gene} · ${r.name}</option>`).join('')}</optgroup>`).join('');
-}
 // preferred: entry names to try first, in order.
 function choosePartner(entry, preferred) {
   const meta = byEntry.get(entry);
@@ -438,16 +431,11 @@ async function setPartner(entry) {
   const a = A, rec = await loadReceptor(entry);
   if (A !== a) return;   // the tab was switched while loading
   B = rec;
-  compareSelect.value = entry;
 }
-compareSelect.addEventListener('change', async () => {
-  await setPartner(compareSelect.value);
-  await renderPlots(); await render3D();
-});
 
 // ------------------------------------------------------------------ routing
 const tabs = createTabs(document.getElementById('tabs'), byEntry, {
-  // "vs" on a tab: show it next to the current receptor (or stay in Overlay).
+  // "vs" on a tab, or a choice in the pull-down: show it next to the current receptor (or stay in Overlay).
   async onCompare(entry) {
     await setPartner(entry);
     if (compareMode()) { await renderPlots(); await render3D(); }
@@ -469,8 +457,6 @@ async function showReceptor(entry) {
   document.documentElement.dataset.view = 'receptor';
   if (fromList) scrollTo(0, 0);
   tip.hidden = true;
-  fillPartnerSelect();
-  compareSelect.value = partnerEntry;
   renderMotifButtons();
   await renderPlots();
   renderChips();

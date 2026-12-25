@@ -11,8 +11,10 @@ structures, so their templates are measured on one AlphaFold model (ADGRL3,
 TAS2R46) and the page says so under the plot. Every class has motif presets; the exceptions found on
 individual receptors are listed in site/js/motifs.js. The site opens on
 ADRB2. Tabs along the top hold the open receptors: click one to view it, "vs"
-to compare it with the current one, × to close it, and **+ Add GPCR** (#all) to
-pick another from the searchable list by ligand type and family. The opening
+to compare it with the current one, × to close it, and use the two pull-downs with
+a search box: **+ Add GPCR** opens another receptor in a tab, **Compare with…**
+shows one of the same class side by side. The full list by ligand type and
+family is at #all. The opening
 tabs are DEFAULT_TABS in site/js/tabs.js. Each receptor page is at
 #<entry_name>, e.g. #adrb2_human.
 Every page uses the same plot frame, so a residue with the same generic number
@@ -55,6 +57,7 @@ site/                    Static website, no build step
   index.html, style.css
   js/main.js             routing (receptor / list), data loading, plot <-> 3D, toolbar
   js/tabs.js             the row of open receptors: switch, compare, add, close
+  js/picker.js           searchable pull-down used by the tab row
   js/index-page.js       searchable receptor list
   js/layout.js           helix residues from template slots; loops/termini as curves
   js/snakeplot.js        SVG drawing and interaction (D3)

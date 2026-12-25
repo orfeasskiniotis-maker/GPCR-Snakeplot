@@ -1,11 +1,14 @@
-// The home page: every receptor, grouped by class, ligand type and family, with a
+// The full list (#all): every receptor, grouped by class, ligand type and family, with a
 // search box that matches gene, receptor name, UniProt name, accession or family.
 
-const escape = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export const escape = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// The text a search is matched against, in lower case.
+export const searchText = r =>
+  [r.gene, r.name, r.entry, r.accession, r.family, r.ligand_type].join(' ').toLowerCase();
 
 export function renderIndex(index, { list, search, summary }) {
-  const haystack = r => [r.gene, r.name, r.entry, r.accession, r.family, r.ligand_type].join(' ').toLowerCase();
-  const prepared = index.map(r => ({ r, text: haystack(r) }));
+  const prepared = index.map(r => ({ r, text: searchText(r) }));
   const CLASS_NAMES = { A: 'Class A (Rhodopsin)', B1: 'Class B1 (Secretin)',
     B2: 'Class B2 (Adhesion)', C: 'Class C (Glutamate)', F: 'Class F (Frizzled)', T2: 'Class T2 (Taste 2)' };
   const families = new Set(index.map(r => r.family)).size;
