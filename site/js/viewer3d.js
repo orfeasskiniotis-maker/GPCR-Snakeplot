@@ -1,13 +1,14 @@
-// The 3D viewer (Mol*). Loads one or two AlphaFold models and lets the snake
+// The 3D viewer (Mol*). Loads one to four AlphaFold models and lets the snake
 // plot focus, highlight and pick residues by (model index, sequence number).
 // Models come from the pipeline already superposed on the class reference,
-// so two receptors loaded together sit on top of each other.
+// so receptors loaded together sit on top of each other.
 //
 // The Mol* "viewer" bundle does not export its query helpers, so residues
 // are found by walking the loaded structure directly (residueLoci below).
 
-export async function createViewer3D(el, models, { onPick }) {
-  let model = models[0];
+export async function createViewer3D(el, { onPick }) {
+  let model = null;
+  let hidden = new Set();   // numbers of the models switched off
   const viewer = await molstar.Viewer.create(el, {
     layoutIsExpanded: false,
     layoutShowControls: false,
@@ -41,6 +42,7 @@ export async function createViewer3D(el, models, { onPick }) {
   // to paint each receptor in a single colour; leave it out for pLDDT colours.
   async function load(list, colors = null) {
     model = list[0];
+    hidden = new Set();
     await plugin.clear();
     for (const m of list) await viewer.loadStructureFromUrl(m.file, 'mmcif', false);
     if (colors) {
@@ -52,8 +54,6 @@ export async function createViewer3D(el, models, { onPick }) {
     }
     orient();
   }
-  await load(models);
-
   const structures = () => plugin.managers.structure.hierarchy.current.structures.map(s => s.cell.obj?.data);
 
   // A Mol* "loci" (selection) covering every atom of one residue of model `index`.
@@ -90,12 +90,19 @@ export async function createViewer3D(el, models, { onPick }) {
     onPick(Math.max(index, 0), seq);
   });
 
-  // targets: [{index, seq}, ...]; entries with seq == null are skipped.
-  const lociFor = targets => targets.filter(t => t.seq != null)
+  // targets: [{index, seq}, ...]; entries with seq == null or a hidden model are skipped.
+  const lociFor = targets => targets.filter(t => t.seq != null && !hidden.has(t.index))
     .map(t => residueLoci(t.index, t.seq)).filter(Boolean);
 
   return {
     load,
+    // Show or hide model number `index` without loading it again.
+    setVisible(index, on) {
+      const s = plugin.managers.structure.hierarchy.current.structures[index];
+      if (!s) return;
+      on ? hidden.delete(index) : hidden.add(index);
+      plugin.managers.structure.hierarchy.toggleVisibility([s], on ? 'show' : 'hide');
+    },
     resize() { viewer.handleResize(); },
     focus(targets) {
       const all = lociFor(targets);

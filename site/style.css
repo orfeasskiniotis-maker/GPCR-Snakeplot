@@ -33,6 +33,7 @@ a { color: inherit; }
 h1 { margin: 0; font-size: 24px; font-weight: 650; }
 .gene { font-size: 15px; color: var(--muted); font-weight: 600; }
 .meta { margin: 4px 0 0; color: var(--muted); }
+.meta-row { display: inline-block; margin-right: 22px; }
 .meta a { text-decoration: none; border-bottom: 1px solid var(--line); }
 
 /* GPCR tabs: one per open receptor, always at the top of the page */
@@ -47,8 +48,16 @@ h1 { margin: 0; font-size: 24px; font-weight: 650; }
 .tab.active .tab-link, .picker.active .picker-button { color: var(--text); }
 .tab button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; padding: 3px 6px; border-radius: 5px; }
 .tab button:last-child { margin-right: 6px; }
-.tab button:hover { background: var(--button-on); color: var(--button-on-text); }
-.tab .tab-vs { border: 1px solid var(--chain); padding: 1px 6px; }
+.tab button:not([aria-disabled]):hover { background: var(--button-on); color: var(--button-on-text); }
+.tab .tab-compare { display: inline-flex; align-items: center; gap: 5px; }
+.tab-compare::before {   /* the tick box */
+  content: ""; width: 13px; height: 13px; border: 1.5px solid var(--muted); border-radius: 3px; background: var(--panel);
+  font-size: 11px; line-height: 10px; text-align: center;
+}
+.tab-compare.on { color: var(--text) !important; }
+.tab-compare.on::before { content: "✓"; background: var(--button-on); border-color: var(--button-on); color: var(--button-on-text); }
+.tab-compare[aria-disabled] { opacity: .45; cursor: not-allowed !important; }
+.tab-compare:hover.on { color: var(--button-on-text) !important; }
 .tab .tab-close { font-size: 15px; line-height: 1; }
 .tab-strip { display: contents; }
 
@@ -75,8 +84,6 @@ h1 { margin: 0; font-size: 24px; font-weight: 650; }
 .picker-note { margin: 0; padding: 10px 8px; color: var(--muted); font-size: 13px; }
 .picker-all { display: block; margin-top: 6px; padding: 8px 8px 4px; border-top: 1px solid var(--line); font-size: 13px; }
 .tab-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
-.tab-dot.a { background: #2f6fd6; }   /* RECEPTOR_COLORS in js/colors.js */
-.tab-dot.b { background: #e0702b; }
 .tabs a:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 .layout {
@@ -114,9 +121,8 @@ h1 { margin: 0; font-size: 24px; font-weight: 650; }
 .caption .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
 
 /* View modes, set as a class on <body> */
-body:not(.mode-side) .side-only { display: none; }
 body.mode-single .compare-only { display: none; }
-body.mode-side .plots { grid-template-columns: 1fr 1fr; }
+body.mode-side .plots { grid-template-columns: 1fr 1fr; }   /* 3 or 4 plots: a second row */
 body:not(.mode-single) .caption { display: block; }
 body.mode-side .layout { grid-template-columns: 1fr; }
 body.mode-side #viewer3d { min-height: 480px; }
@@ -128,7 +134,7 @@ body.mode-side #viewer3d { min-height: 480px; }
 .ghost-chain { stroke-dasharray: 4 3; opacity: .7; }
 .bead text.half { font-size: 7px; font-weight: 700; }
 .bead line.split { stroke: rgba(0,0,0,.35); stroke-width: .8; }
-#snakeplot { width: 100%; height: auto; display: block; }
+.plots svg { width: 100%; height: auto; display: block; }
 
 /* Snake plot elements */
 .membrane { fill: var(--membrane); stroke: none; }
@@ -159,6 +165,17 @@ body.mode-side #viewer3d { min-height: 480px; }
    the TM1, TM2... labels. The viewer is shortened by that much at both ends. */
 .viewer-panel { display: flex; flex-direction: column; overflow: hidden; margin-block: var(--viewer-inset, 0px); }
 .viewer-head { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.viewer-head { flex-wrap: wrap; align-items: center; }
+.model-toggles { display: flex; flex-wrap: wrap; gap: 4px; }
+.model-toggles:empty { display: none; }
+.model-toggles button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; font: inherit; font-size: 12.5px; cursor: pointer;
+  color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+}
+.model-toggles button[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; background: var(--button); }
+.model-toggles button[aria-pressed="false"] .tab-dot { opacity: .3; }
+.model-toggles .tab-dot { margin: 0; }
+.group button:disabled { opacity: .45; cursor: not-allowed; }
 .selection { color: var(--text); font-weight: 600; }
 #viewer3d { position: relative; flex: 1; min-height: 360px; }
 
@@ -185,7 +202,7 @@ body.mode-side #viewer3d { min-height: 480px; }
 @media (max-width: 600px) {
   /* On phones the plot keeps a readable size and scrolls sideways inside its panel. */
   .plot-wrap { overflow-x: auto; }
-  #snakeplot { min-width: 640px; }
+  .plots svg { min-width: 640px; }
 }
 
 /* Motif rings and toolbar */

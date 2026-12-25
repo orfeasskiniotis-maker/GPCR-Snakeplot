@@ -10,21 +10,24 @@ receptor: A 64, B1 5, C 8, F 4). B2 and T2 have no usable inactive
 structures, so their templates are measured on one AlphaFold model (ADGRL3,
 TAS2R46) and the page says so under the plot. Every class has motif presets; the exceptions found on
 individual receptors are listed in site/js/motifs.js. The site opens on
-ADRB2. Tabs along the top hold the open receptors: click one to view it, "vs"
-to compare it with the current one, × to close it, and use the two pull-downs with
-a search box: **+ Add GPCR** opens another receptor in a tab, **Compare with…**
-shows one of the same class side by side. The full list by ligand type and
-family is at #all. The opening
+ADRB2. Tabs along the top hold the open receptors: click one to view
+it, × to close it. **+ Add GPCR** is a pull-down with a search box that opens
+another in a tab. Tick **Compare** on a tab, or search in **Compare with…**, to
+compare up to four receptors of one class; untick to take one out (its tab
+stays). The comparison is remembered while you view single receptors, and the
+**Compare (n)** tab brings it back. The full list by ligand type and family is
+at #all, a comparison at e.g. #adrb2_human+drd2_human. The opening
 tabs are DEFAULT_TABS in site/js/tabs.js. Each receptor page is at
 #<entry_name>, e.g. #adrb2_human.
 Every page uses the same plot frame, so a residue with the same generic number
 sits on the same spot on every receptor.
 
-View modes: **Single**, **Side by side** (two plots, linked selection) and
-**Overlay** (both receptors in the same template slots; a split bead means the
-amino acids differ). "Compare" colouring marks identical / similar / different
-residues. In both compare modes the 3D viewer shows the two AlphaFold models
-superposed on their shared TM C-alphas.
+View modes: **Single**, **Side by side** (2 to 4 plots in rows of two, linked
+selection) and **Overlay** (two receptors in the same template slots; a split
+bead means the amino acids differ). "Compare" colouring: green if all compared
+receptors have the same residue, yellow if all are similar, red if any differs.
+In a comparison the 3D viewer shows the AlphaFold models superposed on their
+shared TM C-alphas, one colour each, with a show/hide button per model.
 
 Motif presets (E/DRY, ionic lock, CWxP, PIF, Na⁺ site, NPxxY, disulfide)
 ring their residues on the plot and select them in 3D; several can be on at
@@ -56,7 +59,7 @@ pipeline/                Python: download data and write static JSON
 site/                    Static website, no build step
   index.html, style.css
   js/main.js             routing (receptor / list), data loading, plot <-> 3D, toolbar
-  js/tabs.js             the row of open receptors: switch, compare, add, close
+  js/tabs.js             the row of open receptors and which of them are compared
   js/picker.js           searchable pull-down used by the tab row
   js/index-page.js       searchable receptor list
   js/layout.js           helix residues from template slots; loops/termini as curves
