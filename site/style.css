@@ -40,16 +40,40 @@ h1 { margin: 0; font-size: 24px; font-weight: 650; }
   display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px;
   padding: 10px 24px 0; background: var(--button); border-bottom: 1px solid var(--line);
 }
-.tab, .tab-add { display: flex; align-items: center; border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0; margin-bottom: -1px; }
-.tab-link, .tab-add { padding: 8px 12px; color: var(--muted); font-weight: 600; text-decoration: none; }
-.tab:hover, .tab-add:hover { background: var(--line); }
-.tab.active, .tab-add.active { background: var(--panel); border-color: var(--line); }
-.tab.active .tab-link, .tab-add.active { color: var(--text); }
+.tab, .tabs .picker { display: flex; align-items: center; border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0; margin-bottom: -1px; }
+.tab-link, .picker-button { padding: 8px 12px; color: var(--muted); font-weight: 600; text-decoration: none; }
+.tab:hover, .tabs .picker:hover { background: var(--line); }
+.tab.active, .tabs .picker.active { background: var(--panel); border-color: var(--line); }
+.tab.active .tab-link, .picker.active .picker-button { color: var(--text); }
 .tab button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; padding: 3px 6px; border-radius: 5px; }
 .tab button:last-child { margin-right: 6px; }
 .tab button:hover { background: var(--button-on); color: var(--button-on-text); }
 .tab .tab-vs { border: 1px solid var(--chain); padding: 1px 6px; }
 .tab .tab-close { font-size: 15px; line-height: 1; }
+.tab-strip { display: contents; }
+
+/* Searchable pull-downs in the tab row (picker.js) */
+.picker { position: relative; }
+.picker-button { border: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; }
+.picker-arrow { margin-left: 6px; font-size: 11px; }
+.picker-panel {
+  position: absolute; z-index: 900; top: 100%; left: 0; width: 360px; max-width: calc(100vw - 16px);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 0 0 10px 10px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.18); padding: 8px;
+}
+.picker-panel input {
+  width: 100%; font: inherit; font-size: 16px; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text);
+}
+.picker-panel input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.picker-list { max-height: min(380px, 55vh); overflow-y: auto; margin-top: 6px; }
+.picker-family { padding: 8px 8px 2px; font-size: 12px; color: var(--muted); }
+.picker-row { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+.picker-row span { flex: 1; min-width: 0; color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picker-row small { color: var(--muted); font-size: 11.5px; }
+.picker-row:hover, .picker-row.current { background: var(--tm); }
+.picker-note { margin: 0; padding: 10px 8px; color: var(--muted); font-size: 13px; }
+.picker-all { display: block; margin-top: 6px; padding: 8px 8px 4px; border-top: 1px solid var(--line); font-size: 13px; }
 .tab-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
 .tab-dot.a { background: #2f6fd6; }   /* RECEPTOR_COLORS in js/colors.js */
 .tab-dot.b { background: #e0702b; }
@@ -88,10 +112,6 @@ h1 { margin: 0; font-size: 24px; font-weight: 650; }
 .plot-wrap { width: 100%; margin: 0; min-width: 0; }
 .caption { display: none; font-weight: 650; font-size: 13px; padding: 2px 4px 4px; }
 .caption .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
-.group select {
-  border: 1px solid var(--line); background: var(--button); color: var(--text);
-  border-radius: 6px; padding: 3px 6px; font: inherit; font-size: 12.5px;
-}
 
 /* View modes, set as a class on <body> */
 body:not(.mode-side) .side-only { display: none; }

@@ -1,9 +1,14 @@
 // The row of GPCR tabs at the top of the page.
 //
-// Each open receptor is one tab. Clicking a tab only changes the address hash
+// Each open receptor is one tab. After the tabs come two searchable pull-downs
+// (picker.js): "+ Add GPCR" opens a receptor in a new tab, "Compare with" shows
+// one next to the current receptor. Clicking a tab only changes the address hash
 // (#adrb2_human); main.js listens for that and draws the receptor. The list of
 // open tabs is kept in sessionStorage, so a page reload keeps your tabs while
 // opening the site fresh starts from DEFAULT_TABS.
+
+import { createPicker } from './picker.js';
+import { escape } from './index-page.js';
 
 export const DEFAULT_TABS = ['adrb2_human', 'drd2_human'];   // the first one is the opening page
 const KEY = 'gpcr-tabs';
@@ -12,6 +17,31 @@ const KEY = 'gpcr-tabs';
 export function createTabs(el, known, { onCompare }) {
   let open = read();
   let shown = { active: null, partner: null, comparing: false };
+  const all = [...known.values()];
+
+  // The tabs are redrawn often; the pull-downs stay, so typing is never interrupted.
+  const strip = node('div', 'tab-strip', ''), addWrap = node('div', '', ''), compareWrap = node('div', '', '');
+  el.replaceChildren(strip, addWrap, compareWrap);
+
+  createPicker(addWrap, {
+    label: 'Add a GPCR',
+    rows: () => all,
+    tag: r => (open.includes(r.entry) ? 'open' : `Class ${r.class}`),
+    onPick: entry => { location.hash = entry; },   // main.js shows it, which adds the tab
+    footer: `<a class="picker-all" href="#all">Browse all ${all.length} by family</a>`,
+  }).setLabel('+ Add GPCR');
+
+  // Two receptors can only be compared within a class: they share a template.
+  const classOf = entry => known.get(entry).class;
+  const comparePicker = createPicker(compareWrap, {
+    label: 'Compare with a GPCR',
+    rows: () => all.filter(r => r.class === classOf(shown.active) && r.entry !== shown.active),
+    tag: r => (open.includes(r.entry) ? 'open' : ''),
+    blocked: () => all.filter(r => r.class !== classOf(shown.active) || r.entry === shown.active),
+    note: r => (r.entry === shown.active ? `${nameOf(r.entry)} is the one you are viewing.`
+      : `${nameOf(r.entry)} is Class ${r.class}. ${nameOf(shown.active)} is Class ${classOf(shown.active)}, and only GPCRs of the same class can be compared.`),
+    onPick: onCompare,
+  });
 
   function read() {
     let saved = null;
@@ -30,11 +60,11 @@ export function createTabs(el, known, { onCompare }) {
     if (title) n.title = title;
     return n;
   }
-  const nameOf = entry => known.get(entry).gene || entry;
+  function nameOf(entry) { return known.get(entry).gene || entry; }
 
   function draw() {
     const { active, partner, comparing } = shown;
-    el.replaceChildren(...open.map(entry => {
+    strip.replaceChildren(...open.map(entry => {
       const role = entry === active ? 'a' : comparing && entry === partner ? 'b' : '';
       const tab = node('div', `tab${entry === active ? ' active' : ''}`, '');
 
@@ -44,7 +74,6 @@ export function createTabs(el, known, { onCompare }) {
       if (comparing && role) link.prepend(node('span', `tab-dot ${role}`, ''));   // blue / orange, as in the plots
       tab.append(link);
 
-      // Two receptors can only be compared within a class: they share a template.
       if (active && !role && known.get(entry).class === known.get(active).class) {
         const vs = node('button', 'tab-vs', 'vs', `Compare ${nameOf(active)} with ${nameOf(entry)}`);
         vs.setAttribute('aria-label', vs.title);
@@ -59,9 +88,10 @@ export function createTabs(el, known, { onCompare }) {
       }
       return tab;
     }));
-    const add = node('a', `tab-add${active ? '' : ' active'}`, '+ Add GPCR', 'Choose from all receptors');
-    add.href = '#all';
-    el.append(add);
+    addWrap.classList.toggle('active', !active);   // the full list belongs to "+ Add GPCR"
+    compareWrap.hidden = !active;
+    comparePicker.setLabel(comparing
+      ? `<span class="tab-dot b"></span>Compared with ${escape(nameOf(partner))}` : 'Compare with…');
   }
 
   function remove(entry) {
