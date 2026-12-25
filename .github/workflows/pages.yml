@@ -25,6 +25,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # Browsers keep each file for about 10 minutes, so right after a deploy a visitor
+      # could get the new page with old scripts. Adding ?v=<commit> to our own CSS and JS
+      # addresses gives every deploy new ones. Only the published copy is changed.
+      - name: Version the CSS and JS addresses
+        run: |
+          v="${GITHUB_SHA::8}"
+          sed -i -E "s#(href=\"style\.css|src=\"js/main\.js)\"#\1?v=$v\"#" site/index.html
+          sed -i -E "s#(from '\./[a-z0-9-]+\.js)'#\1?v=$v'#" site/js/*.js
+          test "$(grep -c "?v=$v" site/index.html)" = 2   # stop the deploy if the page changed shape
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
