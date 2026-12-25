@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <nav id="tabs" class="tabs" aria-label="Open GPCRs"></nav>
+
   <section id="index-view" class="index-view" aria-label="All receptors">
     <div class="index-head">
       <h1>Human GPCR snake plots</h1>
@@ -20,7 +22,7 @@
 
   <div id="receptor-view">
   <header class="page-header">
-    <nav class="crumbs"><a href="#" id="back-link">All receptors</a> <span id="crumb-path"></span></nav>
+    <div class="crumbs" id="crumb-path"></div>
     <div class="title-row">
       <h1 id="receptor-name">Loading…</h1>
       <span id="receptor-gene" class="gene"></span>

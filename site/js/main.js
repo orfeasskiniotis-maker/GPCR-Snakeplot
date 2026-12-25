@@ -1,8 +1,10 @@
 // Page entry point.
 //
-// Two views, chosen by the address hash:
-//   (no hash)       the index: every receptor, searchable
+// Tabs along the top hold the open receptors (tabs.js). The address hash says
+// what is showing below them:
+//   (no hash)       the first tab, so the site opens on a receptor
 //   #adrb2_human    one receptor page: snake plot(s) + 3D viewer
+//   #all            every receptor, searchable; picking one opens it in a tab
 //
 // View modes on a receptor page
 //   single   one receptor (A)
@@ -18,6 +20,7 @@ import { parseSelection, resolveSelection } from './selection.js';
 import { buildSvg, svgToPng, toCsv, saveFile } from './export.js';
 import { motifsForClass } from './motifs.js';
 import { renderIndex } from './index-page.js';
+import { createTabs } from './tabs.js';
 
 const hex = c => parseInt(c.slice(1), 16);
 const getJSON = async url => {
@@ -125,7 +128,7 @@ function renderHeader() {
   document.getElementById('receptor-gene').textContent = A.gene;
   const meta = byEntry.get(A.entry_name);
   document.getElementById('crumb-path').textContent =
-    meta ? `· ${meta.ligand_type} › ${meta.family}` : '';
+    meta ? `${meta.ligand_type} › ${meta.family}` : '';
   document.getElementById('receptor-meta').innerHTML = [
     A.class,
     `<a href="https://gpcrdb.org/protein/${A.entry_name}/" target="_blank" rel="noopener">GPCRdb</a>`,
@@ -143,9 +146,13 @@ function renderHeader() {
   document.getElementById('caption-b').innerHTML = cap(B, RECEPTOR_COLORS.b);
 }
 
+let plotRequest = 0;
 async function renderPlots() {
+  const request = ++plotRequest;
+  const newFrame = await computeFrame();
+  if (request !== plotRequest) return;   // another tab or mode was picked meanwhile
+  frame = newFrame;
   document.body.className = `mode-${view.mode}`;
-  frame = await computeFrame();
   const opts = (rec, partner, overlay) => ({
     frame, color: view.color, label: view.label, partner, overlay, motifs: activeMotifs(), custom: resolvedCustom(),
     onHover(r, event, rOther) {
@@ -164,9 +171,39 @@ async function renderPlots() {
   renderTemplateNote();
   renderHeader();
   renderLegend();
+  tabs.show(A.entry_name, B.entry_name, compareMode());
+  alignViewer();
 }
 
-async function render3D() {
+// Line the top of the 3D panel up with the TM1, TM2... labels of the plot, and
+// take the same amount off the bottom (style.css uses --viewer-inset for both).
+// Measured, because the toolbar above the plot wraps differently at each width.
+const plotPanel = document.querySelector('.plot-panel');
+const layoutEl = document.querySelector('.layout');
+function alignViewer() {
+  const label = document.querySelector('#snakeplot .helix-label');
+  if (!label || !plotPanel.offsetParent) return;   // nothing drawn, or the list is showing
+  // Only when plot and viewer sit next to each other, not when stacked.
+  const beside = getComputedStyle(layoutEl).gridTemplateColumns.split(' ').length > 1;
+  const inset = beside ? label.getBoundingClientRect().top - plotPanel.getBoundingClientRect().top : 0;
+  layoutEl.style.setProperty('--viewer-inset', `${Math.round(inset)}px`);
+  viewer?.resize();
+}
+new ResizeObserver(alignViewer).observe(plotPanel);
+
+// Loading a model takes a moment, and Mol* must not run two loads at once. If
+// something else is picked during a load, load again afterwards with the latest choice.
+let stale3D = false, running3D = null;
+function render3D() {
+  stale3D = true;
+  running3D ??= (async () => {
+    try { while (stale3D) { stale3D = false; await draw3D(); } }
+    finally { running3D = null; }
+  })();
+  return running3D;
+}
+
+async function draw3D() {
   if (!viewer) {
     viewer = await createViewer3D(document.getElementById('viewer3d'), [A.model], {
       onPick(index, seq) {
@@ -378,7 +415,8 @@ motifGroup.addEventListener('click', e => {
 
 // ------------------------------------------------- partner (compare with)
 // A dropdown of every receptor of the same class, grouped by family.
-// Default partner: the next receptor in A's family, else the class reference.
+// Default partner: another open tab, else the next receptor in A's family, else
+// the class reference.
 const compareSelect = document.getElementById('compare-with');
 function fillPartnerSelect() {
   const same = index.filter(r => r.class === A.class_template && r.entry !== A.entry_name);
@@ -386,67 +424,101 @@ function fillPartnerSelect() {
   compareSelect.innerHTML = groups.map(([fam, rs]) =>
     `<optgroup label="${fam}">${rs.map(r => `<option value="${r.entry}">${r.gene} · ${r.name}</option>`).join('')}</optgroup>`).join('');
 }
-async function choosePartner(preferred) {
-  const meta = byEntry.get(A.entry_name);
-  const fallback = index.find(r => r.family === meta?.family && r.entry !== A.entry_name)?.entry
-    || (template.reference !== A.entry_name ? template.reference : index.find(r => r.class === meta?.class && r.entry !== A.entry_name).entry);
-  const entry = preferred && preferred !== A.entry_name && byEntry.has(preferred) ? preferred : fallback;
+// preferred: entry names to try first, in order.
+function choosePartner(entry, preferred) {
+  const meta = byEntry.get(entry);
+  const others = index.filter(r => r.class === meta.class && r.entry !== entry);
+  const usable = new Set(others.map(r => r.entry));
+  return [...preferred, ...tabs.open].find(e => usable.has(e))
+    || others.find(r => r.family === meta.family)?.entry
+    || others.find(r => r.entry === template?.reference)?.entry
+    || others[0].entry;
+}
+async function setPartner(entry) {
+  const a = A, rec = await loadReceptor(entry);
+  if (A !== a) return;   // the tab was switched while loading
+  B = rec;
   compareSelect.value = entry;
-  B = await loadReceptor(entry);
 }
 compareSelect.addEventListener('change', async () => {
-  B = await loadReceptor(compareSelect.value);
+  await setPartner(compareSelect.value);
   await renderPlots(); await render3D();
 });
 
 // ------------------------------------------------------------------ routing
+const tabs = createTabs(document.getElementById('tabs'), byEntry, {
+  // "vs" on a tab: show it next to the current receptor (or stay in Overlay).
+  async onCompare(entry) {
+    await setPartner(entry);
+    if (compareMode()) { await renderPlots(); await render3D(); }
+    else await setMode('side');
+  },
+});
+
+let routeRequest = 0;
 async function showReceptor(entry) {
+  const request = ++routeRequest;
+  const cls = byEntry.get(entry).class;
+  const [rec, tpl] = await Promise.all([loadReceptor(entry), loadTemplate(cls)]);
+  // Keep the comparison partner. If its own tab was clicked, swap the two.
+  const partnerEntry = choosePartner(entry, compareMode() && A ? [B.entry_name, A.entry_name] : []);
+  const partner = await loadReceptor(partnerEntry);
+  if (request !== routeRequest) return;   // another tab was clicked meanwhile
+  A = rec; B = partner; template = tpl;
+  const fromList = document.documentElement.dataset.view !== 'receptor';
   document.documentElement.dataset.view = 'receptor';
-  A = await loadReceptor(entry);
-  template = await loadTemplate(A.class_template);
+  if (fromList) scrollTo(0, 0);
+  tip.hidden = true;
   fillPartnerSelect();
-  await choosePartner(null);   // new receptor: start from a family neighbour
+  compareSelect.value = partnerEntry;
   renderMotifButtons();
   await renderPlots();
   renderChips();
-  viewer?.resize();   // the viewer was hidden while the index was showing
   await render3D();
-  scrollTo(0, 0);
 }
 
 function showIndex() {
+  routeRequest++;   // drop a receptor that is still loading
+  tabs.show(null);
   document.documentElement.dataset.view = 'index';
   document.title = 'GPCR Snake Plot';
   tip.hidden = true;
+  scrollTo(0, 0);
+  document.getElementById('search').focus();
 }
 
 async function route() {
   const entry = location.hash.slice(1);
-  if (entry && byEntry.has(entry)) await showReceptor(entry);
-  else showIndex();
+  if (entry === 'all') showIndex();
+  else await showReceptor(byEntry.has(entry) ? entry : tabs.open[0]);
 }
 addEventListener('hashchange', route);
 
 // Toolbar buttons
 const setOn = (group, value) =>
   group.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.value === value));
+// Single, side by side or overlay.
+async function setMode(value) {
+  const was = compareMode();
+  view.mode = value;
+  setOn(document.querySelector('.group[data-control="mode"]'), value);
+  // Compare colouring only makes sense with two receptors; switch it on/off with the mode.
+  if (compareMode() && !was) view.color = 'compare';
+  if (!compareMode() && view.color === 'compare') view.color = 'segment';
+  setOn(document.querySelector('.group[data-control="color"]'), view.color);
+  await renderPlots();
+  if (compareMode() !== was) await render3D();
+}
 document.querySelectorAll('.toolbar .group[data-control]').forEach(group => {
   group.addEventListener('click', async e => {
     const btn = e.target.closest('button');
     if (!btn) return;
     const control = group.dataset.control, value = btn.dataset.value;
     if (view[control] === value) return;
-    const was = compareMode();
-    view[control] = value;
-    setOn(group, value);
-    if (control === 'mode') {
-      // Compare colouring only makes sense with two receptors; switch it on/off with the mode.
-      if (compareMode() && !was) view.color = 'compare';
-      if (!compareMode() && view.color === 'compare') view.color = 'segment';
-      setOn(document.querySelector('.group[data-control="color"]'), view.color);
-      await renderPlots();
-      if (compareMode() !== was) await render3D();
-    } else {
+    if (control === 'mode') await setMode(value);
+    else {
+      view[control] = value;
+      setOn(group, value);
       plotA.set(control, value); plotB?.set(control, value);
       if (control === 'color') renderLegend();
     }
