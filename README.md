@@ -63,12 +63,17 @@ residue type, and compare. **Highlight**: type residues (113, D113, 110-120),
 generic numbers (3x50, 3.50, 6x48-6x52) or segments (TM3, ECL2), pick a
 colour and add it as a group; groups also show in 3D and survive switching
 receptor (generic numbers and segments carry over, residue numbers apply to
-the receptor they were typed on). **Export**: SVG, PNG (3x) and a CSV list of
+the receptor they were typed on). With the box empty, **Add** highlights the residues you clicked: a click
+selects one, Shift-, Cmd- or Ctrl-click selects several. Clicking a selected or highlighted residue again clears
+that residue only; the rest of its group stays. (Shift-click selects a highlighted residue without clearing it, to give
+it another colour.) **Clear all** clears the highlights, the selection and the motifs. In 3D, selected and
+highlighted residues are sticks coloured by atom (oxygen red, nitrogen blue, sulphur yellow), with carbons in the
+highlight colour or grey. **Export**: SVG, PNG (3x) and a CSV list of
 the highlighted and motif residues.
 
 A template-based snake plot (D3) sits next to the AlphaFold model (Mol*).
-Hover a residue for its details; click it to focus it in 3D; click a residue
-in 3D to highlight it on the plot.
+Hover a residue for its details; click it to select it and focus it in 3D; click a residue
+in 3D to select it on the plot.
 
 ## Layout
 

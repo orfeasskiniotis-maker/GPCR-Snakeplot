@@ -39,6 +39,14 @@ export async function createViewer3D(el, { onPick }) {
     camera.setState({ ...camera.getSnapshot(), target: v.target, position, up: v.up }, durationMs);
   }
 
+  // Around the selected residue Mol* shows the neighbours as thin sticks. The selected residue itself is
+  // drawn by drawSticks() below, so switch off Mol*'s own version.
+  const focusBehavior = [...plugin.state.behaviors.cells.values()]
+    .find(c => c.transform.transformer.definition.name === 'create-structure-focus-representation');
+  await plugin.state.updateBehavior(focusBehavior.transform.transformer, old => {
+    old.components = ['surroundings', 'interactions'];
+  });
+
   // White background (Mol* colours are 0xRRGGBB numbers).
   plugin.canvas3d?.setProps({ renderer: { backgroundColor: 0xffffff } });
 
@@ -48,8 +56,11 @@ export async function createViewer3D(el, { onPick }) {
   async function load(list, colors, { keepView = false, comparing = false } = {}) {
     const camera = keepView && plugin.canvas3d.camera.getSnapshot();
     model = list[0];
-    models = [];
+    models = [];              // show() does nothing until the load is done
     hidden = new Set();
+    wanted = null;
+    await drawing;
+    sticks = new Map();
     await plugin.clear();
     for (const [i, m] of list.entries()) {
       if (m.text) await loadUpload(m, colors[i], comparing);
@@ -131,17 +142,63 @@ export async function createViewer3D(el, { onPick }) {
     return chainOf(unit, first) === m.asym ? m.seqOf.get(label) : null;   // null: a ligand, a G protein...
   }
 
-  plugin.behaviors.interaction.click.subscribe(({ current }) => {
+  // Runs after Mol*'s own click handling, so what onPick shows replaces what Mol* focused.
+  plugin.behaviors.interaction.click.subscribe(({ current, modifiers }) => {
     const s = current.loci?.structure;
     if (!s) return;
     const index = Math.max(structures().findIndex(x => x === s || x === s.root), 0);
     const seq = models[index] ? seqFromLoci(current.loci, models[index]) : null;
-    if (seq != null) onPick(index, seq);
+    if (seq != null) onPick(index, seq, modifiers);
   });
 
   // targets: [{index, seq}, ...]; entries with seq == null or a hidden model are skipped.
   const lociFor = targets => targets.filter(t => t.seq != null && !hidden.has(t.index))
     .map(t => residueLoci(t.index, t.seq)).filter(Boolean);
+
+  // Residues as sticks coloured by atom. Residues of one model with the same carbon colour are
+  // one Mol* component, and only the components that change are made again.
+  let sticks = new Map();                // "model/colour/residues" -> its Mol* component
+  let wanted = null, drawing = null;     // Mol* needs a moment, so draw one after the other and skip to the latest
+  function drawSticks(targets) {
+    wanted = targets;
+    drawing ??= (async () => {
+      try { while (wanted) { const next = wanted; wanted = null; await updateSticks(next); } }
+      finally { drawing = null; }
+    })();
+  }
+  async function updateSticks(targets) {
+    const groups = new Map(), list = models;   // "model/colour" -> { index, color, labels }
+    targets.filter(t => t.seq != null && !hidden.has(t.index) && list[t.index]).forEach(({ index, seq, color }) => {
+      const m = list[index], label = m.labelOf ? m.labelOf.get(seq) : seq;
+      if (label == null) return;   // not resolved in this structure
+      const id = `${index}/${color}`;
+      if (!groups.has(id)) groups.set(id, { index, color, labels: new Set() });
+      groups.get(id).labels.add(label);
+    });
+    const next = new Map();
+    for (const [id, { index, color, labels }] of groups) {
+      const numbers = [...labels].sort((a, b) => a - b).join(' '), key = `${id}/${numbers}`;
+      const structure = current()[index]?.cell;
+      if (sticks.has(key) || !structure) { if (structure) next.set(key, sticks.get(key)); continue; }
+      const chain = list[index].asym ? `:chain-test (= atom.label_asym_id ${list[index].asym}) ` : '';
+      const component = await plugin.builders.structure.tryCreateComponent(structure, {
+        type: { name: 'script', params: { language: 'mol-script',
+          expression: `(sel.atom.atom-groups ${chain}:residue-test (set.has (set ${numbers}) atom.label_seq_id))` } },
+        nullIfEmpty: true, label: 'Selected and highlighted residues' }, `sticks-${key}`);
+      if (!component) continue;
+      const { name, params } = atomColors(color);
+      await plugin.builders.structure.representation.addRepresentation(component,
+        { type: 'ball-and-stick', typeParams: { sizeFactor: 0.26 }, color: name, colorParams: params });
+      next.set(key, component.ref);
+    }
+    // The old ones go last, so that nothing flickers.
+    const old = [...sticks].filter(([key]) => !next.has(key));
+    sticks = next;
+    if (!old.length) return;
+    const change = plugin.state.data.build();
+    old.forEach(([, ref]) => change.delete(ref));
+    await change.commit();
+  }
 
   return {
     load,
@@ -160,31 +217,30 @@ export async function createViewer3D(el, { onPick }) {
       if (c) plugin.managers.structure.hierarchy.toggleVisibility([c], on ? 'show' : 'hide');
     },
     resize() { viewer.handleResize(); },
-    focus(targets) {
-      const all = lociFor(targets);
-      if (!all.length) return;
-      plugin.managers.interactivity.lociSelects.deselectAll();
-      all.forEach(loci => plugin.managers.interactivity.lociSelects.select({ loci }));
-      plugin.managers.structure.focus.setFromLoci(all[0]);   // side chain + neighbours as sticks
-      plugin.managers.camera.focusLoci(all[0], { extraRadius: 11, durationMs: 400 });
-    },
-    // Show a set of residues (e.g. a motif) as selected, without moving the camera.
-    mark(targets) {
-      plugin.managers.interactivity.lociSelects.deselectAll();
-      lociFor(targets).forEach(loci => plugin.managers.interactivity.lociSelects.select({ loci }));
+    // Everything that is marked in 3D, replacing what was marked before:
+    //   atoms   [{ index, seq, color }] sticks coloured by atom, with carbons in `color` (0xRRGGBB)
+    //   tint    [{ index, seq }]        painted in Mol*'s selection colour (motifs)
+    //   around  [{ index, seq }]        the neighbours of the first of these that the models have are shown too
+    // moveCamera: also zoom in on `around`.
+    show({ atoms = [], tint = [], around = [] }, { moveCamera = false } = {}) {
+      if (!models.length) return;   // still loading; main.js calls again afterwards
+      const { interactivity, structure, camera } = plugin.managers;
+      interactivity.lociSelects.deselectAll();
+      lociFor(tint).forEach(loci => interactivity.lociSelects.select({ loci }));
+      const [centre] = lociFor(around);
+      if (centre) structure.focus.setFromLoci(centre); else structure.focus.clear();
+      if (centre && moveCamera) camera.focusLoci(centre, { extraRadius: 11, durationMs: 400 });
+      drawSticks(atoms);
     },
     highlight(targets) {
       plugin.managers.interactivity.lociHighlights.clearHighlights();
       lociFor(targets || []).forEach(loci => plugin.managers.interactivity.lociHighlights.highlight({ loci }));
     },
-    reset() {
-      plugin.managers.interactivity.lociSelects.deselectAll();
-      plugin.managers.structure.focus.clear();
-      orient(400);
-    },
   };
 }
 
+// Mol*'s colouring by atom (oxygen red, nitrogen blue, sulphur yellow) with this carbon colour.
+const atomColors = carbon => ({ name: 'element-symbol', params: { carbonColor: { name: 'uniform', params: { value: carbon } } } });
 // Colours for the other proteins of an uploaded structure.
 const OTHERS = [0xd9b26f, 0x9cc29a, 0xc39ac9, 0x8fb9c9, 0xd99a8f, 0xb7b06a];
 // Blend two 0xRRGGBB colours; t = 0 gives a, 1 gives b.
