@@ -3,12 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The page may only talk to the site it came from. Even a bug in this code or in a library
+       could then not send an uploaded structure to another site. ('unsafe-eval' is there because
+       Mol* does not start without it; it does not loosen the limit on connections.) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval'; connect-src 'self' blob: data:;
+    style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
   <title>GPCR Snake Plot</title>
   <link rel="stylesheet" href="vendor/molstar.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav id="tabs" class="tabs" aria-label="Open GPCRs"></nav>
+  <div class="top-bar">
+    <nav id="tabs" class="tabs" aria-label="Open GPCRs"></nav>
+    <button type="button" id="upload-button" class="upload-button" title="Open your own PDB or mmCIF files. They stay on your computer.">Upload structure</button>
+  </div>
+  <div id="notice" class="notice" role="status" hidden><span></span><button type="button" aria-label="Close">×</button></div>
 
   <section id="index-view" class="index-view" aria-label="All receptors">
     <div class="index-head">
@@ -26,6 +36,7 @@
     <div class="title-row">
       <h1 id="receptor-name">Loading…</h1>
       <span id="receptor-gene" class="gene"></span>
+      <div id="structure-menu"></div>
     </div>
     <p id="receptor-meta" class="meta"></p>
   </header>
@@ -94,7 +105,8 @@
 
   <footer class="credits">
     Residue numbering and segments from <a href="https://gpcrdb.org" target="_blank" rel="noopener">GPCRdb</a>.
-    Structure from <a href="https://alphafold.ebi.ac.uk" target="_blank" rel="noopener">AlphaFold DB</a> (CC BY 4.0).
+    Predicted structures from <a href="https://alphafold.ebi.ac.uk" target="_blank" rel="noopener">AlphaFold DB</a> (CC BY 4.0).
+    Structures you upload stay in your browser.
     3D viewer: <a href="https://molstar.org" target="_blank" rel="noopener">Mol*</a>.
   </footer>
 

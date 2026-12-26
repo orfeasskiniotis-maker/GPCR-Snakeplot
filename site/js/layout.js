@@ -20,7 +20,7 @@ const sideOf = segment =>
 
 export function layoutReceptor(receptor, template, expanded) {
   const slots = template.slots;
-  const items = [];   // {kind:'residue', r, x, y, front} or {kind:'collapsed', id, count, x, y}
+  const items = [];   // {kind:'residue', r, x, y, front} or {kind:'collapsed', id, count, folded, x, y}
 
   // Split the sequence into runs: helix residues are placed, loops are queued.
   const runs = [];
@@ -54,9 +54,10 @@ export function layoutReceptor(receptor, template, expanded) {
 // beads come out evenly spaced. A balloon is wider and less tall than a U.
 function loopBetween(a, b, residues, id, open) {
   const side = sideOf(residues[0].segment);
-  let shown = residues, hidden = 0;
+  let shown = residues, hidden = 0, folded = [];
   if (!open && residues.length > MAX_LOOP) {
     hidden = residues.length - 2 * KEEP_EACH_SIDE;
+    folded = residues.slice(KEEP_EACH_SIDE, -KEEP_EACH_SIDE);
     shown = [...residues.slice(0, KEEP_EACH_SIDE), null, ...residues.slice(-KEEP_EACH_SIDE)];
   }
   const n = shown.length;
@@ -76,7 +77,7 @@ function loopBetween(a, b, residues, id, open) {
   const points = evenlySpaced(curve(lo), n);
   return shown.map((r, k) => r
     ? { kind: 'residue', r, x: points[k].x, y: points[k].y, front: true }
-    : { kind: 'collapsed', id, count: hidden, x: points[k].x, y: points[k].y });
+    : { kind: 'collapsed', id, count: hidden, folded, x: points[k].x, y: points[k].y });
 }
 
 // A free terminus: leave the anchor vertically, then fold back and forth in rows.
@@ -84,9 +85,10 @@ function loopBetween(a, b, residues, id, open) {
 // horizontal direction (+1 right, -1 left).
 function tail(anchor, residues, dir, id, open) {
   const side = sideOf(residues[0].segment);
-  let shown = residues, hidden = 0;
+  let shown = residues, hidden = 0, folded = [];
   if (!open && residues.length > TAIL_KEEP + 2) {
     hidden = residues.length - TAIL_KEEP;
+    folded = residues.slice(TAIL_KEEP);
     shown = [...residues.slice(0, TAIL_KEEP), null];
   }
   const out = [];
@@ -95,7 +97,7 @@ function tail(anchor, residues, dir, id, open) {
   shown.forEach(r => {
     out.push(r
       ? { kind: 'residue', r, x, y, front: true }
-      : { kind: 'collapsed', id, count: hidden, x, y });
+      : { kind: 'collapsed', id, count: hidden, folded, x, y });
     col++;
     if (col >= TAIL_ROW) { col = 0; row++; y += side * BEAD_STEP; }
     else x += (row % 2 === 0 ? dir : -dir) * BEAD_STEP;

@@ -9,13 +9,19 @@
 //                 acids differ is split, A's letter left, B's right. With more,
 //                 a bead only has a letter if all of them share it.
 //
+// Some receptors may be the same GPCR (its AlphaFold model and uploaded structures of it).
+// They share every bead, loops included, and form one "group" below.
+//
+// Uploaded structures: a residue the structure does not show is pale (r.missing), and one
+// that differs from the human sequence has a small diamond (r.mutation).
+//
 // Every bead carries d.rs: its residue in the receptor and in each partner, in
 // that order (null where there is none). onHover and onClick receive that list.
 import { layoutReceptor } from './layout.js';
 import { fillFor, isDark } from './colors.js';
 
 const R = 8.5;   // bead radius (px)
-const DOT = 3.2; // the same for loop residues when 3 or 4 receptors are overlaid
+const DOT = 3.2; // the same for loop residues when 3 or 4 different GPCRs are overlaid
 const SPREAD = 5; // and how far apart their loops are drawn
 const PAD = 24;  // margin around the drawing
 
@@ -27,29 +33,43 @@ export function createSnakePlot(svgEl, receptor, template, {
   custom = [], colors = [],   // colors: overlay only, the receptor's and then each partner's
 }) {
   const all = overlay ? [receptor, ...partners] : [receptor];
-  const many = all.length > 2;   // 3 or 4 in one plot
+  const manyRecs = all.length > 2;   // 3 or 4 in one plot: letters only where all agree
+  const entries = [...new Set(all.map(rec => rec.entry_name))];
+  const groupOf = all.map(rec => entries.indexOf(rec.entry_name));
+  const many = entries.length > 2;   // 3 or 4 different GPCRs: their loops are drawn as small dots
+  // A group's colour: its receptor's, or grey if the group has several structures.
+  const groupColors = entries.map((_, g) => {
+    const members = colors.filter((__, k) => groupOf[k] === g);
+    return members.length === 1 ? members[0] : 'var(--loop-edge)';
+  });
+  const bySeq = all.map(rec => new Map(rec.residues.map(r => [r.seq, r])));
   const svg = d3.select(svgEl);
-  // custom: the user's highlight groups, [{color, seqs: Map(entry_name -> Set of seq)}].
+  // custom: the user's highlight groups, [{color, seqs: Map(key -> Set of seq)}].
   // A later group wins over an earlier one.
   const state = { color, label, motifs, custom, selected: [], expanded: new Set() };
   const half = template.membrane_half_px;
-  // Each partner's residues by generic number, for colouring and the overlay.
-  const byGeneric = partners.map(p => new Map(p.residues.filter(r => r.generic).map(r => [r.generic, r])));
-  const partnerAas = r => byGeneric.map(m => (r.generic ? m.get(r.generic)?.aa : undefined));
+  // Each partner's amino acid that belongs with residue r, for the compare colouring: by
+  // generic number, or by residue number if the partner is the same GPCR.
+  const lookups = partners.map(p => {
+    const same = p.entry_name === receptor.entry_name;
+    const map = new Map(p.residues.filter(r => same || r.generic).map(r => [same ? r.seq : r.generic, r]));
+    return r => map.get(same ? r.seq : r.generic)?.aa;
+  });
+  const partnerAas = r => lookups.map(find => find(r));
 
   // Does this layout item sit in a fixed helix slot (rather than on a loop)?
   const slotOf = d => (d.kind === 'residue' && d.r.generic && template.slots[d.r.generic] ? d.r.generic : null);
-  // A list with r in place k and null everywhere else.
-  const only = (r, k) => all.map((_, i) => (i === k ? r : null));
+  // Residue r of group g in the places of that group's receptors, and null everywhere else.
+  const only = (r, g) => all.map((_, i) => (groupOf[i] === g ? bySeq[i].get(r.seq) : null));
 
   // items: the receptor's beads. ghosts: what only partners have (their loops,
-  // and helix slots the receptor does not use). layouts: every receptor's own.
+  // and helix slots the receptor does not use). layouts: one per group.
   function buildItems() {
-    const layouts = all.map(rec => layoutReceptor(rec, template, state.expanded));
+    const layouts = entries.map((_, g) => layoutReceptor(all[groupOf.indexOf(g)], template, state.expanded));
     // Loops of the same length would lie exactly on top of each other, so with 3
     // or 4 receptors each one's loops are shifted a little: outwards and sideways.
     if (many) layouts.forEach((layout, k) => layout.filter(d => !slotOf(d)).forEach(d => {
-      d.x += (k - (all.length - 1) / 2) * SPREAD;
+      d.x += (k - (entries.length - 1) / 2) * SPREAD;
       d.y += Math.sign(d.y) * k * SPREAD;
     }));
     const items = layouts[0], bySlot = new Map(), ghosts = [];
@@ -61,8 +81,8 @@ export function createSnakePlot(svgEl, receptor, template, {
     });
     layouts.slice(1).forEach((layout, i) => layout.forEach(d => {
       const k = i + 1, slot = slotOf(d);
-      if (slot && bySlot.has(slot)) { bySlot.get(slot).rs[k] = d.r; return; }
-      const ghost = { ...d, r: null, k, rs: d.kind === 'residue' ? only(d.r, k) : [], slot: !!slot,
+      if (slot && bySlot.has(slot)) { const rs = bySlot.get(slot).rs; only(d.r, k).forEach((r, n) => { if (r) rs[n] = r; }); return; }
+      const ghost = { ...d, r: null, k, own: d.r, rs: d.kind === 'residue' ? only(d.r, k) : [], slot: !!slot,
         kind: d.kind === 'residue' ? 'ghost' : 'ghost-collapsed' };
       if (slot) bySlot.set(slot, ghost);
       ghosts.push(ghost);
@@ -112,7 +132,7 @@ export function createSnakePlot(svgEl, receptor, template, {
     if (overlay) {
       const helices = items.filter(slotOf);
       svg.append('path').attr('class', 'chain').attr('d', d3.groups(helices, d => d.r.segment).map(([, ds]) => line(ds)).join(''));
-      layouts.forEach((layout, k) => svg.append('path').style('stroke', colors[k])
+      layouts.forEach((layout, k) => svg.append('path').style('stroke', groupColors[k])
         .attr('class', `chain loop-chain${k && !many ? ' ghost-chain' : ''}`)
         .attr('d', loopRuns(layout).map(run => line(run)).join('')));
     } else svg.append('path').attr('class', 'chain').attr('d', line(items));
@@ -122,17 +142,19 @@ export function createSnakePlot(svgEl, receptor, template, {
       const g = svg.append('g').selectAll('g.ghost').data(ghosts).join('g')
         .attr('class', d => `ghost${d.kind === 'ghost-collapsed' ? ' collapsed' : ''}`)
         .attr('transform', d => `translate(${d.x},${d.y})`);
-      // One colour if one partner has this residue, grey if several do.
-      const colorOf = d => (d.rs.filter(Boolean).length > 1 ? 'var(--loop-edge)' : colors[d.k]);
-      const big = d => (many ? d.slot : d.kind === 'ghost' && !!d.rs[d.k].generic);
+      // One colour if one GPCR has this residue, grey if several do.
+      const colorOf = d => (new Set(groupOf.filter((_, i) => d.rs[i])).size > 1 ? 'var(--loop-edge)' : groupColors[d.k]);
+      const big = d => (many ? d.slot : d.kind === 'ghost' && !!d.own.generic);
       g.append('circle').attr('r', d => (big(d) ? R : many && d.kind === 'ghost' ? DOT : 5)).attr('stroke', colorOf);
       if (many) {
         g.classed('minor', d => !big(d));
-        folded(g.filter(d => d.kind === 'ghost-collapsed'), d => colors[d.k]);
+        folded(g.filter(d => d.kind === 'ghost-collapsed'), d => groupColors[d.k]);
       }
-      if (!many) g.filter(big).append('text').attr('fill', colorOf).text(d => d.rs[d.k].aa);
+      if (!many) g.filter(big).append('text').attr('fill', colorOf).text(d => d.own.aa);
       if (!many) g.filter(d => d.kind === 'ghost-collapsed').append('text').attr('fill', colorOf).text(d => `+${d.count}`);
-      if (many) g.filter(d => d.kind === 'ghost').each(function (d) { ring(this, d.rs[d.k], big(d) ? R : DOT); });
+      if (many) g.filter(d => d.kind === 'ghost').each(function (d) { ring(this, d.own, big(d) ? R : DOT); });
+      g.classed('missing', isMissing);
+      markMutations(g);
       g.on('mouseenter mousemove', (event, d) => d.kind === 'ghost' && onHover(d.rs, event))
         .on('mouseleave', () => onHover(null))
         .on('click', (event, d) => {
@@ -149,26 +171,32 @@ export function createSnakePlot(svgEl, receptor, template, {
         d.kind === 'collapsed' ? 'collapsed' : '',
         d.front === false ? 'back' : '',
         d.minor ? 'minor' : '',
+        isMissing(d) ? 'missing' : '',
         state.label === 'seq' ? 'small-text' : '',
       ].join(' '))
       .attr('transform', d => `translate(${d.x},${d.y})`);
 
     beads.append('circle').attr('r', d => (!d.minor ? R : d.kind === 'collapsed' ? 5 : DOT)).each(function (d) {
-      if (d.minor) d3.select(this).style('stroke', colors[0]);
+      if (d.minor) d3.select(this).style('stroke', groupColors[0]);
       if (d.kind !== 'residue') return;
       const c = paint(d.r);
-      if (d.minor && !c.custom) { d3.select(this).attr('fill', 'var(--panel)'); return; }
+      if ((d.minor || isMissing(d)) && !c.custom) { d3.select(this).attr('fill', 'var(--panel)'); return; }
       d3.select(this).attr('fill', c.fill).attr('stroke', c.stroke);
     });
 
-    if (many) folded(beads.filter(d => d.kind === 'collapsed'), () => colors[0]);
+    if (many) folded(beads.filter(d => d.kind === 'collapsed'), () => groupColors[0]);
     beads.classed('in-custom', d => d.kind === 'residue' && !!paint(d.r).custom);
 
-    const textColor = d => (d.kind === 'residue' && paint(d.r).whiteText ? '#fff' : null);
+    markMutations(beads);
+
+    const textColor = d => {
+      const c = d.kind === 'residue' && paint(d.r);
+      return c && c.whiteText && (c.custom || !isMissing(d)) ? '#fff' : null;
+    };
     // Split beads (overlay, amino acids differ): A's letter left, B's right.
-    const split = d => overlay && !many && d.rs[1] && d.rs[1].aa !== d.r.aa && state.label === 'aa';
+    const split = d => overlay && !manyRecs && d.rs[1] && d.rs[1].aa !== d.r.aa && state.label === 'aa';
     beads.filter(d => !split(d)).append('text')
-      .text(d => d.kind === 'collapsed' ? (many ? '' : `+${d.count}`) : many ? sharedLabel(d.rs) : labelFor(d.r))
+      .text(d => d.kind === 'collapsed' ? (many ? '' : `+${d.count}`) : manyRecs ? sharedLabel(d.rs) : labelFor(d.r))
       .attr('style', d => (textColor(d) ? `fill:${textColor(d)}` : null));
     const halves = beads.filter(split);
     halves.append('line').attr('class', 'split').attr('y1', -R + 1.5).attr('y2', R - 1.5);
@@ -198,9 +226,23 @@ export function createSnakePlot(svgEl, receptor, template, {
     markSelected();
   }
 
+  // Is this residue absent from an uploaded structure on screen (or, for a folded loop, all of it)?
+  function isMissing(d) {
+    if (!d.folded) return d.rs.some(r => r?.missing);
+    const g = d.k || 0;
+    return d.folded.every(r => only(r, g).some(x => x?.missing));
+  }
+
+  // A small diamond on residues that differ from the human sequence, and on folded loops that hold one.
+  function markMutations(sel) {
+    const has = rs => rs.some(r => r?.mutation);
+    sel.filter(d => (d.folded ? d.folded.some(r => has(only(r, d.k || 0))) : has(d.rs))).append('path').attr('class', 'mutation-mark')
+      .attr('d', 'M0-3.4L3.4 0L0 3.4L-3.4 0Z').attr('transform', d => (d.minor || (many && !d.slot && !d.r) ? 'translate(4,-4)' : `translate(${R * 0.75},${-R * 0.75})`));
+  }
+
   // Bead colour: the user's highlight if the residue is in a group, else the colour mode.
   function paint(r) {
-    const group = [...state.custom].reverse().find(g => g.seqs.get(receptor.entry_name)?.has(r.seq));
+    const group = [...state.custom].reverse().find(g => g.seqs.get(receptor.key)?.has(r.seq));
     if (group) return { fill: group.color, stroke: d3.rgb(group.color).darker(1).formatHex(), whiteText: isDark(group.color), custom: true };
     return fillFor(r, state.color, partnerAas(r));
   }
@@ -226,7 +268,7 @@ export function createSnakePlot(svgEl, receptor, template, {
     sel.append('title').text(d => `${d.count} more residues: click to show`);
   }
 
-  // 3 or 4 overlaid: the label if every receptor has the same one here, else nothing.
+  // The label if every receptor has the same one here, else nothing.
   function sharedLabel(rs) {
     const labels = rs.map(r => (r ? labelFor(r) : null));
     return labels.every(l => l != null && l === labels[0]) ? labels[0] : '';
@@ -259,7 +301,7 @@ export function createSnakePlot(svgEl, receptor, template, {
 
   // ...and every residue of the user's highlight groups.
   function revealCustom() {
-    state.custom.forEach(g => (g.seqs.get(receptor.entry_name) || []).forEach(seq => reveal(receptor, seq)));
+    state.custom.forEach(g => (g.seqs.get(receptor.key) || []).forEach(seq => reveal(receptor, seq)));
   }
 
   revealMotifs();

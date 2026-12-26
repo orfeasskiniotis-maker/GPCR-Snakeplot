@@ -32,7 +32,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 // One SVG document with the given plots in rows of two, a title line on top
 // and a credit line at the bottom. captions: per plot, a list of {text, color}. Returns {text, width, height}.
-export function buildSvg(svgEls, { title, subtitle, captions = [] }) {
+export function buildSvg(svgEls, { title, subtitle, captions = [], credit = '' }) {
   const TOP = 46, BOTTOM = 22, GAP = 20, CAPTION = captions.length ? 22 : 0;
   const parts = svgEls.map(el => {
     const [x, y, w, h] = el.getAttribute('viewBox').split(/\s+/).map(Number);
@@ -59,7 +59,7 @@ export function buildSvg(svgEls, { title, subtitle, captions = [] }) {
 <text x="16" y="22" style="${font};font-size:16px;font-weight:600;fill:#1c2330">${esc(title)}</text>
 <text x="16" y="38" style="${font};font-size:11px;fill:#5b6576">${esc(subtitle)}</text>
 ${inner}
-<text x="16" y="${height - 8}" style="${font};font-size:9px;fill:#8a93a3">Generic numbers and segments: GPCRdb. Structure and pLDDT: AlphaFold DB (CC BY 4.0).</text>
+<text x="16" y="${height - 8}" style="${font};font-size:9px;fill:#8a93a3">${esc(credit)}</text>
 </svg>`;
   return { text, width, height };
 }

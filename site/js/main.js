@@ -5,21 +5,28 @@
 //   (no hash)       the first tab, so the site opens on a receptor
 //   #adrb2_human    one receptor page: snake plot + 3D viewer
 //   #adrb2_human+drd2_human   a comparison of 2 to 4 receptors of one class
+//   #adrb2_human~k3x9q        a structure the user uploaded, by a random id (keys.js)
 //   #all            every receptor, searchable; picking one opens it in a tab
 //
 // A comparison is drawn in one of two ways:
 //   side     one plot each, next to each other (two receptors)
 //   overlay  two to four receptors drawn into the same template slots in one plot
+// The receptors compared can also be structures of one GPCR, such as active and inactive.
 // In both, the 3D viewer shows the models superposed, one colour per receptor.
 import { createSnakePlot, bounds } from './snakeplot.js';
 import { createViewer3D } from './viewer3d.js';
 import { layoutReceptor } from './layout.js';
-import { PLDDT_BANDS, COMPARE_CLASSES, COMPARE_LABELS_MANY, CHARGE_CLASSES, TYPE_CLASSES, hydroScale } from './colors.js';
+import { COMPARE_COLORS, PLDDT_BANDS, COMPARE_CLASSES, COMPARE_LABELS_MANY, CHARGE_CLASSES, TYPE_CLASSES, hydroScale } from './colors.js';
 import { parseSelection, resolveSelection } from './selection.js';
 import { buildSvg, svgToPng, toCsv, saveFile } from './export.js';
 import { motifsForClass } from './motifs.js';
 import { renderIndex } from './index-page.js';
 import { createTabs, MAX_COMPARE } from './tabs.js';
+import { entryOf, fileOf } from './keys.js';
+import { createUploads } from './uploads.js';
+import { createUploadDialog } from './upload-dialog.js';
+import { createStructureMenu } from './structure-menu.js';
+import { parseStructure, FileProblem } from './structure-file.js';
 
 const hex = c => parseInt(c.slice(1), 16);
 const getJSON = async url => {
@@ -55,7 +62,36 @@ async function loadTemplate(cls) {
   templates[cls] ??= await getJSON(`data/templates/class${cls}.json`);
   return templates[cls];
 }
-const short = rec => rec.gene || rec.entry_name;
+
+// A receptor on screen is one structure of a GPCR: `rec.key` tells them apart (keys.js).
+// Uploaded ones have the same shape as the JSON files, plus rec.upload (see uploads.js).
+const uploads = createUploads();
+await uploads.restore();
+async function loadRecord(key) {
+  const base = await loadReceptor(entryOf(key));
+  base.key = base.entry_name;
+  return fileOf(key) ? uploads.record(fileOf(key), base, () => loadCas(base.entry_name)) : base;
+}
+// {residue number: C-alpha position} of a GPCR's AlphaFold model, to place uploaded structures on it.
+const casCache = new Map();
+async function loadCas(entry) {
+  if (!casCache.has(entry)) casCache.set(entry, (async () => {
+    const r = await fetch((await loadReceptor(entry)).model.file);
+    if (!r.ok) throw new Error(`AlphaFold model: ${r.status}`);
+    return new Map(parseStructure(await r.text()).chains[0].residues.map(x => [x.num, x.ca]));
+  })());
+  return casCache.get(entry);
+}
+let sequences = null;
+const loadSequences = () => (sequences ??= getJSON('data/sequences.json'));
+
+// The names shown are plain text and can hold a file name: escapeHtml() them in HTML.
+const gene = rec => rec.gene || rec.entry_name;
+// Which structure it is, if that needs saying.
+const structureName = rec => (rec.upload ? rec.upload.name
+  : recs.some(x => x !== rec && x.entry_name === rec.entry_name) ? 'AlphaFold' : '');
+const short = rec => gene(rec) + (structureName(rec) ? ` (${structureName(rec)})` : '');
+const full = rec => `${rec.name} (${[gene(rec), structureName(rec)].filter(Boolean).join(', ')})`;
 
 // --------------------------------------------------------------- state
 const view = { mode: 'single', color: 'segment', label: 'aa', motifs: new Set(), custom: [] };   // toolbar choices
@@ -69,10 +105,12 @@ let A = null;                // recs[0]
 let template = null, frame = null;
 let plots = [], viewer = null;   // plots: one per receptor, or a single one in overlay
 
-// Residue of `rec` with the same generic number as residue r (or null).
-const counterpart = (r, rec) => (r && r.generic && rec ? rec.residues.find(x => x.generic === r.generic) || null : null);
+// The residue of `rec` that belongs with residue r of `from` (or null): the same generic
+// number, or the same residue number if both are structures of one GPCR.
+const counterpart = (r, from, rec) => (rec.entry_name === from.entry_name ? rec.residues.find(x => x.seq === r.seq)
+  : r.generic && rec.residues.find(x => x.generic === r.generic)) || null;
 const compareMode = () => recs.length > 1;
-const colorOf = rec => tabs.colorOf(rec.entry_name);
+const colorOf = rec => tabs.colorOf(rec.key);
 
 // The plot frame: the reference receptor's box, grown to fit those on screen. Using
 // the same frame for every receptor keeps residues with the same generic
@@ -88,9 +126,13 @@ async function computeFrame() {
 const tip = document.getElementById('tooltip');
 function tipRow(r, rec, color) {
   const dot = color ? `<span class="dot" style="background:${color}"></span>` : '';
-  if (!r) return `<div class="row">${dot}<span class="muted">${short(rec)}: no residue here</span></div>`;
+  const name = escapeHtml(short(rec));
+  if (!r) return `<div class="row">${dot}<span class="muted">${name}: no residue here</span></div>`;
+  const facts = [compareMode() ? name : '', r.segment, rec.upload ? '' : `pLDDT ${r.plddt ?? '–'}`,
+    r.missing ? 'not resolved in this structure' : '', r.mutation ? `${r.mutation}, differs from the human sequence` : '',
+    r.fileNumber ? `${escapeHtml(r.fileNumber)} in your file` : ''].filter(Boolean);
   return `<div class="row">${dot}<b>${r.aa}${r.seq}</b> <span class="muted">${r.display || 'no generic number'}</span></div>
-    <div class="muted">${compareMode() ? short(rec) + ' · ' : ''}${r.segment} · pLDDT ${r.plddt ?? '–'}</div>`;
+    <div class="muted">${facts.join(' · ')}</div>`;
 }
 // rs: one residue (or null) per receptor on screen, in the order of recs.
 function showTip(rs, event) {
@@ -110,17 +152,19 @@ const selectionLabel = document.getElementById('selection-label');
 
 // Fill the gaps: the residue with the same generic number in the other receptors.
 function withCounterparts(rs) {
-  const first = rs.find(Boolean);
-  return recs.map((rec, i) => rs[i] || counterpart(first, rec));
+  const k = rs.findIndex(Boolean);
+  return recs.map((rec, i) => rs[i] || (k < 0 ? null : counterpart(rs[k], recs[k], rec)));
 }
-const targets3D = rs => rs.map((r, index) => ({ index, seq: r?.seq }));
+// The same residues in the 3D viewer. With "Overlay AlphaFold", model 1 is the AlphaFold model of the receptor.
+const targets3D = rs => [...rs.map((r, index) => ({ index, seq: r?.seq })),
+  ...(overlaysAlphaFold() ? [{ index: 1, seq: rs[0]?.seq }] : [])];
 
 // Select these residues everywhere: plots, 3D, label.
 function select(rs, { focus3d = true } = {}) {
   rs = withCounterparts(rs);
   const first = rs.find(Boolean);
   if (!first) return;
-  const fmt = r => (r ? `${r.aa}${r.seq}` : '–');
+  const fmt = r => (!r ? '–' : `${r.mutation || r.aa + r.seq}${r.missing ? ' (not resolved)' : ''}`);
   selectionLabel.textContent = [...rs.map((r, i) => (compareMode() ? `${short(recs[i])} ${fmt(r)}` : fmt(r))),
     first.display || first.segment].join(' · ');
   if (view.mode === 'overlay') plots[0].select(rs.map(r => r?.seq));
@@ -141,24 +185,33 @@ function renderHeader() {
   const links = rec => [
     link(`https://gpcrdb.org/protein/${rec.entry_name}/`, 'GPCRdb'),
     link(`https://www.uniprot.org/uniprotkb/${rec.accession}`, `UniProt ${rec.accession}`),
-    link(`https://alphafold.ebi.ac.uk/entry/${rec.accession}`, `AlphaFold ${rec.model.id}`)].join(' · ');
+    link(`https://alphafold.ebi.ac.uk/entry/${rec.accession}`, `AlphaFold ${(rec.base || rec).model.id}`)].join(' · ');
+  // The page title goes into the browser history, so it never names an uploaded file.
+  document.title = `${[...new Set(recs.map(compareMode() ? gene : rec => rec.name))].join(', ')} · GPCR Snake Plot`;
+  structureMenu.show(recs.map(rec => rec.key));
   if (compareMode()) {
-    const names = recs.map(short).join(', ');
-    document.title = `${names} · GPCR Snake Plot`;
-    el('receptor-name').textContent = names;
+    el('receptor-name').textContent = recs.map(short).join(', ');
     el('receptor-gene').textContent = 'compared';
     el('crumb-path').textContent = A.class;
-    el('receptor-meta').innerHTML = recs.map(rec => `<span class="meta-row">${dot(rec)}${rec.name}: ${links(rec)}</span>`).join('');
-    el('model-label').textContent = `AlphaFold models, superposed on ${short(byEntry.get(template.reference) || { entry_name: template.reference })} TM C-alphas`;
+    el('receptor-meta').innerHTML = recs.map(rec => `<span class="meta-row">${dot(rec)}${escapeHtml(rec.upload ? short(rec) : rec.name)}: ${
+      rec.upload ? escapeHtml(uploadSummary(rec)) : links(rec)}</span>`).join('');
+    const reference = byEntry.get(template.reference)?.gene || template.reference;
+    el('model-label').textContent = `${recs.some(rec => rec.upload) ? 'Structures' : 'AlphaFold models'}, superposed on ${reference} TM C-alphas`;
   } else {
-    document.title = `${A.name} · GPCR Snake Plot`;
     el('receptor-name').textContent = A.name;
     el('receptor-gene').textContent = A.gene;
     const meta = byEntry.get(A.entry_name);
     el('crumb-path').textContent = meta ? `${meta.ligand_type} › ${meta.family}` : '';
-    el('receptor-meta').innerHTML = `${A.class} · ${links(A)}`;
-    el('model-label').textContent = `AlphaFold model ${A.model.id} v${A.model.version} · mean pLDDT ${A.model.mean_plddt.toFixed(1)}`;
+    el('receptor-meta').innerHTML = `${A.class} · ${links(A)}${A.upload ? `<br>${escapeHtml(uploadSummary(A))}` : ''}`;
+    el('model-label').textContent = A.upload ? `Your structure: ${A.upload.name}, placed on the AlphaFold model (${A.upload.rmsd.toFixed(1)} Å over ${A.upload.used} TM C-alphas)`
+      : `AlphaFold model ${A.model.id} v${A.model.version} · mean pLDDT ${A.model.mean_plddt.toFixed(1)}`;
   }
+}
+function uploadSummary(rec) {
+  const { chain, resolved, differences: d } = rec.upload;
+  return `Your file, chain ${chain}: ${resolved} of ${rec.residues.length} residues resolved. ` + (!d.length ? 'Same sequence as the human GPCR.'
+    : d.length > 15 ? `${d.length} residues differ from the human sequence (is it another species?).`
+    : `Differs from the human sequence at ${d.join(', ')}.`);
 }
 const dot = rec => `<span class="tab-dot" style="background:${colorOf(rec)}"></span>`;
 
@@ -178,7 +231,7 @@ async function renderPlots() {
   frame = newFrame;
   document.body.className = `mode-${view.mode}`;
   const shared = { frame, color: view.color, label: view.label, motifs: activeMotifs(), custom: resolvedCustom() };
-  const caption = rec => `${dot(rec)}${rec.name} (${short(rec)})`;
+  const caption = rec => `${dot(rec)}${escapeHtml(full(rec))}`;
   if (view.mode === 'overlay') {
     const [svg] = makeFigures([recs.map(caption).join(' &nbsp; ')]);
     svg.setAttribute('aria-label', `Snake plots of ${recs.map(short).join(', ')}, overlaid`);
@@ -229,44 +282,82 @@ function render3D() {
   return running3D;
 }
 
-const hidden3D = new Set();   // entry names switched off in the 3D viewer
-let loaded3D = '';            // what the viewer holds, to skip loading the same again
+const hidden3D = new Set();   // keys switched off in the 3D viewer
+const partOn = new Map();     // `${key}/${part id}` -> shown? (only parts the user switched)
+const partShown = (rec, p) => partOn.get(`${rec.key}/${p.id}`) ?? !p.off;
+let overlayAlphaFold = false;   // the "Overlay AlphaFold" button, for a single uploaded structure
+const overlaysAlphaFold = () => overlayAlphaFold && !compareMode() && !!A?.upload;
+let loaded3D = '', loadedKeys = '';   // what the viewer holds, to skip loading the same again
+const UPLOAD_COLOR = COMPARE_COLORS[0], ALPHAFOLD_GREY = '#aab2bf';
 async function draw3D() {
   viewer ??= await createViewer3D(document.getElementById('viewer3d'), {
     onPick(index, seq) {
-      const rs = recs.map((rec, i) => (i === index ? rec.residues.find(x => x.seq === seq) : null));
+      const at = index < recs.length ? index : 0;   // the overlaid AlphaFold model has the same residues
+      const rs = recs.map((rec, i) => (i === at ? rec.residues.find(x => x.seq === seq) : null));
       if (rs.some(Boolean)) select(rs, { focus3d: false });
     },
   });
-  const now = recs, colors = compareMode() ? now.map(colorOf) : null;
-  const key = now.map((rec, i) => rec.entry_name + (colors ? colors[i] : '')).join();
+  const now = recs, keys = now.map(rec => rec.key).join();
+  const colors = now.map(rec => (compareMode() ? colorOf(rec) : rec.upload ? UPLOAD_COLOR : null));   // null: pLDDT colours
+  const models = now.map(rec => rec.model);
+  if (overlaysAlphaFold()) { models.push(A.base.model); colors.push(ALPHAFOLD_GREY); }
+  const key = keys + colors.join();
   if (key !== loaded3D) {
-    loaded3D = '';
-    await viewer.load(now.map(rec => rec.model), colors?.map(hex));
-    loaded3D = key;
+    const keepView = keys === loadedKeys;   // only the overlay was switched
+    loaded3D = loadedKeys = '';
+    if (!keepView) toggles.replaceChildren();   // the buttons of what was shown before
+    await viewer.load(models, colors.map(c => c && hex(c)), { keepView, comparing: compareMode() });
+    loaded3D = key; loadedKeys = keys;
   }
   if (now !== recs) return;   // something else was picked during the load: render3D runs again
   renderToggles();
   viewer.mark(motifTargets());
 }
 
-// Show/hide buttons for the superposed models. Only in a comparison.
+// Show/hide buttons under the 3D viewer's title: one per model in a comparison, and for
+// uploaded structures one per part (G protein, nanobody, ligands...).
 const toggles = document.getElementById('model-toggles');
 function renderToggles() {
-  toggles.replaceChildren(...(compareMode() ? recs : []).map((rec, i) => {
-    const on = !hidden3D.has(rec.entry_name), b = document.createElement('button');
-    b.innerHTML = `${dot(rec)}${escapeHtml(short(rec))}`;
-    b.title = `${on ? 'Hide' : 'Show'} ${short(rec)} in 3D (${rec.model.id}, mean pLDDT ${rec.model.mean_plddt.toFixed(1)})`;
+  // Each button: { html, title, on, flip() }
+  const buttons = [], press = (html, title, on, flip) => buttons.push({ html, title, on, flip });
+  if (compareMode()) recs.forEach(rec => {
+    const on = !hidden3D.has(rec.key);
+    press(`${dot(rec)}${escapeHtml(short(rec))}`, `${on ? 'Hide' : 'Show'} ${short(rec)} in 3D` +
+      (rec.upload ? '' : ` (${rec.model.id}, mean pLDDT ${rec.model.mean_plddt.toFixed(1)})`), on,
+      () => (on ? hidden3D.add(rec.key) : hidden3D.delete(rec.key)));
+  });
+  // In a comparison one button covers the same kind of part in every uploaded structure.
+  const NAMES = { fusion: 'Fusion proteins', protein: 'Other proteins', ligand: 'Ligands', additive: 'Lipids and ions', water: 'Water' };
+  const parts = recs.flatMap(rec => (rec.model.parts || []).filter(p => !compareMode() || p.kind !== 'receptor').map(p => ({ rec, p })));
+  const groups = compareMode() ? d3.groups(parts, x => x.p.kind).map(([kind, list]) => ({ name: NAMES[kind], list }))
+    : parts.map(x => ({ name: x.p.name, list: [x] }));
+  groups.forEach(({ name, list }) => {
+    const on = list.some(({ rec, p }) => partShown(rec, p));
+    const about = [...new Set(list.map(({ p }) => p.about).filter(Boolean))].join('; ');
+    press(escapeHtml(name), `${on ? 'Hide' : 'Show'} in 3D${about ? `: ${about}` : ''}`, on,
+      () => list.forEach(({ rec, p }) => partOn.set(`${rec.key}/${p.id}`, !on)));
+  });
+
+  toggles.replaceChildren(...buttons.map(({ html, title, on, flip }, i) => {
+    const b = document.createElement('button');
+    b.innerHTML = html; b.title = title;
     b.setAttribute('aria-pressed', String(on));
-    b.addEventListener('click', () => {
-      on ? hidden3D.add(rec.entry_name) : hidden3D.delete(rec.entry_name);
-      renderToggles();
-      toggles.children[i]?.focus();
-      viewer.mark(motifTargets());
-    });
-    viewer.setVisible(i, on);
+    b.addEventListener('click', () => { flip(); renderToggles(); toggles.children[i]?.focus(); viewer.mark(motifTargets()); });
     return b;
   }));
+  if (!compareMode() && A.upload) {
+    const b = document.createElement('button');
+    b.className = 'overlay-alphafold';
+    b.textContent = overlayAlphaFold ? 'Remove AlphaFold' : 'Overlay AlphaFold';
+    b.title = 'The AlphaFold model of this GPCR in grey, on top of your structure';
+    b.addEventListener('click', () => { overlayAlphaFold = !overlayAlphaFold; render3D(); });
+    toggles.append(b);
+  }
+  recs.forEach((rec, i) => {
+    const on = !compareMode() || !hidden3D.has(rec.key);
+    viewer.setVisible(i, on);
+    if (on) rec.model.parts?.forEach(p => { if (!partShown(rec, p)) viewer.setPartVisible(i, p.id, false); });
+  });
 }
 
 // Where the class template's helix positions come from.
@@ -298,14 +389,21 @@ function renderLegend() {
   else entries = [`${sw('var(--tm)', 'var(--tm-edge)')}TM helix</span>`,
                   `${sw('var(--h8)', 'var(--h8-edge)')}Helix 8</span>`,
                   `${sw('var(--loop)', 'var(--loop-edge)')}Loop / terminus</span>`];
-  if (view.mode === 'overlay' && !['compare', 'segment'].includes(view.color)) entries.push(`<span>Bead colours are for ${short(A)}</span>`);
-  if (view.mode === 'overlay' && recs.length > 2) entries.push(
-    '<span>Letter = the same in all; no letter = they differ or one has no residue here (hover to see each)</span>',
-    `<span>Loops and ends: ${recs.map(rec => `${dot(rec)}${short(rec)}`).join(' &nbsp;')}. Filled dot = more residues, click to show</span>`,
-    `<span>Dashed circle = no residue here in ${short(A)}</span>`);
+  const name = rec => escapeHtml(short(rec));
+  if (view.mode === 'overlay' && !['compare', 'segment'].includes(view.color)) entries.push(`<span>Bead colours are for ${name(A)}</span>`);
+  const gpcrs = d3.groups(recs, rec => rec.entry_name);   // several receptors can be structures of one GPCR
+  if (view.mode === 'overlay' && recs.length > 2) {
+    entries.push('<span>Letter = the same in all; no letter = they differ or one has no residue here (hover to see each)</span>');
+    if (gpcrs.length > 2) entries.push(`<span>Loops and ends: ${gpcrs.map(([, rs]) => (rs.length > 1 ? `grey ${escapeHtml(gene(rs[0]))}` : `${dot(rs[0])}${name(rs[0])}`))
+      .join(' &nbsp;')}. Filled dot = more residues, click to show</span>`);
+    if (gpcrs.length > 1) entries.push(`<span>Dashed circle = no residue here in ${escapeHtml(gene(A))}</span>`);
+  }
   else if (view.mode === 'overlay') entries.push(
-    `<span>Split bead = residues differ (<b style="color:${colorOf(A)}">${short(A)}</b> left, ` +
-    `<b style="color:${colorOf(recs[1])}">${short(recs[1])}</b> right); dashed = ${short(recs[1])} only</span>`);
+    `<span>Split bead = residues differ (<b style="color:${colorOf(A)}">${name(A)}</b> left, ` +
+    `<b style="color:${colorOf(recs[1])}">${name(recs[1])}</b> right)${gpcrs.length > 1 ? `; dashed = ${name(recs[1])} only` : ''}</span>`);
+  if (recs.some(rec => rec.residues.some(r => r.missing))) entries.push('<span><span class="swatch swatch-missing"></span>Pale, dotted = not resolved in ' +
+    `${view.mode === 'overlay' ? 'at least one uploaded structure' : 'the uploaded structure'}</span>`);
+  if (recs.some(rec => rec.upload?.differences.length)) entries.push('<span><span class="mutation-key">◆</span> Differs from the human sequence</span>');
   activeMotifs().forEach(m => entries.push(
     `<span><span class="ring" style="border-color:${m.color}"></span>${m.name} (${m.generic.join(', ')})</span>`));
   view.custom.forEach(g => entries.push(`<span>${sw(g.color)}${escapeHtml(g.text)}</span>`));
@@ -338,7 +436,7 @@ function motifTargets() {
   const generics = new Set(activeMotifs().flatMap(m => m.generic));
   const custom = resolvedCustom();
   return recs.flatMap((rec, index) => rec.residues
-    .filter(r => generics.has(r.generic) || custom.some(g => g.seqs.get(rec.entry_name)?.has(r.seq)))
+    .filter(r => generics.has(r.generic) || custom.some(g => g.seqs.get(rec.key)?.has(r.seq)))
     .map(r => ({ index, seq: r.seq })));
 }
 
@@ -356,7 +454,7 @@ let nextId = 1;
 function resolvedCustom() {
   if (!A) return [];
   return view.custom.map(g => {
-    const seqs = new Map(recs.map((rec, i) => [rec.entry_name, resolveSelection(g.tokens, rec, i === 0).seqs]));
+    const seqs = new Map(recs.map(rec => [rec.key, resolveSelection(g.tokens, rec, rec.entry_name === A.entry_name).seqs]));
     return { color: g.color, seqs };
   });
 }
@@ -417,7 +515,6 @@ function exportName(ext) {
 }
 function currentSvg() {
   const els = [...document.querySelectorAll('#plots svg')];
-  const full = rec => `${rec.name} (${short(rec)})`;
   const title = !compareMode() ? full(A)
     : view.mode === 'overlay' ? `${recs.map(short).join(', ')} overlaid` : `${recs.map(short).join(', ')} compared`;
   // One caption per plot, each a list of names in their colours.
@@ -426,7 +523,9 @@ function currentSvg() {
   const subtitle = [A.class, `colour: ${COLOR_NAMES[view.color]}`,
     ...view.custom.map(g => `highlight ${g.text}`),
     ...activeMotifs().map(m => `motif ${m.name}`)].join(' · ');
-  return buildSvg(els, { title, subtitle, captions });
+  const credit = ['Generic numbers and segments: GPCRdb', recs.some(rec => !rec.upload) && 'Structure and pLDDT: AlphaFold DB (CC BY 4.0)',
+    recs.some(rec => rec.upload) && 'Pale = not resolved in the uploaded structure, ◆ = differs from the human sequence'].filter(Boolean).join('. ') + '.';
+  return buildSvg(els, { title, subtitle, captions, credit });
 }
 async function runExport(btn, job) {
   const label = btn.textContent;
@@ -444,11 +543,12 @@ document.getElementById('export-png').addEventListener('click', e =>
   runExport(e.currentTarget, async () => saveFile(exportName('png'), await svgToPng(currentSvg(), 3))));
 document.getElementById('export-list').addEventListener('click', e => runExport(e.currentTarget, () => {
   // One row per residue: each highlight group and each active motif, for every receptor on screen.
-  const rows = [['group', 'colour', 'receptor', 'residue', 'number', 'generic_number', 'segment', 'plddt']];
+  const rows = [['group', 'colour', 'receptor', 'residue', 'number', 'generic_number', 'segment', 'plddt', 'note']];
   const add = (group, color, rec, set) => rec.residues.filter(r => set(r)).forEach(r =>
-    rows.push([group, color, short(rec), `${r.aa}${r.seq}`, r.seq, r.display || '', r.segment, r.plddt ?? '']));
-  view.custom.forEach(g => recs.forEach((rec, i) => {
-    const seqs = resolveSelection(g.tokens, rec, i === 0).seqs;
+    rows.push([group, color, short(rec), `${r.aa}${r.seq}`, r.seq, r.display || '', r.segment, r.plddt ?? '',
+      [r.missing && 'not resolved', r.mutation].filter(Boolean).join(' ')]));
+  view.custom.forEach(g => recs.forEach(rec => {
+    const seqs = resolveSelection(g.tokens, rec, rec.entry_name === A.entry_name).seqs;
     add(g.text, g.color, rec, r => seqs.has(r.seq));
   }));
   activeMotifs().forEach(m => recs.forEach(rec => add(m.name, m.color, rec, r => m.generic.includes(r.generic))));
@@ -468,13 +568,35 @@ motifGroup.addEventListener('click', e => {
 });
 
 // ------------------------------------------------------------------ routing
-const tabs = createTabs(document.getElementById('tabs'), byEntry, { onChange: updateModeButtons });
+const tabs = createTabs(document.getElementById('tabs'), byEntry, uploads, { onChange: updateModeButtons });
+const uploadDialog = createUploadDialog({ rows: index, loadReceptor, loadSequences, loadCas,
+  async onAdd(files, remember) {
+    const keys = [];
+    for (const f of files) keys.push(await uploads.add(f));
+    if (remember) {
+      const saved = await Promise.all(keys.map(k => uploads.remember(fileOf(k), true)));
+      if (saved.includes(false)) notice('This browser does not allow saving files here, so your structures last until the page closes.');
+    }
+    keys.slice(1).forEach(tabs.openQuietly);   // the others get a tab too
+    location.hash = keys[0];
+  } });
+document.getElementById('upload-button').addEventListener('click', () => uploadDialog.open());
+const structureMenu = createStructureMenu(document.getElementById('structure-menu'), { uploads, tabs,
+  nameOf: entry => byEntry.get(entry).gene || entry, onUpload: () => uploadDialog.open(), onDelete: key => tabs.forget(key) });
 
-// Show these receptors (entry names of one class): one page, or a comparison.
+// One line under the tabs, for things that did not go as expected.
+function notice(text) {
+  const el = document.getElementById('notice');
+  el.hidden = !text;
+  el.querySelector('span').textContent = text || '';
+}
+document.querySelector('#notice button').addEventListener('click', () => notice(''));
+
+// Show these receptors (keys of one class): one page, or a comparison.
 let routeRequest = 0;
-async function show(entries) {
+async function show(keys) {
   const request = ++routeRequest;
-  const [tpl, ...loaded] = await Promise.all([loadTemplate(byEntry.get(entries[0]).class), ...entries.map(loadReceptor)]);
+  const [tpl, ...loaded] = await Promise.all([loadTemplate(byEntry.get(entryOf(keys[0])).class), ...keys.map(loadRecord)]);
   if (request !== routeRequest) return;   // another tab was clicked meanwhile
   const was = compareMode();
   recs = loaded; A = recs[0]; template = tpl;
@@ -482,8 +604,9 @@ async function show(entries) {
   // Compare colouring only makes sense in a comparison; switch it on/off with it.
   if (compareMode() && !was) view.color = 'compare';
   if (!compareMode() && view.color === 'compare') view.color = 'segment';
+  updatePlddtButton();
   setOn(document.querySelector('.group[data-control="color"]'), view.color);
-  tabs.show(entries);
+  tabs.show(keys);
   const fromList = document.documentElement.dataset.view !== 'receptor';
   document.documentElement.dataset.view = 'receptor';
   if (fromList) scrollTo(0, 0);
@@ -508,15 +631,34 @@ async function route() {
   const hash = location.hash.slice(1);
   if (hash === 'all') return showIndex();
   // Names that do not exist, repeats and other classes are dropped.
-  const names = [...new Set(hash.split('+'))].filter(e => byEntry.has(e));
-  const entries = names.filter(e => byEntry.get(e).class === byEntry.get(names[0]).class).slice(0, MAX_COMPARE);
-  await show(entries.length ? entries : [tabs.open[0]]);
+  // An uploaded structure that is no longer here is replaced by the AlphaFold model.
+  const wanted = hash.split('+').filter(k => byEntry.has(entryOf(k)));
+  const names = [...new Set(wanted.map(k => (tabs.exists(k) ? k : entryOf(k))))];
+  if (wanted.some(k => !tabs.exists(k))) {
+    history.replaceState(null, '', `#${names.join('+')}`);
+    notice('An uploaded structure is no longer open. Uploads are forgotten when the page is closed or refreshed, unless "Remember" is ticked.');
+  }
+  const classOf = k => byEntry.get(entryOf(k)).class;
+  const keys = names.filter(k => classOf(k) === classOf(names[0])).slice(0, MAX_COMPARE);
+  try { await show(keys.length ? keys : [tabs.firstKey]); }
+  catch (e) {
+    console.error(e);
+    notice(e instanceof FileProblem ? `This structure cannot be shown. ${e.message}` : 'Something went wrong while loading this page. Refresh to try again.');
+  }
 }
 addEventListener('hashchange', route);
 
 // Toolbar buttons
 function setOn(group, value) {
   group.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.value === value));
+}
+// pLDDT is AlphaFold's confidence, so an uploaded structure has none.
+function updatePlddtButton() {
+  const none = view.mode === 'overlay' ? !!A.upload : recs.every(rec => rec.upload);
+  const b = document.querySelector('[data-control="color"] [data-value="plddt"]');
+  b.disabled = none;
+  b.title = none ? 'Only AlphaFold models have pLDDT values' : '';
+  if (none && view.color === 'plddt') { view.color = 'segment'; setOn(b.parentElement, view.color); }
 }
 // Side by side is only offered for two receptors; three or four are overlaid.
 function updateModeButtons() {
@@ -529,21 +671,23 @@ function updateModeButtons() {
 // Single, side by side or overlay. The first and the others are different
 // addresses, so switching between them goes through route() like a tab click.
 async function setMode(value) {
-  if (value === 'single') { location.hash = A.entry_name; return; }
+  if (value === 'single') { location.hash = A.key; return; }
   view.compareAs = value;
   if (!compareMode()) {
     const group = tabs.base;   // the remembered comparison, or just this receptor
-    location.hash = (group.length > 1 ? group : [A.entry_name, defaultPartner()]).join('+');
+    location.hash = (group.length > 1 ? group : [A.key, defaultPartner()]).join('+');
     return;
   }
   view.mode = value;
   updateModeButtons();
+  updatePlddtButton();
   await renderPlots();
   await render3D();
 }
-// Who to compare with when nothing is ticked: another open tab of the class,
-// else the next receptor in the family, else any of the class.
+// Who to compare with when nothing is ticked: for an uploaded structure its AlphaFold
+// model, otherwise another open tab of the class, else the next receptor in the family, else any of the class.
 function defaultPartner() {
+  if (A.upload) return A.entry_name;
   const meta = byEntry.get(A.entry_name);
   const others = index.filter(r => r.class === meta.class && r.entry !== A.entry_name);
   return (others.find(r => tabs.open.includes(r.entry)) || others.find(r => r.family === meta.family) || others[0]).entry;
