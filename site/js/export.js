@@ -7,8 +7,10 @@
 const STYLE_PROPS = [
   'fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-dasharray',
   'opacity', 'font-family', 'font-size', 'font-weight', 'text-anchor', 'dominant-baseline',
-  'letter-spacing', 'text-transform',
+  'letter-spacing', 'text-transform', 'stroke-linecap', 'stroke-linejoin',
 ];
+// Buttons that only make sense on the page.
+const PAGE_ONLY = '.minus, .fold-back, .hit:not(.marked)';
 
 function inlineCopy(svgEl) {
   const copy = svgEl.cloneNode(true);
@@ -21,6 +23,8 @@ function inlineCopy(svgEl) {
     dst[i].setAttribute('style', style);
     dst[i].removeAttribute('class');
   });
+  src.forEach((el, i) => { if (el.matches(PAGE_ONLY)) dst[i].remove(); });
+  src.forEach((el, i) => { if (el.matches('.part-box.open > text')) dst[i].setAttribute('x', 0); });   // centred without its "–"
   // text-transform is not an SVG property: apply it to the text itself.
   dst.forEach((el, i) => {
     if (el.tagName === 'text' && getComputedStyle(src[i]).textTransform === 'uppercase') el.textContent = el.textContent.toUpperCase();

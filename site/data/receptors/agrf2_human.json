@@ -31,6 +31,37 @@
   "superposed_on": "agrl3_human",
   "rmsd_A": 3.88
  },
+ "ss": "--------------------------------------------HHHHHHHHHH---------------------------------------------------------------EEEEE-----E-EEEEEEE--EEEEEEE--E---HHHH--------------------------HHHHHHHH-----HHHHHHHHH----HHHHHHHHHHHHHHHH-----E-HHHHHHHHHHHHHH--HHHHHHH-------HHHHHHHHHHHHH--E------EEEE----EEEEEEE------EEEEEEEE------EEEEEEEE-HHHH------EEEEEEEE--HHHHHHHH-----EE---EEEEE-------EEEEEE-------EEEEEEEEE----EEEHHHEEEEEE---EEEEEE-----EEEEEEEEEEEE-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---E------E--------HHHHHHHHHHHHHHHHHHHHHHHHHHHH------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH----HHHHHHHHHHHH---------HHHH--------",
+ "disulfides": [
+  [
+   109,
+   119
+  ],
+  [
+   113,
+   135
+  ],
+  [
+   123,
+   147
+  ],
+  [
+   190,
+   196
+  ],
+  [
+   394,
+   421
+  ],
+  [
+   409,
+   423
+  ],
+  [
+   518,
+   594
+  ]
+ ],
  "residues": [
   {
    "seq": 1,

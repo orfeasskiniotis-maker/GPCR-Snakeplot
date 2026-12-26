@@ -1,144 +1,148 @@
-// Work out an (x, y) position for every residue of one receptor.
+// Work out where everything in the snake plot goes.
 //
-// Helix residues (TM1-7, H8) go straight into their fixed template slot,
-// looked up by generic number. That is what makes plots comparable across
-// receptors. Loops and termini have no fixed slots, so they are drawn here
-// as curves between the helix ends they connect.
+// Helix residues (TM1-7, H8) go straight into their fixed template slot, looked up by generic
+// number. That is what makes plots comparable across receptors. Loops and termini ("parts") have
+// no fixed slots. Each is a small box with its name until it is opened, and then a drawing of its
+// shape (loops.js). Every part has its own strip of the plot, above or below the helices it
+// joins, so that parts can be opened together without getting in each other's way.
+import { elementsOf, foldPart, isLong } from './loops.js';
 
-export const BEAD_STEP = 19;   // distance between neighbouring loop beads (px)
-const MAX_LOOP = 20;           // loops longer than this are collapsed
-const KEEP_EACH_SIDE = 5;      // residues kept visible at each end of a collapsed loop
-const TAIL_KEEP = 10;          // residues kept visible on a collapsed terminus
-const TAIL_ROW = 7;            // beads per row when a terminus folds back and forth
+export const PARTS = ['N-term', 'ICL1', 'ECL1', 'ICL2', 'ECL2', 'ICL3', 'ECL3', 'C-term'];
+const CLEAR = 36;         // px between the helices and an opened part
+const LABEL_CLEAR = 44;   // and between the helices and a closed box
+const BETWEEN = 12;       // px between the same part of two receptors in an overlay
+const DOT_SCALE = 0.45;   // size of opened parts when 3 or 4 GPCRs are overlaid
 
-const isHelix = (r, slots) =>
-  r.generic && slots[r.generic] && (r.segment.startsWith('TM') || r.segment === 'H8');
-
-// Which side of the membrane a loop sits on: -1 outside (up), +1 inside (down).
-const sideOf = segment =>
-  segment.startsWith('ECL') || segment === 'N-term' ? -1 : 1;
-
-export function layoutReceptor(receptor, template, expanded) {
-  const slots = template.slots;
-  const items = [];   // {kind:'residue', r, x, y, front} or {kind:'collapsed', id, count, folded, x, y}
-
-  // Split the sequence into runs: helix residues are placed, loops are queued.
-  const runs = [];
-  let current = null;
-  receptor.residues.forEach(r => {
-    if (isHelix(r, slots)) {
-      current = null;
-      const s = slots[r.generic];
-      runs.push({ helix: true, r, x: s.x, y: s.y, front: s.front });
-    } else {
-      if (!current) { current = { helix: false, residues: [] }; runs.push(current); }
-      current.residues.push(r);
+const cache = new WeakMap();
+// A receptor cut into { helix: [{r, x, y, front}], parts: Map(name -> part), plain: [part] }.
+// part: { name, side, before, after, residues, elements, long }, where before and after are the
+// helix beads it is joined to and side is -1 outside the cell (up) or +1 inside. plain: the few
+// residues that some receptors have between TM7 and helix 8. They are always drawn.
+export function partsOf(rec, template) {
+  if (cache.has(rec)) return cache.get(rec);
+  const helix = [], parts = new Map(), plain = [];
+  let part = null, before = null;
+  rec.residues.forEach(r => {
+    const s = (r.segment.startsWith('TM') || r.segment === 'H8') && template.slots[r.generic];
+    if (s) {
+      before = { r, x: s.x, y: s.y, front: s.front };
+      helix.push(before);
+      if (part) part.after = before;
+      part = null;
+      return;
     }
-  });
-
-  runs.forEach((run, i) => {
-    if (run.helix) { items.push({ kind: 'residue', r: run.r, x: run.x, y: run.y, front: run.front }); return; }
-    const prev = runs[i - 1], next = runs[i + 1];
-    const id = `${run.residues[0].segment}-${run.residues[0].seq}`;
-    const open = expanded.has(id);
-    if (prev && next) items.push(...loopBetween(prev, next, run.residues, id, open));
-    // N-terminus folds to the right above TM1; C-terminus folds back left under helix 8.
-    else if (next) items.push(...tail(next, run.residues.slice().reverse(), +1, id, open).reverse());
-    else if (prev) items.push(...tail(prev, run.residues, -1, id, open));
-  });
-  return items;
-}
-
-// A loop from helix end A to helix end B, drawn as a rounded "balloon"
-// (a cubic Bézier curve whose control points lean outwards), sized so the
-// beads come out evenly spaced. A balloon is wider and less tall than a U.
-function loopBetween(a, b, residues, id, open) {
-  const side = sideOf(residues[0].segment);
-  let shown = residues, hidden = 0, folded = [];
-  if (!open && residues.length > MAX_LOOP) {
-    hidden = residues.length - 2 * KEEP_EACH_SIDE;
-    folded = residues.slice(KEEP_EACH_SIDE, -KEEP_EACH_SIDE);
-    shown = [...residues.slice(0, KEEP_EACH_SIDE), null, ...residues.slice(-KEEP_EACH_SIDE)];
-  }
-  const n = shown.length;
-  const target = (n + 1) * BEAD_STEP;
-  const left = a.x <= b.x ? -1 : 1;  // which way is "away from B" for A
-  const curve = d => bezier(a, { x: a.x + left * 0.8 * d, y: a.y + side * d },
-                               { x: b.x - left * 0.8 * d, y: b.y + side * d }, b);
-
-  // Binary search the depth d that gives the right curve length.
-  let lo = 0, hi = 2000;
-  if (curveLength(curve(0)) < target) {
-    for (let k = 0; k < 40; k++) {
-      const mid = (lo + hi) / 2;
-      if (curveLength(curve(mid)) < target) lo = mid; else hi = mid;
+    if (!part) {
+      // The N-terminus of adhesion receptors has segments of its own (A.H1, B.S1...).
+      const name = before ? r.segment : 'N-term';
+      part = { name, side: name.startsWith('ECL') || name === 'N-term' ? -1 : 1, before, after: null, residues: [] };
+      if (PARTS.includes(name)) parts.set(name, part); else plain.push(part);
     }
-  }
-  const points = evenlySpaced(curve(lo), n);
-  return shown.map((r, k) => r
-    ? { kind: 'residue', r, x: points[k].x, y: points[k].y, front: true }
-    : { kind: 'collapsed', id, count: hidden, folded, x: points[k].x, y: points[k].y });
-}
-
-// A free terminus: leave the anchor vertically, then fold back and forth in rows.
-// residues are ordered starting next to the anchor; dir is the first row's
-// horizontal direction (+1 right, -1 left).
-function tail(anchor, residues, dir, id, open) {
-  const side = sideOf(residues[0].segment);
-  let shown = residues, hidden = 0, folded = [];
-  if (!open && residues.length > TAIL_KEEP + 2) {
-    hidden = residues.length - TAIL_KEEP;
-    folded = residues.slice(TAIL_KEEP);
-    shown = [...residues.slice(0, TAIL_KEEP), null];
-  }
-  const out = [];
-  let x = anchor.x, y = anchor.y + side * BEAD_STEP * 1.2;
-  let row = 0, col = 0;
-  shown.forEach(r => {
-    out.push(r
-      ? { kind: 'residue', r, x, y, front: true }
-      : { kind: 'collapsed', id, count: hidden, folded, x, y });
-    col++;
-    if (col >= TAIL_ROW) { col = 0; row++; y += side * BEAD_STEP; }
-    else x += (row % 2 === 0 ? dir : -dir) * BEAD_STEP;
+    part.residues.push(r);
   });
+  parts.forEach(p => { p.elements = elementsOf(rec, p.residues); p.long = isLong(p.elements); });
+  const out = { helix, parts, plain };
+  cache.set(rec, out);
   return out;
 }
 
-// --- small curve helpers ---------------------------------------------------
-function bezier(p0, p1, p2, p3) {
-  return t => {
-    const u = 1 - t;
-    return {
-      x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
-      y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y,
-    };
-  };
-}
-function sample(f, steps = 400) {
-  const pts = [];
-  for (let i = 0; i <= steps; i++) pts.push(f(i / steps));
-  return pts;
-}
-function curveLength(f) {
-  const pts = sample(f);
-  let len = 0;
-  for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
-  return len;
-}
-// n points spread evenly along the curve, not counting its two ends.
-function evenlySpaced(f, n) {
-  const pts = sample(f, 800);
-  const cum = [0];
-  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
-  const total = cum[cum.length - 1];
-  const out = [];
-  let j = 0;
-  for (let k = 1; k <= n; k++) {
-    const want = (total * k) / (n + 1);
-    while (cum[j + 1] < want) j++;
-    const t = (want - cum[j]) / (cum[j + 1] - cum[j] || 1);
-    out.push({ x: pts[j].x + t * (pts[j + 1].x - pts[j].x), y: pts[j].y + t * (pts[j + 1].y - pts[j].y) });
+// Which part and element hold residue number `seq`? Null for a helix residue.
+export function whereIs(rec, template, seq) {
+  for (const part of partsOf(rec, template).parts.values()) {
+    const element = part.elements.find(e => e.residues.some(r => r.seq === seq));
+    if (element) return { part, element };
   }
-  return out;
+  return null;
+}
+
+// Lay out one plot. recs: the receptor, and in an overlay the others (one for each GPCR).
+// opened: { parts: Set of names, elements: Set of element ids (for the outlines of long parts) }.
+//
+// Returns { layouts: [{ helix, loops }] with the beads of each receptor, parts: [...], points },
+// where points covers everything drawn. A bead is {r, x, y, front, s}, s its scale. A part is
+//   { name, open: false, x, y, joins: [path], members: [{k, part}] }   or
+//   { name, open: true, x, y, blocks: [{ k, part, shapes, line, at }] }
+// with x, y the centre of its box, and k the receptor's place in recs.
+export function layoutPlot(recs, template, opened) {
+  const all = recs.map(rec => partsOf(rec, template));
+  const layouts = all.map(p => ({ helix: p.helix.map(b => ({ ...b, s: 1 })),
+    loops: p.plain.flatMap(between) }));
+  const beads = all.flatMap(p => p.helix);
+  const X = i => template.helices[i].X;
+  const pitch = X(2) - X(1);
+  const many = recs.length > 2;
+
+  const parts = [];
+  for (const name of PARTS) {
+    const members = all.map((p, k) => ({ k, part: p.parts.get(name) })).filter(m => m.part);
+    if (!members.length) continue;
+    const { side, before, after } = members[0].part;
+    // The outermost helix bead between x = a and x = b.
+    const edge = (a, b) => side * Math.max(...beads.filter(d => d.x >= a - 12 && d.x <= b + 12).map(d => side * d.y),
+      ...members.flatMap(m => [m.part.before, m.part.after]).filter(Boolean).map(d => side * d.y));
+    const isLoop = !!(before && after);
+    const centre = isLoop ? (Math.round(before.x / pitch) + Math.round(after.x / pitch)) / 2 * pitch : null;
+
+    if (!opened.parts.has(name)) {
+      const w = boxWidth(name) / 2;
+      const x = isLoop ? centre : name === 'N-term' ? after.x - 48 : before.x - 30;
+      const y = edge(isLoop ? before.x : x, isLoop ? after.x : x) + side * (isLoop ? LABEL_CLEAR : 48);
+      const join = (from, at) => `M${from.x},${from.y}C${from.x},${from.y + side * Math.abs(y - from.y) * 0.75} ${at + Math.sign(at - x) * 12},${y} ${at},${y}`;
+      parts.push({ name, open: false, x, y, members, joins: [
+        ...(before ? [join(before, isLoop ? x - w : x + w)] : []), ...(after ? [join(after, x + w)] : [])] });
+      continue;
+    }
+
+    // Opened: fold each receptor's part, then put them next to each other.
+    const room = isLoop ? pitch * 1.9 : Infinity;
+    const folds = members.map(({ k, part }) => {
+      const backwards = name === 'N-term';   // drawn from TM1 outwards
+      const fold = foldPart(backwards ? [...part.elements].reverse() : part.elements, { ends: isLoop ? 2 : 1, backwards,
+        isOpen: e => !part.long || opened.elements.has(e.id), maxWidth: isLoop ? room / (many ? DOT_SCALE * members.length : members.length) : Infinity });
+      fold.shapes.forEach(s => { s.backwards = backwards; });
+      return { k, part, fold };
+    });
+    const width = d3.sum(folds, f => f.fold.width) || 1, gaps = BETWEEN * (folds.length - 1);
+    const s = Math.min(many ? DOT_SCALE : 1, isLoop ? Math.max(0.35, (room - gaps) / width) : 1);
+    const full = width * s + gaps;
+    // Loops are centred on their two helices. The N-terminus grows to the left from TM1, and the
+    // C-terminus to the left below helix 8 as far as there is room, otherwise to the right.
+    let x0 = isLoop ? centre - full / 2 : name === 'N-term' ? after.x + 24 : Math.max(before.x + 24, X(6) + 60 + full);
+    const mirror = !isLoop;
+    const base = edge(mirror ? x0 - full : x0, mirror ? x0 : x0 + full) + side * (CLEAR + (isLoop ? 0 : 8 * (folds.length - 1)));
+    const right = Math.max(x0, x0 + full), left = x0;
+    const blocks = folds.map(({ k, part, fold }) => {
+      const start = x0;
+      const px = x => (mirror ? start - x * s : start + x * s), py = v => base + side * v * s;
+      x0 += (mirror ? -1 : 1) * (fold.width * s + BETWEEN);
+      layouts[k].loops.push(...fold.beads.map(b => ({ r: b.r, x: px(b.x), y: py(b.v), front: true, s })));
+      const lines = fold.line.map(points => points.map(p => ({ x: px(p.x), y: py(p.v) })));
+      const ends = [[part.before || part.after, lines[0][0]], ...(isLoop ? [[part.after, lines.at(-1).at(-1)]] : [])];
+      const joins = ends.map(([from, to]) => {
+        const bend = Math.max(14, Math.abs(to.y - from.y) * 0.55);
+        return `M${from.x},${from.y}C${from.x},${from.y + side * bend} ${to.x},${to.y - side * bend} ${to.x},${to.y}`;
+      });
+      const shapes = fold.shapes.map(shape => ({ ...shape, k, s, px: px(shape.x), y0: py(shape.v0), y1: py(shape.v1),
+        half: (shape.open ? 24 : 14) * s, py, flip: mirror ? -1 : 1, long: part.long }));
+      return { k, part, shapes, lines, joins, s };
+    });
+    const height = Math.max(...folds.map(f => f.fold.height)) * s;
+    parts.push({ name, open: true, x: mirror ? left - full / 2 : (left + right) / 2, y: base + side * (height + 24), blocks, members,
+      corners: [{ x: mirror ? left - full : left, y: base }, { x: mirror ? left : right, y: base + side * height }] });
+  }
+
+  const points = [...layouts.flatMap(l => [...l.helix, ...l.loops]),
+    ...parts.flatMap(p => [{ x: p.x - boxWidth(p.name) / 2, y: p.y }, { x: p.x + boxWidth(p.name) / 2, y: p.y }, ...(p.corners || [])])];
+  return { layouts, parts, points };
+}
+
+// Width of the box with a part's name, with room for the "–" when it is open.
+export const boxWidth = (name, open = false) => name.length * 7 + 16 + (open ? 18 : 0);
+
+// The residues between TM7 and helix 8 of a few receptors: evenly spread on a curve.
+function between({ residues, before, after, side }) {
+  const a = before, b = after || { x: before.x + 40, y: before.y }, n = residues.length + 1, dip = side * 14 * n;
+  return residues.map((r, i) => {
+    const t = (i + 1) / n;
+    return { r, x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t + 4 * t * (1 - t) * dip / 2, front: true, s: 1 };
+  });
 }
