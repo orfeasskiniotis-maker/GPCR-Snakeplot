@@ -22,6 +22,7 @@
 // that order (null where there is none). onHover and onClick receive that list.
 import { layoutPlot, boxWidth } from './layout.js';
 import { shapePath } from './loops.js';
+import { inMotif } from './motifs.js';
 import { fillFor, isDark, plddtColor } from './colors.js';
 
 const R = 8.5;   // bead radius (px)
@@ -45,6 +46,7 @@ export function createSnakePlot(svgEl, receptor, template, {
     const members = colors.filter((__, k) => groupOf[k] === g);
     return members.length === 1 ? members[0] : 'var(--loop-edge)';
   });
+  const members = g => all.filter((_, i) => groupOf[i] === g);   // the receptors of group g
   const bySeq = all.map(rec => new Map(rec.residues.map(r => [r.seq, r])));
   const svg = d3.select(svgEl);
   // custom: the user's highlight groups, [{color, seqs: Map(key -> Set of seq)}].
@@ -129,7 +131,7 @@ export function createSnakePlot(svgEl, receptor, template, {
         .style('stroke', overlay && linked.length ? groupColors[g] : null);
     });
     drawParts(parts, line);
-    drawDisulfides(layouts, parts);
+    if (state.motifs.some(m => m.bonds)) drawDisulfides(layouts, parts);
 
     // Beads that only partners have.
     if (ghosts.length) {
@@ -140,7 +142,7 @@ export function createSnakePlot(svgEl, receptor, template, {
       const colorOf = d => (new Set(groupOf.filter((_, i) => d.rs[i])).size > 1 ? 'var(--loop-edge)' : groupColors[d.k]);
       g.append('circle').attr('r', radius).attr('stroke', colorOf);
       if (!many) g.append('text').attr('fill', colorOf).text(d => d.own.aa);
-      if (many) g.each(function (d) { ring(this, d.own, radius(d)); });
+      if (many) g.each(function (d) { ring(this, d.rs, radius(d)); });
       g.classed('missing', isMissing);
       markMutations(g);
       g.on('mouseenter mousemove', (event, d) => onHover(d.rs, event))
@@ -185,7 +187,7 @@ export function createSnakePlot(svgEl, receptor, template, {
     halves.append('text').attr('class', 'half').attr('x', -3.4).attr('fill', colors[0]).text(d => d.r.aa);
     halves.append('text').attr('class', 'half').attr('x', 3.4).attr('fill', colors[1]).text(d => d.rs[1].aa);
 
-    beads.each(function (d) { ring(this, d.r, radius(d)); });
+    beads.each(function (d) { ring(this, d.rs, radius(d)); });
 
     // Mark the x50 reference residue of each helix with its generic number.
     items.filter(d => /^[1-8]x50$/.test(d.r.generic)).forEach(d => {
@@ -277,7 +279,7 @@ export function createSnakePlot(svgEl, receptor, template, {
   function mark(sel, residues, g) {
     const rec = all[groupOf.indexOf(g)];
     const group = [...state.custom].reverse().find(c => residues.some(r => c.seqs.get(rec.key)?.has(r.seq)));
-    const motif = state.motifs.find(m => residues.some(r => m.generic.includes(r.generic)));
+    const motif = state.motifs.find(m => members(g).some(x => residues.some(r => inMotif(m, x, r))));
     const color = group?.color || motif?.color;
     if (color) sel.classed('marked', true).style('stroke', color);
     sel.each(function () { (this.hides ??= []).push({ g, seqs: new Set(residues.map(r => r.seq)) }); });
@@ -291,24 +293,25 @@ export function createSnakePlot(svgEl, receptor, template, {
     sel.append('title').text(title);
   }
 
-  // Disulfide bonds with at least one cysteine in an opened part. Inside a symbol the
+  // Disulfide bonds, when their button is on. In a closed box the line ends at the box. Inside a symbol the
   // cysteine's place is worked out from its position in the element.
   function drawDisulfides(layouts, parts) {
-    const layer = svg.append('g');
+    const layer = svg.append('g'), drawn = new Set();
     layouts.forEach((layout, g) => {
       const spot = new Map(layout.helix.map(d => [d.r.seq, { x: d.x, y: d.y }]));
-      const shown = new Set(layout.loops.map(d => d.r.seq));
       layout.loops.forEach(d => spot.set(d.r.seq, { x: d.x, y: d.y }));
       parts.filter(p => p.open).flatMap(p => p.blocks).filter(b => b.k === g).flatMap(b => b.shapes).filter(d => !d.open).forEach(d => {
         const rs = d.backwards ? [...d.element.residues].reverse() : d.element.residues;
-        rs.forEach((r, i) => { shown.add(r.seq); spot.set(r.seq, { x: d.px, y: d.y0 + (d.y1 - d.y0) * (i + 0.5) / rs.length }); });
+        rs.forEach((r, i) => { spot.set(r.seq, { x: d.px, y: d.y0 + (d.y1 - d.y0) * (i + 0.5) / rs.length }); });
       });
-      const rec = all[groupOf.indexOf(g)];
-      (rec.disulfides || []).filter(([a, b]) => (shown.has(a) || shown.has(b)) && spot.has(a) && spot.has(b)).forEach(([a, b]) => {
+      parts.filter(p => !p.open).forEach(p => p.members.filter(m => m.k === g).forEach(m => m.part.residues.forEach(r => spot.set(r.seq, p))));
+      members(g).flatMap(rec => rec.disulfides || []).filter(([a, b]) => spot.get(a) !== spot.get(b)).forEach(([a, b]) => {
         const p = spot.get(a), q = spot.get(b), length = Math.hypot(q.x - p.x, q.y - p.y) || 1;
         const bend = Math.max(0.12, (many ? 6 : 18) / length);   // a slight curve, so that it is not taken for the chain
-        layer.append('path').attr('class', 'disulfide').style('stroke-width', many ? 1.2 : null)
-          .attr('d', `M${p.x},${p.y}Q${(p.x + q.x) / 2 - (q.y - p.y) * bend},${(p.y + q.y) / 2 + (q.x - p.x) * bend} ${q.x},${q.y}`)
+        const path = `M${p.x},${p.y}Q${(p.x + q.x) / 2 - (q.y - p.y) * bend},${(p.y + q.y) / 2 + (q.x - p.x) * bend} ${q.x},${q.y}`;
+        if (drawn.has(path)) return;   // the same bond in several GPCRs
+        drawn.add(path);
+        layer.append('path').attr('class', 'disulfide').style('stroke-width', many ? 1.2 : null).attr('d', path)
           .append('title').text(`Disulfide bond C${a}–C${b}`);
       });
     });
@@ -338,8 +341,8 @@ export function createSnakePlot(svgEl, receptor, template, {
 
   // Motif rings: one coloured ring per active motif the residue belongs to
   // (a residue in two motifs, like N7x49, gets two rings).
-  function ring(node, r, radius) {
-    const hits = r.generic ? state.motifs.filter(m => m.generic.includes(r.generic)) : [];
+  function ring(node, rs, radius) {
+    const hits = state.motifs.filter(m => rs.some((r, i) => r && inMotif(m, all[i], r)));
     hits.forEach((m, i) => d3.select(node).insert('circle', ':first-child')
       .attr('class', 'motif-ring').attr('r', radius + 3 + i * 2.6).attr('stroke', m.color));
     if (hits.length) d3.select(node).classed('in-motif', true);
