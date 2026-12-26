@@ -18,6 +18,7 @@ import numpy as np
 import sources
 from generic_numbers import parse
 from build_template import ca_coords, membrane_frame
+from secondary import secondary
 from superpose import superpose
 
 # The receptor each class template was built from (and models are superposed on).
@@ -87,6 +88,7 @@ def build(entry_name):
             "plddt": plddt.get(r["sequence_number"]),
         })
 
+    ss, disulfides = secondary(aligned, len(out_residues))
     data = {
         "entry_name": entry_name,
         "name": plain(protein["name"]),
@@ -98,6 +100,8 @@ def build(entry_name):
         "model": {"file": f"data/models/{model_name}", "id": af["modelEntityId"],
                   "version": af["latestVersion"], "mean_plddt": af["globalMetricValue"], "view": view,
                   "superposed_on": ref_entry, "rmsd_A": round(rmsd, 2)},
+        "ss": ss,                     # helix / strand per residue, see secondary.py
+        "disulfides": disulfides,
         "residues": out_residues,
     }
     (SITE_DATA / "receptors").mkdir(parents=True, exist_ok=True)

@@ -14,6 +14,9 @@
   --loop-edge: #9aa3b1;
   --h8: #e6def4;
   --h8-edge: #8d79b5;
+  --helix: #c5b3e6;
+  --strand: #f3cf8e;
+  --disulfide: #b8860b;
   --accent: #e0457b;
   --button: #f0f2f5;
   --button-on: #1c2330;
@@ -133,16 +136,13 @@ body.mode-side .layout { grid-template-columns: 1fr; }
 body.mode-side #viewer3d { min-height: 480px; }
 .ghost circle:not(.motif-ring) { fill: var(--panel); stroke-width: 1.2; stroke-dasharray: 2.5 1.5; }
 .ghost text { font-size: 8.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-.ghost.collapsed text { font-size: 7.5px; }
 .ghost { cursor: pointer; }
 .ghost.selected circle:not(.motif-ring) { stroke: var(--accent); stroke-width: 3; stroke-dasharray: none; }
 .loop-chain { opacity: .75; }
 .bead.minor circle:not(.motif-ring) { stroke-width: 1.6; }
 .bead.minor.selected circle { stroke: var(--accent) !important; }
-.bead.minor.collapsed circle { stroke-dasharray: none; }
 .ghost.minor circle:not(.motif-ring) { stroke-width: 1.6; stroke-dasharray: none; }
 .legend .tab-dot { margin-right: 4px; }
-.ghost-chain { stroke-dasharray: 4 3; opacity: .7; }
 .bead text.half { font-size: 7px; font-weight: 700; }
 .bead line.split { stroke: rgba(0,0,0,.35); stroke-width: .8; }
 .plots svg { width: 100%; height: auto; display: block; }
@@ -164,8 +164,33 @@ body.mode-side #viewer3d { min-height: 480px; }
 .bead.hover circle { stroke-width: 2.2; }
 .bead.selected { opacity: 1; }
 .bead.selected circle { stroke: var(--accent); stroke-width: 3; }
-.bead.collapsed circle { fill: var(--loop); stroke: var(--loop-edge); stroke-dasharray: 2 2; }
-.bead.collapsed text { font-size: 7.5px; fill: var(--muted); }
+
+/* Loops and termini: a box with the name, or the opened shape (layout.js, loops.js) */
+.part-box { cursor: pointer; outline: none; }
+.part-box rect { fill: var(--panel); stroke: var(--text); stroke-width: 1.2; }
+.part-box text { font-size: 12px; font-weight: 600; text-anchor: middle; dominant-baseline: central; fill: var(--text); pointer-events: none; }
+.part-box:hover rect { fill: var(--tm); }
+.part-box.open rect { stroke: var(--loop-edge); }
+.part-box.missing { opacity: .55; }
+.part-box.missing rect { stroke-dasharray: 2 2; }
+.part-box rect.marked, .shape .hit.marked { stroke-width: 2.6; }
+.part-box rect.has-selected, .shape .hit.has-selected { stroke: var(--accent) !important; stroke-width: 2.6; }
+.minus circle, .fold-back circle { fill: var(--button-on); }
+.minus path, .fold-back path { stroke: var(--button-on-text); stroke-width: 1.6; fill: none; }
+.fold-back { cursor: pointer; outline: none; }
+.part-box:focus-visible rect, .shape:focus-visible .hit { stroke: var(--accent); stroke-width: 2.6; }
+.fold-back:focus-visible circle { fill: var(--accent); }
+.shape { outline: none; }
+.shape.symbol { cursor: pointer; }
+.shape-H .shape-body, .key-helix { fill: none; stroke: var(--helix); stroke-linecap: round; stroke-linejoin: round; }
+.shape-E .shape-body, .key-strand { fill: var(--strand); stroke: none; }
+.shape .hit { fill: transparent; stroke: transparent; }
+.shape.symbol:hover .hit { fill: rgba(28,35,48,.08); }
+.count { fill: var(--panel); stroke: var(--loop-edge); stroke-width: .8; }
+.count-text { font-size: 8.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; fill: var(--muted); }
+.disulfide, .key-disulfide { fill: none; stroke: var(--disulfide); stroke-width: 2.4; }
+.legend .key { width: 22px; height: 12px; margin-right: 5px; vertical-align: -2px; }
+.legend .key-helix { stroke-width: 2.4; }
 .x50-label { fill: var(--muted); font-size: 9px; font-weight: 600; }
 
 .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); padding: 4px 4px 0; }

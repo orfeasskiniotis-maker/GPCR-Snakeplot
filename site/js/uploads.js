@@ -8,6 +8,7 @@
 import { parseStructure, writeCif, joined, WATER, FileProblem } from './structure-file.js';
 import { alignChain, fitOnto } from './align.js';
 import { keyFor } from './keys.js';
+import { findSecondary } from './secondary.js';
 
 const LONG_FUSION = 25;   // this many residues in a row that are not the GPCR's: a fusion protein
 // Molecules that are usually there to make the experiment work: detergents, lipids, buffer, ions.
@@ -115,8 +116,13 @@ export function buildRecord(file, base, cas) {
       fileNumber: s && (s.num !== r.seq || s.icode) ? `${s.num}${s.icode}` : null };
   });
 
+  // Helices, strands and disulfide bonds, from the chain's numbering to the GPCR's.
+  const found = findSecondary(chain.residues), ss = base.residues.map(() => '-');
+  map.forEach((p, i) => { if (p) ss[p - 1] = found.ss[i]; });
+  const disulfides = found.disulfides.map(pair => pair.map(i => map[i])).filter(([a, b]) => a && b);
+
   const { parts, asym, labelOf, seqOf } = splitParts(structure, chain, map);
-  return { ...base, key: keyFor(base.entry_name, file.id), base, residues,
+  return { ...base, key: keyFor(base.entry_name, file.id), base, residues, ss: ss.join(''), disulfides,
     upload: { name: file.name, chain: file.chain, differences, resolved: seen.size, rmsd: fit.rmsd, used: fit.used },
     model: { text: writeCif(file.name, parts, fit.move), view: base.model.view, asym, labelOf, seqOf,
       parts: groupParts(parts) } };

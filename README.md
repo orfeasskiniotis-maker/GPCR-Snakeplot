@@ -41,6 +41,15 @@ the human sequence have a small diamond. In 3D, G proteins, nanobodies, fusion p
 ligands, lipids and water each have a show/hide button, and **Overlay AlphaFold**
 adds the model in grey. See "Uploaded structures stay private" below.
 
+Loops and termini start as boxes (**ECL2**, **N-term**...), as on GPCRdb. Click a box to open
+that part and its **–** to close it, or use **Expand all** / **Collapse all**. An opened part shows
+its real shape: helices as coils, strands as arrows, flexible stretches as a loose line and
+disulfide bonds as gold links. It is a tidy diagram, not a projection of the 3D path. For AlphaFold models, helices and
+strands with a mean pLDDT below 70 are drawn as flexible. Parts of more than 60 residues first open as an outline of
+symbols; click one to see its residues. In a comparison a click opens the part for every receptor, and an overlay draws
+each one next to the others in its own colour. Selecting a residue, adding a highlight or
+switching on a motif opens the box that hides it; a box you close again gets a coloured outline.
+
 Motif presets (E/DRY, ionic lock, CWxP, PIF, Na⁺ site, NPxxY, disulfide)
 ring their residues on the plot and select them in 3D; several can be on at
 once. Each preset is a list of generic numbers in site/js/motifs.js.
@@ -65,6 +74,7 @@ pipeline/                Python: download data and write static JSON
   generic_numbers.py     "3.50x50" -> key 3x50, helix 3, position 50 (bulges: 2x551 -> 55.1)
   build_template.py      Class template: generic number -> fixed (x, y) slot
   experimental.py        Averages helix heights/phases over OPM-oriented structures
+  secondary.py           Helices, strands and disulfide bonds of each AlphaFold model
   build_receptor.py      One receptor's residues, pLDDT, model file and 3D camera
   superpose.py           Moves each model onto the class reference (Kabsch on TM C-alphas)
   batch_build.py         Every receptor of a class + site/data/index.json
@@ -81,7 +91,9 @@ site/                    Static website, no build step
   js/structure-menu.js   the Structure pull-down
   js/structure-file.js   read PDB / mmCIF, write mmCIF for the viewer
   js/align.js            match a chain to a GPCR, superpose it on the AlphaFold model
-  js/layout.js           helix residues from template slots; loops/termini as curves
+  js/layout.js           helix residues from template slots; boxes and opened parts around them
+  js/loops.js            folds an opened loop or terminus into coils, arrows and loose lines
+  js/secondary.js        finds helices, strands and disulfides in uploaded structures
   js/snakeplot.js        SVG drawing and interaction (D3)
   js/viewer3d.js         Mol* viewer: load, focus, highlight, pick
   js/colors.js           segment, pLDDT and compare colours
@@ -166,8 +178,11 @@ are not committed.
 - Helix tilt is ignored: every residue rises 1.5 Å, as in the roadmap.
 - The angle formula carries the helix direction in θ as well as in y
   (θ = φ + 100° · d · (p − 50)); see build_template.py for why.
-- Loops longer than 20 residues and termini longer than 12 are collapsed
-  into a grey bead; click it to expand.
+- Helices and strands of AlphaFold models come from the model files (DSSP). For uploads they are worked
+  out in the browser from backbone hydrogen bonds, with help from the C-alpha path where those are
+  unclear (common in cryo-EM). On 133 AlphaFold models this agrees with DSSP for 97.7% of residues.
+  Only strands within the receptor chain count, not those paired with a peptide or G protein.
+- When several structures of one GPCR are overlaid, the opened shape is that of the first one.
 
 ## Credits and licences
 

@@ -31,6 +31,57 @@
   "superposed_on": "agrl3_human",
   "rmsd_A": 2.89
  },
+ "ss": "------------------------------------------------------------------------------------------------------------------------------------------HHHH------------------------EEEEE-----EEEEE---EEE-HHHHHH--E-----------EEEE-------EEE--------------EEEEE---E------EEEEEEE----EEEEEEEE-------EEE-----EEEEEE--EEEEEE----HHH-EEEEEEEEE--EEEEEEEEEE----HHH-EEE--EEEE-------EEEEEEEE------EEEEE----EEEEEEEE--EEEEEEEE-------EEEEEEEE------EEEEEEEEE------EE--E-----E--EE---EEEEE----EE-EEEEEE-----EEEEEE--EEHHHHHHHHHHHHHHH-E--HHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHH---E-HHHHHHHHHHHHHHHH--HHHHHHHHHHH---HHHHHHHHHHHHH--E-HHH--EEEE---EEEEEEEE-------EEEEE-----EEEEE-HHHHHHHH-----EEEEEEEEE-HHHH----E---------E---EEEEEEEEE--EEE----EEEE------EEEEEEEE--HHHH--EEE---EEEEE------EEEEE----EEEEEEE-------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHH-------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-------HHHHHHHHHHHHHHHHHHHHHHHHHHH------E------E-----HHHHHHHHHHHHHHHHHHHHHHHHHHHH--------HHHHHHHHHHHHHHHHHHHHH--HHHHHHHHHHH-----HHHHHHHHHHH-HHHHHHHHHHH--HHHHHHHHHHH------------------HHHHHHH-------------------",
+ "disulfides": [
+  [
+   169,
+   179
+  ],
+  [
+   181,
+   220
+  ],
+  [
+   192,
+   207
+  ],
+  [
+   198,
+   209
+  ],
+  [
+   347,
+   396
+  ],
+  [
+   357,
+   405
+  ],
+  [
+   358,
+   388
+  ],
+  [
+   431,
+   465
+  ],
+  [
+   453,
+   478
+  ],
+  [
+   715,
+   747
+  ],
+  [
+   734,
+   749
+  ],
+  [
+   841,
+   917
+  ]
+ ],
  "residues": [
   {
    "seq": 1,

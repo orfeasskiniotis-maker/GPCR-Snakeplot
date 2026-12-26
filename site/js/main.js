@@ -15,7 +15,7 @@
 // In both, the 3D viewer shows the models superposed, one colour per receptor.
 import { createSnakePlot, bounds } from './snakeplot.js';
 import { createViewer3D } from './viewer3d.js';
-import { layoutReceptor } from './layout.js';
+import { layoutPlot, partsOf, whereIs, PARTS } from './layout.js';
 import { COMPARE_COLORS, PLDDT_BANDS, COMPARE_CLASSES, COMPARE_LABELS_MANY, CHARGE_CLASSES, TYPE_CLASSES, hydroScale } from './colors.js';
 import { parseSelection, resolveSelection } from './selection.js';
 import { buildSvg, svgToPng, toCsv, saveFile } from './export.js';
@@ -100,6 +100,9 @@ const view = { mode: 'single', color: 'segment', label: 'aa', motifs: new Set(),
 // view.mode follows from what is open: 'single' for one receptor, view.compareAs
 // for two, and always 'overlay' for three or four.
 view.compareAs = 'side';
+// The loops and termini that are open, and in long ones the elements that show their residues
+// (layout.js). Kept when switching GPCR, so the same loop can be looked at in each.
+const opened = { parts: new Set(), elements: new Set() };
 let recs = [];               // the receptors on screen: one, or the comparison
 let A = null;                // recs[0]
 let template = null, frame = null;
@@ -117,7 +120,7 @@ const colorOf = rec => tabs.colorOf(rec.key);
 // number on the same spot on screen when you move between receptors.
 async function computeFrame() {
   const ref = await loadReceptor(template.reference);
-  return [ref, ...recs].map(rec => bounds(layoutReceptor(rec, template, new Set()), template.membrane_half_px))
+  return [ref, ...recs].map(rec => bounds(layoutPlot([rec], template, { parts: new Set() }).points, template.membrane_half_px))
     .reduce((a, b) => ({ x0: Math.min(a.x0, b.x0), x1: Math.max(a.x1, b.x1),
                          y0: Math.min(a.y0, b.y0), y1: Math.max(a.y1, b.y1) }));
 }
@@ -159,6 +162,44 @@ function withCounterparts(rs) {
 const targets3D = rs => [...rs.map((r, index) => ({ index, seq: r?.seq })),
   ...(overlaysAlphaFold() ? [{ index: 1, seq: rs[0]?.seq }] : [])];
 
+// --------------------------------------------------- opening loops and termini
+// Show the change in every plot. Side by side, they also get the same frame, so that the helices stay level.
+function redrawParts() {
+  if (plots.length > 1) {
+    const all = [frame, ...plots.map(p => p.extent())];
+    const shared = { x0: d3.min(all, b => b.x0), x1: d3.max(all, b => b.x1), y0: d3.min(all, b => b.y0), y1: d3.max(all, b => b.y1) };
+    plots.forEach(p => p.set('frame', shared));
+  } else plots.forEach(p => p.set('opened', opened));
+  updatePartButtons();
+  renderLegend();
+  alignViewer();
+}
+const flip = (set, id) => { if (!set.delete(id)) set.add(id); };
+const onPart = name => { flip(opened.parts, name); redrawParts(); };
+const onElement = id => { flip(opened.elements, id); redrawParts(); };
+
+const partsOnScreen = () => PARTS.filter(name => recs.some(rec => partsOf(rec, template).parts.has(name)));
+function updatePartButtons() {
+  const names = partsOnScreen();
+  document.getElementById('expand-all').disabled = names.every(n => opened.parts.has(n));
+  document.getElementById('collapse-all').disabled = !names.some(n => opened.parts.has(n));
+}
+document.getElementById('expand-all').addEventListener('click', () => { partsOnScreen().forEach(n => opened.parts.add(n)); redrawParts(); });
+document.getElementById('collapse-all').addEventListener('click', () => { opened.parts.clear(); opened.elements.clear(); redrawParts(); });
+
+// Open whatever hides these residues ([{ rec, seq }]). In the outline of a long part the elements
+// open too, unless that would be very many beads: then the plot marks them instead.
+const MANY_BEADS = 60;
+function reveal(list) {
+  const places = list.map(({ rec, seq }) => ({ rec, at: whereIs(rec, template, seq) })).filter(p => p.at);
+  const before = opened.parts.size + opened.elements.size;
+  places.forEach(({ at }) => opened.parts.add(at.part.name));
+  const elements = new Set(places.filter(({ at }) => at.part.long).map(({ at }) => at.element));
+  if (d3.sum(elements, e => e.residues.length) <= MANY_BEADS || elements.size === 1) elements.forEach(e => opened.elements.add(e.id));
+  if (opened.parts.size + opened.elements.size !== before) redrawParts();
+}
+const revealMotif = motif => reveal(recs.flatMap(rec => rec.residues.filter(r => motif.generic.includes(r.generic)).map(r => ({ rec, seq: r.seq }))));
+
 // Select these residues everywhere: plots, 3D, label.
 function select(rs, { focus3d = true } = {}) {
   rs = withCounterparts(rs);
@@ -167,6 +208,7 @@ function select(rs, { focus3d = true } = {}) {
   const fmt = r => (!r ? '–' : `${r.mutation || r.aa + r.seq}${r.missing ? ' (not resolved)' : ''}`);
   selectionLabel.textContent = [...rs.map((r, i) => (compareMode() ? `${short(recs[i])} ${fmt(r)}` : fmt(r))),
     first.display || first.segment].join(' · ');
+  reveal(rs.flatMap((r, i) => (r ? [{ rec: recs[i], seq: r.seq }] : [])));
   if (view.mode === 'overlay') plots[0].select(rs.map(r => r?.seq));
   else plots.forEach((p, i) => p.select([rs[i]?.seq]));
   if (focus3d) viewer?.focus(targets3D(rs));
@@ -230,7 +272,8 @@ async function renderPlots() {
   if (request !== plotRequest) return;   // another tab or mode was picked meanwhile
   frame = newFrame;
   document.body.className = `mode-${view.mode}`;
-  const shared = { frame, color: view.color, label: view.label, motifs: activeMotifs(), custom: resolvedCustom() };
+  const shared = { frame, color: view.color, label: view.label, motifs: activeMotifs(), custom: resolvedCustom(),
+    opened, onPart, onElement };
   const caption = rec => `${dot(rec)}${escapeHtml(full(rec))}`;
   if (view.mode === 'overlay') {
     const [svg] = makeFigures([recs.map(caption).join(' &nbsp; ')]);
@@ -250,8 +293,7 @@ async function renderPlots() {
   selectionLabel.textContent = '';
   renderTemplateNote();
   renderHeader();
-  renderLegend();
-  alignViewer();
+  redrawParts();
 }
 
 // Line the top of the 3D panel up with the TM1, TM2... labels of the plot, and
@@ -389,13 +431,18 @@ function renderLegend() {
   else entries = [`${sw('var(--tm)', 'var(--tm-edge)')}TM helix</span>`,
                   `${sw('var(--h8)', 'var(--h8-edge)')}Helix 8</span>`,
                   `${sw('var(--loop)', 'var(--loop-edge)')}Loop / terminus</span>`];
+  if (partsOnScreen().some(n => opened.parts.has(n))) entries.push(
+    '<span><svg class="key" viewBox="0 0 22 12"><path class="key-helix" d="M1 6Q3.5-3 6 6T11 6T16 6T21 6"/></svg>Helix</span>',
+    '<span><svg class="key" viewBox="0 0 22 12"><path class="key-strand" d="M1 4H13V1L21 6L13 11V8H1Z"/></svg>Strand</span>',
+    `<span>Loose line = flexible${recs.some(rec => !rec.upload) ? ', or AlphaFold is not confident (pLDDT below 70)' : ''}</span>`,
+    '<span><svg class="key" viewBox="0 0 22 12"><path class="key-disulfide" d="M1 6H21"/></svg>Disulfide bond</span>');
   const name = rec => escapeHtml(short(rec));
   if (view.mode === 'overlay' && !['compare', 'segment'].includes(view.color)) entries.push(`<span>Bead colours are for ${name(A)}</span>`);
   const gpcrs = d3.groups(recs, rec => rec.entry_name);   // several receptors can be structures of one GPCR
   if (view.mode === 'overlay' && recs.length > 2) {
     entries.push('<span>Letter = the same in all; no letter = they differ or one has no residue here (hover to see each)</span>');
-    if (gpcrs.length > 2) entries.push(`<span>Loops and ends: ${gpcrs.map(([, rs]) => (rs.length > 1 ? `grey ${escapeHtml(gene(rs[0]))}` : `${dot(rs[0])}${name(rs[0])}`))
-      .join(' &nbsp;')}. Filled dot = more residues, click to show</span>`);
+    if (gpcrs.length > 2) entries.push(`<span>Opened loops and ends: ${gpcrs.map(([, rs]) => (rs.length > 1 ? `grey ${escapeHtml(gene(rs[0]))}` : `${dot(rs[0])}${name(rs[0])}`))
+      .join(' &nbsp;')}</span>`);
     if (gpcrs.length > 1) entries.push(`<span>Dashed circle = no residue here in ${escapeHtml(gene(A))}</span>`);
   }
   else if (view.mode === 'overlay') entries.push(
@@ -501,6 +548,8 @@ hlForm.addEventListener('submit', e => {
   hlInput.value = '';
   hlColor.value = PALETTE[view.custom.length % PALETTE.length];   // next group gets a new colour
   customChanged();
+  const group = resolvedCustom().at(-1);
+  reveal(recs.flatMap(rec => [...group.seqs.get(rec.key)].map(seq => ({ rec, seq }))));
 });
 document.getElementById('highlight-clear').addEventListener('click', () => {
   view.custom = []; hlStatus.textContent = '';
@@ -563,6 +612,7 @@ motifGroup.addEventListener('click', e => {
   btn.classList.toggle('on', view.motifs.has(id));
   btn.setAttribute('aria-pressed', String(view.motifs.has(id)));
   plots.forEach(p => p.set('motifs', activeMotifs()));
+  activeMotifs().filter(m => m.id === id).forEach(revealMotif);
   renderLegend();
   viewer?.mark(motifTargets());
 });

@@ -31,6 +31,29 @@
   "superposed_on": "glp1r_human",
   "rmsd_A": 0.74
  },
+ "ss": "-HHHHHHHHHHHH----------HHHHHHHHHHHHHHHHHHHHHH-------EE--EE----EE--EE---EEEEE--HHHHHH---HHHHH---------------HHHH-EEEEEEE--EE---E--HHHHH--------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHH--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-----HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-----------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-------HHHHHHHHHHHHHHHHHH--HHHH----------HHHHHHHHHHHHHHHHHHHHHHHHH--HHHHHHHHHHHHHHHHHHHHHHHHHH--------------------------------------",
+ "disulfides": [
+  [
+   25,
+   219
+  ],
+  [
+   34,
+   63
+  ],
+  [
+   54,
+   118
+  ],
+  [
+   77,
+   134
+  ],
+  [
+   226,
+   296
+  ]
+ ],
  "residues": [
   {
    "seq": 1,

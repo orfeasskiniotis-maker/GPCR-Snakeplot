@@ -68,6 +68,11 @@
           <button data-value="seq">Number</button>
           <button data-value="generic">Generic</button>
         </div>
+        <div class="group" aria-label="Loops and termini">
+          <span class="group-label">Loops</span>
+          <button type="button" id="expand-all" title="Open every loop and terminus">Expand all</button>
+          <button type="button" id="collapse-all" title="Turn every loop and terminus back into a box">Collapse all</button>
+        </div>
         <div class="group export-group">
           <span class="group-label">Export</span>
           <button id="export-svg" title="Save the plot as an SVG file">SVG</button>
@@ -88,7 +93,7 @@
       <div class="plots" id="plots">
       </div>
       <div id="legend" class="legend"></div>
-      <p class="hint">Hover a residue for details. Click it to show it in 3D. Click a grey bead to expand a long loop.</p>
+      <p class="hint">Hover a residue for details. Click it to show it in 3D. Click a box such as ECL2 to open that loop, and its – to close it. Long ones open as an outline: click a piece to see its residues.</p>
       <p class="hint" id="template-note"></p>
     </section>
 

@@ -31,6 +31,13 @@
   "superposed_on": "grm5_human",
   "rmsd_A": 1.82
  },
+ "ss": "--HHHHHHH---------------------------HHHHHHH-----HHHHHHHHHHHHHHHHHHHHHHHHHH------HHHHHHHHHHHHHHHHHHHHHHHHHHHH----HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-----HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---------------------HHHHHHH-HHHHHHHHHHHHHHHHHH----HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HHHHHHHH---------HHHHHH-------------------------------------------HHHHHH------------------------------HHHHH---------------------------",
+ "disulfides": [
+  [
+   116,
+   202
+  ]
+ ],
  "residues": [
   {
    "seq": 1,

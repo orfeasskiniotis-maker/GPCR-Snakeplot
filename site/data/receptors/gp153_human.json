@@ -31,6 +31,13 @@
   "superposed_on": "adrb2_human",
   "rmsd_A": 3.43
  },
+ "ss": "-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-----HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHH--HHHHHHHHHHHHHHHHHHHHHHHHH----------E-E----HHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------EEE-----EEE-------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH----HHHHHHHHHHHHHHHHHHHHHHH--------HHHHHHHHHHHHHHH------------------------------HHHHHHHHHHHHHH-------------------------HHH---------------------------HHHH-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+ "disulfides": [
+  [
+   83,
+   161
+  ]
+ ],
  "residues": [
   {
    "seq": 1,
