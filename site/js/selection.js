@@ -10,6 +10,8 @@
 // Residue numbers only make sense on the receptor they were typed for, so
 // they apply to the page's receptor. Generic numbers and segments apply to
 // every receptor, so in compare modes they also mark the partner.
+//
+// Residues picked by clicking become the same kind of tokens, see tokenFor().
 
 export function parseSelection(text) {
   const tokens = text.replace(/\s*-\s*/g, '-').split(/[\s,;]+/).filter(Boolean);
@@ -43,6 +45,14 @@ function genericPos(key) {
   return { helix: h, pos: p.length === 3 ? +p.slice(0, 2) + +p[2] / 10 : +p };
 }
 
+// The token for one clicked residue: its generic number, so that it carries over to other receptors
+// like a typed one, or if it has none its number in this GPCR only. raw: the text to show for it.
+export function tokenFor(r, rec, raw) {
+  if (!r.generic) return { raw, kind: 'residue', entry: rec.entry_name, seq: r.seq };
+  const { helix, pos } = genericPos(r.generic);
+  return { raw: r.generic, kind: 'generic', helix, from: pos, to: pos };
+}
+
 // Residues of `rec` matched by the parsed tokens. primary: the page's own
 // receptor (residue numbers apply only there). Returns the set of residue
 // numbers and the tokens that matched nothing.
@@ -59,6 +69,8 @@ export function resolveSelection(tokens, rec, primary) {
         const g = genericPos(r.generic);
         return g.helix === tk.helix && g.pos >= tk.from && g.pos <= tk.to;
       });
+    } else if (tk.kind === 'residue') {
+      hits = rec.residues.filter(r => rec.entry_name === tk.entry && r.seq === tk.seq);
     } else if (tk.kind === 'segment') {
       hits = rec.residues.filter(r => r.segment.toUpperCase() === tk.segment.toUpperCase());
     }

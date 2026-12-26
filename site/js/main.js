@@ -17,7 +17,7 @@ import { createSnakePlot, bounds } from './snakeplot.js';
 import { createViewer3D } from './viewer3d.js';
 import { layoutPlot, partsOf, whereIs, PARTS } from './layout.js';
 import { COMPARE_COLORS, PLDDT_BANDS, COMPARE_CLASSES, COMPARE_LABELS_MANY, CHARGE_CLASSES, TYPE_CLASSES, hydroScale } from './colors.js';
-import { parseSelection, resolveSelection } from './selection.js';
+import { parseSelection, resolveSelection, tokenFor } from './selection.js';
 import { buildSvg, svgToPng, toCsv, saveFile } from './export.js';
 import { motifsFor, inMotif } from './motifs.js';
 import { renderIndex } from './index-page.js';
@@ -95,8 +95,9 @@ const full = rec => `${rec.name} (${[gene(rec), structureName(rec)].filter(Boole
 
 // --------------------------------------------------------------- state
 const view = { mode: 'single', color: 'segment', label: 'aa', motifs: new Set(), custom: [] };   // toolbar choices
-// view.custom: the user's highlight groups, [{id, text, color, tokens}]. They
-// are kept as typed and resolved again for each receptor shown.
+// view.custom: the user's highlight groups, [{id, text, color, tokens, removed}]. They
+// are kept as typed and resolved again for each receptor shown. removed: tokens of the
+// residues taken out of the group again by clicking them.
 // view.mode follows from what is open: 'single' for one receptor, view.compareAs
 // for two, and always 'overlay' for three or four.
 view.compareAs = 'side';
@@ -201,18 +202,61 @@ function reveal(list) {
 // Boxes stay closed for disulfide bonds: their lines end at the box.
 const revealMotif = motif => !motif.bonds && reveal(recs.flatMap(rec => rec.residues.filter(r => inMotif(motif, rec, r)).map(r => ({ rec, seq: r.seq }))));
 
-// Select these residues everywhere: plots, 3D, label.
-function select(rs, { focus3d = true } = {}) {
+// The selected residues: a temporary mark, until they are added as a highlight or cleared. Each is
+// a list with one residue (or null) per receptor on screen; the last one clicked is at the end.
+let selection = [];
+const sameResidues = (a, b) => a.some((r, i) => r && r === b[i]);
+
+// A click on a residue, in the plot or in 3D.
+//   on a new one            selects it, in place of what was selected
+//   with Shift, Cmd, Ctrl   adds it to the selection, or takes it out
+//   on a marked one         clears it: from the selection and from the highlights
+function clickResidue(rs, event, { moveCamera = true } = {}) {
   rs = withCounterparts(rs);
-  const first = rs.find(Boolean);
-  if (!first) return;
-  const fmt = r => (!r ? '–' : `${r.mutation || r.aa + r.seq}${r.missing ? ' (not resolved)' : ''}`);
-  selectionLabel.textContent = [...rs.map((r, i) => (compareMode() ? `${short(recs[i])} ${fmt(r)}` : fmt(r))),
-    first.display || first.segment].join(' · ');
+  if (!rs.some(Boolean)) return;
+  const several = event.shiftKey || event.metaKey || event.ctrlKey;
+  const others = selection.filter(x => !sameResidues(x, rs));
+  const wasSelected = others.length < selection.length;
+  const wasHighlighted = !several && unhighlight(rs);
+  hlStatus.textContent = '';
+  if (wasSelected || wasHighlighted) { select(others); return; }
+  select(several ? [...others, rs] : [rs], { moveCamera });
   reveal(rs.flatMap((r, i) => (r ? [{ rec: recs[i], seq: r.seq }] : [])));
-  if (view.mode === 'overlay') plots[0].select(rs.map(r => r?.seq));
-  else plots.forEach((p, i) => p.select([rs[i]?.seq]));
-  if (focus3d) viewer?.focus(targets3D(rs));
+}
+
+// Show this selection everywhere: plots, 3D, label.
+function select(list, { moveCamera = false } = {}) {
+  selection = list;
+  const seqs = selection.map(rs => rs.map(r => r?.seq));
+  if (view.mode === 'overlay') plots[0].select(seqs);
+  else plots.forEach((p, i) => p.select(seqs.map(x => [x[i]])));
+  renderSelectionLabel();
+  update3D({ moveCamera });
+}
+function renderSelectionLabel() {
+  const fmt = r => (!r ? '–' : `${r.mutation || r.aa + r.seq}${r.missing ? ' (not resolved)' : ''}`);
+  if (selection.length > 1) {
+    const names = selection.map(rs => fmt(rs.find(Boolean))), most = 6;
+    selectionLabel.textContent = `${names.length} selected: ${names.slice(0, most).join(', ')}${names.length > most ? '…' : ''}`;
+    return;
+  }
+  const [rs] = selection, first = rs?.find(Boolean);
+  selectionLabel.textContent = !rs ? '' : [...rs.map((r, i) => (compareMode() ? `${short(recs[i])} ${fmt(r)}` : fmt(r))),
+    first.display || first.segment].join(' · ');
+}
+
+// The marks in the 3D viewer. Selected and highlighted residues are sticks coloured by atom, with
+// carbons in the highlight colour or grey. Motifs are painted, except where that would hide the atoms' colours.
+const CARBON_GREY = 0x8a93a3;
+function update3D(options) {
+  const groups = resolvedCustom().reverse();   // a later group wins, as in the plot
+  const colorAt = (rec, seq) => groups.find(g => g.seqs.get(rec.key)?.has(seq))?.color;
+  const atoms = new Map();   // "model/residue number" -> target
+  const add = (index, seq, color) => atoms.set(`${index}/${seq}`, { index, seq, color: color ? hex(color) : CARBON_GREY });
+  recs.forEach((rec, index) => new Set(groups.flatMap(g => [...g.seqs.get(rec.key)])).forEach(seq => add(index, seq, colorAt(rec, seq))));
+  selection.flatMap(targets3D).filter(t => t.seq != null).forEach(({ index, seq }) => add(index, seq, colorAt(recs[index] || A, seq)));
+  viewer?.show({ atoms: [...atoms.values()], tint: motifTargets().filter(t => !atoms.has(`${t.index}/${t.seq}`)),
+    around: selection.length ? targets3D(selection.at(-1)) : [] }, options);
 }
 
 function hover(rs, event) {
@@ -280,7 +324,7 @@ async function renderPlots() {
     const [svg] = makeFigures([recs.map(caption).join(' &nbsp; ')]);
     svg.setAttribute('aria-label', `Snake plots of ${recs.map(short).join(', ')}, overlaid`);
     plots = [createSnakePlot(svg, A, template, { ...shared, partners: recs.slice(1), overlay: true, colors: recs.map(colorOf),
-      onHover: hover, onClick: rs => select(rs) })];
+      onHover: hover, onClick: clickResidue })];
   } else {
     const svgs = makeFigures(recs.map(caption));
     plots = recs.map((rec, i) => {
@@ -288,10 +332,11 @@ async function renderPlots() {
       const only = ([r]) => recs.map((_, k) => (k === i ? r : null));   // this receptor's residue, in its place
       return createSnakePlot(svgs[i], rec, template, { ...shared, partners: recs.filter(x => x !== rec),
         onHover: (rs, event) => hover(rs && only(rs), event),
-        onClick: rs => select(only(rs)) });
+        onClick: (rs, event) => clickResidue(only(rs), event) });
     });
   }
-  selectionLabel.textContent = '';
+  selection = [];
+  renderSelectionLabel();
   renderTemplateNote();
   renderHeader();
   redrawParts();
@@ -334,10 +379,10 @@ let loaded3D = '', loadedKeys = '';   // what the viewer holds, to skip loading 
 const UPLOAD_COLOR = COMPARE_COLORS[0], ALPHAFOLD_GREY = '#aab2bf';
 async function draw3D() {
   viewer ??= await createViewer3D(document.getElementById('viewer3d'), {
-    onPick(index, seq) {
+    onPick(index, seq, { shift, meta, control }) {
       const at = index < recs.length ? index : 0;   // the overlaid AlphaFold model has the same residues
       const rs = recs.map((rec, i) => (i === at ? rec.residues.find(x => x.seq === seq) : null));
-      if (rs.some(Boolean)) select(rs, { focus3d: false });
+      clickResidue(rs, { shiftKey: shift, metaKey: meta, ctrlKey: control }, { moveCamera: false });
     },
   });
   const now = recs, keys = now.map(rec => rec.key).join();
@@ -354,7 +399,7 @@ async function draw3D() {
   }
   if (now !== recs) return;   // something else was picked during the load: render3D runs again
   renderToggles();
-  viewer.mark(motifTargets());
+  update3D();
 }
 
 // Show/hide buttons under the 3D viewer's title: one per model in a comparison, and for
@@ -385,7 +430,7 @@ function renderToggles() {
     const b = document.createElement('button');
     b.innerHTML = html; b.title = title;
     b.setAttribute('aria-pressed', String(on));
-    b.addEventListener('click', () => { flip(); renderToggles(); toggles.children[i]?.focus(); viewer.mark(motifTargets()); });
+    b.addEventListener('click', () => { flip(); renderToggles(); toggles.children[i]?.focus(); update3D(); });
     return b;
   }));
   if (!compareMode() && A.upload) {
@@ -453,7 +498,7 @@ function renderLegend() {
   if (recs.some(rec => rec.upload?.differences.length)) entries.push('<span><span class="mutation-key">◆</span> Differs from the human sequence</span>');
   activeMotifs().forEach(m => entries.push(m.bonds ? `<span><svg class="key" viewBox="0 0 22 12"><path class="key-disulfide" d="M1 6H21"/></svg>${bondNames()}</span>`
     : `<span><span class="ring" style="border-color:${m.color}"></span>${m.name} (${m.generic.join(', ')})</span>`));
-  view.custom.forEach(g => entries.push(`<span>${sw(g.color)}${escapeHtml(g.text)}</span>`));
+  view.custom.forEach(g => entries.push(`<span>${sw(g.color)}${escapeHtml(groupName(g))}</span>`));
   entries.push('<span>Faded = faces the lipids, solid = faces the helix bundle</span>');
   el.innerHTML = entries.join('');
 }
@@ -486,12 +531,10 @@ function bondNames() {
   return `Disulfide bonds: ${names.join('; ')}`;
 }
 // The motif residues of every receptor on screen, as 3D targets.
-// (Also the residues of the user's highlight groups.)
 function motifTargets() {
   const motifs = activeMotifs();
-  const custom = resolvedCustom();
   return recs.flatMap((rec, index) => rec.residues
-    .filter(r => motifs.some(m => inMotif(m, rec, r)) || custom.some(g => g.seqs.get(rec.key)?.has(r.seq)))
+    .filter(r => motifs.some(m => inMotif(m, rec, r)))
     .map(r => ({ index, seq: r.seq })));
 }
 
@@ -505,11 +548,38 @@ const hlChips = document.getElementById('highlight-chips');
 const PALETTE = ['#e6375a', '#2a9d8f', '#f4a20c', '#7b4fd6', '#1f8bd6', '#7a8a1f'];
 let nextId = 1;
 
+// The residue numbers of a group in one receptor.
+function residuesOf(g, rec) {
+  const find = tokens => resolveSelection(tokens, rec, rec.entry_name === A.entry_name).seqs;
+  const removed = find(g.removed);
+  return new Set([...find(g.tokens)].filter(seq => !removed.has(seq)));
+}
+const groupName = g => g.text + (g.removed.length ? ` (${g.removed.length} removed)` : '');
+const count = n => `${n} residue${n === 1 ? '' : 's'}`;
+
+function addGroup(tokens) {
+  view.custom.push({ id: nextId++, text: tokens.map(t => t.raw).join(', '), color: hlColor.value, tokens, removed: [] });
+  hlColor.value = PALETTE[view.custom.length % PALETTE.length];   // next group gets a new colour
+  customChanged();
+}
+// Take this residue ([one per receptor]) out of every highlight group. Returns whether it was in one.
+function unhighlight(rs) {
+  const inGroup = g => rs.some((r, i) => r && residuesOf(g, recs[i]).has(r.seq));
+  const hits = view.custom.filter(inGroup);
+  if (!hits.length) return false;
+  const tokens = new Map(rs.flatMap((r, i) => (r ? [tokenOf(r, recs[i])] : [])).map(t => [`${t.entry} ${t.raw}`, t]));
+  hits.forEach(g => g.removed.push(...tokens.values()));
+  view.custom = view.custom.filter(g => !hits.includes(g) || recs.some(rec => residuesOf(g, rec).size));   // drop empty groups
+  customChanged();
+  return true;
+}
+const tokenOf = (r, rec) => tokenFor(r, rec, `${compareMode() ? `${gene(rec)} ` : ''}${r.aa}${r.seq}`);
+
 // The groups as residue sets for each receptor on screen.
 function resolvedCustom() {
   if (!A) return [];
   return view.custom.map(g => {
-    const seqs = new Map(recs.map(rec => [rec.key, resolveSelection(g.tokens, rec, rec.entry_name === A.entry_name).seqs]));
+    const seqs = new Map(recs.map(rec => [rec.key, residuesOf(g, rec)]));
     return { color: g.color, seqs };
   });
 }
@@ -517,13 +587,13 @@ function resolvedCustom() {
 function renderChips() {
   hlChips.innerHTML = '';
   view.custom.forEach(g => {
-    const n = resolveSelection(g.tokens, A, true).seqs.size;
+    const n = residuesOf(g, A).size || d3.max(recs, rec => residuesOf(g, rec).size);
     const chip = document.createElement('span');
     chip.className = 'chip';
     chip.innerHTML = `<span class="swatch" style="background:${g.color}"></span><span></span>` +
       `<span class="muted"></span><button type="button" aria-label="Remove">×</button>`;
-    chip.children[1].textContent = g.text;
-    chip.children[2].textContent = `${n} residue${n === 1 ? '' : 's'}`;
+    chip.children[1].textContent = groupName(g);
+    chip.children[2].textContent = count(n);
     chip.querySelector('button').addEventListener('click', () => {
       view.custom = view.custom.filter(x => x.id !== g.id);
       customChanged();
@@ -536,33 +606,50 @@ function customChanged() {
   const groups = resolvedCustom();
   plots.forEach(p => p.set('custom', groups));
   renderChips(); renderLegend();
-  viewer?.mark(motifTargets());
+  update3D();
 }
 
 hlForm.addEventListener('submit', e => {
   e.preventDefault();
   const text = hlInput.value.trim();
-  if (!text) return;
+  if (!text) { addSelected(); return; }
   const tokens = parseSelection(text);
   const bad = tokens.filter(t => t.kind === 'bad').map(t => t.raw);
   const good = tokens.filter(t => t.kind !== 'bad');
   if (!good.length) { hlStatus.textContent = `Not understood: ${bad.join(', ')}`; return; }
   const { seqs, missing } = resolveSelection(good, A, true);
-  view.custom.push({ id: nextId++, text: good.map(t => t.raw).join(', '), color: hlColor.value, tokens: good });
   const notes = [];
   if (bad.length) notes.push(`not understood: ${bad.join(', ')}`);
   if (missing.length) notes.push(`not in ${short(A)}: ${missing.join(', ')}`);
-  hlStatus.textContent = `${seqs.size} residue${seqs.size === 1 ? '' : 's'} highlighted` + (notes.length ? ` (${notes.join('; ')})` : '');
+  hlStatus.textContent = `${count(seqs.size)} highlighted` + (notes.length ? ` (${notes.join('; ')})` : '');
   hlInput.value = '';
-  hlColor.value = PALETTE[view.custom.length % PALETTE.length];   // next group gets a new colour
-  customChanged();
+  addGroup(good);
   const group = resolvedCustom().at(-1);
   reveal(recs.flatMap(rec => [...group.seqs.get(rec.key)].map(seq => ({ rec, seq }))));
 });
+// Add with an empty box: the residues selected by clicking become a highlight.
+function addSelected() {
+  if (!selection.length) { hlStatus.textContent = 'Click a residue in the plot first, or type one here'; return; }
+  const tokens = new Map(selection.flatMap(rs => {
+    const own = rs.map((r, i) => (r ? tokenOf(r, recs[i]) : null)).filter(Boolean);
+    return own.map(t => [`${t.entry} ${t.raw}`, t]);   // counterparts share a generic number: one token
+  }));
+  hlStatus.textContent = `${count(selection.length)} highlighted`;
+  addGroup([...tokens.values()]);
+  select([]);   // so that the new colour shows, and the next click starts afresh
+}
+// Clear all: highlights, the selection and the motifs, in the plot and in 3D.
 document.getElementById('highlight-clear').addEventListener('click', () => {
   view.custom = []; hlStatus.textContent = '';
+  view.motifs.clear();
+  renderMotifButtons();
+  plots.forEach(p => p.set('motifs', []));
+  selection = [];
   customChanged();
+  select([]);
 });
+// Shift-click would otherwise also select the text of the page up to there.
+document.getElementById('plots').addEventListener('mousedown', e => { if (e.shiftKey) e.preventDefault(); });
 
 // ------------------------------------------------------------------ export
 const COLOR_NAMES = { segment: 'segment', plddt: 'pLDDT', compare: 'compare', hydro: 'hydrophobicity (Kyte–Doolittle)', charge: 'charge', type: 'residue type' };
@@ -578,7 +665,7 @@ function currentSvg() {
   const names = recs.map(rec => ({ text: full(rec), color: colorOf(rec) }));
   const captions = view.mode === 'overlay' ? [names] : view.mode === 'side' ? names.map(n => [n]) : [];
   const subtitle = [A.class, `colour: ${COLOR_NAMES[view.color]}`,
-    ...view.custom.map(g => `highlight ${g.text}`),
+    ...view.custom.map(g => `highlight ${groupName(g)}`),
     ...activeMotifs().map(m => `motif ${m.name}`)].join(' · ');
   const credit = ['Generic numbers and segments: GPCRdb', recs.some(rec => !rec.upload) && 'Structure and pLDDT: AlphaFold DB (CC BY 4.0)',
     recs.some(rec => rec.upload) && 'Pale = not resolved in the uploaded structure, ◆ = differs from the human sequence'].filter(Boolean).join('. ') + '.';
@@ -605,7 +692,7 @@ document.getElementById('export-list').addEventListener('click', e => runExport(
     rows.push([group, color, short(rec), `${r.aa}${r.seq}`, r.seq, r.display || '', r.segment, r.plddt ?? '',
       [r.missing && 'not resolved', r.mutation].filter(Boolean).join(' ')]));
   view.custom.forEach(g => recs.forEach(rec => {
-    const seqs = resolveSelection(g.tokens, rec, rec.entry_name === A.entry_name).seqs;
+    const seqs = residuesOf(g, rec);
     add(g.text, g.color, rec, r => seqs.has(r.seq));
   }));
   activeMotifs().forEach(m => recs.forEach(rec => add(m.name, m.color, rec, r => inMotif(m, rec, r))));
@@ -622,7 +709,7 @@ motifGroup.addEventListener('click', e => {
   plots.forEach(p => p.set('motifs', activeMotifs()));
   activeMotifs().filter(m => m.id === id).forEach(revealMotif);
   renderLegend();
-  viewer?.mark(motifTargets());
+  update3D();
 });
 
 // ------------------------------------------------------------------ routing

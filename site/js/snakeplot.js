@@ -19,7 +19,7 @@
 // that differs from the human sequence has a small diamond (r.mutation).
 //
 // Every bead carries d.rs: its residue in the receptor and in each partner, in
-// that order (null where there is none). onHover and onClick receive that list.
+// that order (null where there is none). onHover and onClick receive that list and the event.
 import { layoutPlot, boxWidth } from './layout.js';
 import { shapePath } from './loops.js';
 import { inMotif } from './motifs.js';
@@ -51,6 +51,7 @@ export function createSnakePlot(svgEl, receptor, template, {
   const svg = d3.select(svgEl);
   // custom: the user's highlight groups, [{color, seqs: Map(key -> Set of seq)}].
   // A later group wins over an earlier one.
+  // selected: one list of residue numbers per selected residue, see select() below.
   const state = { color, label, motifs, custom, selected: [], opened, frame };
   const half = template.membrane_half_px;
   // Each partner's amino acid that belongs with residue r, for the compare colouring: by
@@ -147,7 +148,7 @@ export function createSnakePlot(svgEl, receptor, template, {
       markMutations(g);
       g.on('mouseenter mousemove', (event, d) => onHover(d.rs, event))
         .on('mouseleave', () => onHover(null))
-        .on('click', (event, d) => onClick(d.rs));
+        .on('click', (event, d) => onClick(d.rs, event));
     }
 
     // Back-facing helix residues first, so front-facing ones sit on top.
@@ -202,7 +203,7 @@ export function createSnakePlot(svgEl, receptor, template, {
       })
       .on('mousemove', (event, d) => onHover(d.rs, event))
       .on('mouseleave', function () { d3.select(this).classed('hover', false); onHover(null); })
-      .on('click', (event, d) => onClick(d.rs));
+      .on('click', (event, d) => onClick(d.rs, event));
 
     drawBoxes(parts);
     markSelected();
@@ -355,10 +356,10 @@ export function createSnakePlot(svgEl, receptor, template, {
   }
 
   function markSelected() {
-    const isSelected = rs => rs.some((r, k) => r && r.seq === state.selected[k]);
+    const isSelected = rs => state.selected.some(seqs => rs.some((r, k) => r && r.seq === seqs[k]));
     svg.selectAll('g.bead, g.ghost').classed('selected', d => isSelected(d.rs)).filter('.selected').raise();
     svg.selectAll('.part-box rect, .shape .hit').classed('has-selected', function () {
-      return (this.hides || []).some(({ g, seqs }) => state.selected.some((seq, k) => groupOf[k] === g && seqs.has(seq)));
+      return (this.hides || []).some(({ g, seqs }) => state.selected.some(list => list.some((seq, k) => groupOf[k] === g && seqs.has(seq))));
     });
   }
 
@@ -366,8 +367,9 @@ export function createSnakePlot(svgEl, receptor, template, {
   return {
     // key: color, label, motifs, custom, opened or frame
     set(key, value) { state[key] = value; render(); },
-    // seqs: the residue number to select in the receptor and, in an overlay, in each partner.
-    select(seqs) { state.selected = seqs; markSelected(); },
+    // list: the selected residues. Each is a list of residue numbers: the one in the receptor
+    // and, in an overlay, the one in each partner.
+    select(list) { state.selected = list; markSelected(); },
     // The box this plot needs without a frame.
     extent: () => bounds(buildItems().points, half),
   };
