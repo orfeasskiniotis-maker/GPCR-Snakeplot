@@ -31,6 +31,16 @@ receptors have the same residue, yellow if all are similar, red if any differs.
 In a comparison the 3D viewer shows the AlphaFold models superposed on their
 shared TM C-alphas, one colour each, with a show/hide button per model.
 
+**Upload structure** opens your own PDB or mmCIF files (also .gz). The page
+compares each chain's sequence with all receptors, suggests the GPCR and lets you
+change it. The **Structure** menu next to the name then lists the AlphaFold model
+and your files for that GPCR: pick one to show it, tick Compare to compare it (also
+two structures of one GPCR, such as active and inactive), or delete it. On the
+plot, residues that are not resolved are pale and residues that differ from
+the human sequence have a small diamond. In 3D, G proteins, nanobodies, fusion proteins,
+ligands, lipids and water each have a show/hide button, and **Overlay AlphaFold**
+adds the model in grey. See "Uploaded structures stay private" below.
+
 Motif presets (E/DRY, ionic lock, CWxP, PIF, Na⁺ site, NPxxY, disulfide)
 ring their residues on the plot and select them in 3D; several can be on at
 once. Each preset is a list of generic numbers in site/js/motifs.js.
@@ -58,12 +68,19 @@ pipeline/                Python: download data and write static JSON
   build_receptor.py      One receptor's residues, pLDDT, model file and 3D camera
   superpose.py           Moves each model onto the class reference (Kabsch on TM C-alphas)
   batch_build.py         Every receptor of a class + site/data/index.json
+  build_sequences.py     All sequences in one file, to recognise uploaded structures
 site/                    Static website, no build step
   index.html, style.css
   js/main.js             routing (receptor / list), data loading, plot <-> 3D, toolbar
   js/tabs.js             the row of open receptors and which of them are compared
   js/picker.js           searchable pull-down used by the tab row
   js/index-page.js       searchable receptor list
+  js/keys.js             names one structure of one GPCR, for the address and the tabs
+  js/uploads.js          the user's structures: keep, remember, delete, turn into receptor data
+  js/upload-dialog.js    the Upload structure window
+  js/structure-menu.js   the Structure pull-down
+  js/structure-file.js   read PDB / mmCIF, write mmCIF for the viewer
+  js/align.js            match a chain to a GPCR, superpose it on the AlphaFold model
   js/layout.js           helix residues from template slots; loops/termini as curves
   js/snakeplot.js        SVG drawing and interaction (D3)
   js/viewer3d.js         Mol* viewer: load, focus, highlight, pick
@@ -102,6 +119,26 @@ One receptor: `python build_receptor.py <entry_name>` (then re-run
 batch_build.py, or add it to site/data/index.json by hand). Set GPCR_CACHE to
 keep the download cache somewhere else. A new class needs its own template and an
 entry in REFERENCE (build_receptor.py) and CLASS_SLUG (batch_build.py).
+
+## Uploaded structures stay private
+
+Uploaded files can be confidential, so they never leave the browser:
+
+- The site is static: there is no server to send a file to, and no code that sends one.
+- A security policy in index.html (Content-Security-Policy) makes the browser refuse
+  connections to any site but this one, also from the libraries.
+- Files are kept in the page's memory and forgotten when it is closed or refreshed. Only with
+  **Remember** ticked are they saved in the browser (IndexedDB). Anyone using that browser profile can
+  then open them. Unticking it or pressing Delete removes the saved copy.
+- The address and the page title never contain a file's name, only a random id, because
+  both end up in the browser history. An address with such an id shows the
+  AlphaFold model to anyone else.
+- Exported images and tables do contain the name you gave the structure.
+
+How a file is read: the chain is aligned to the GPCR by sequence, not by residue number,
+so files with their own numbering work. The structure is then superposed on the GPCR's
+AlphaFold model by its TM C-alphas. Residues that moved (such as TM6 in an active
+structure) are left out of the fit, so they show as moved. pLDDT colouring is off for uploads.
 
 ## Hosting (GitHub Pages)
 
