@@ -19,7 +19,7 @@ import { layoutPlot, partsOf, whereIs, PARTS } from './layout.js';
 import { COMPARE_COLORS, PLDDT_BANDS, COMPARE_CLASSES, COMPARE_LABELS_MANY, CHARGE_CLASSES, TYPE_CLASSES, hydroScale } from './colors.js';
 import { parseSelection, resolveSelection } from './selection.js';
 import { buildSvg, svgToPng, toCsv, saveFile } from './export.js';
-import { motifsForClass } from './motifs.js';
+import { motifsFor, inMotif } from './motifs.js';
 import { renderIndex } from './index-page.js';
 import { createTabs, MAX_COMPARE } from './tabs.js';
 import { entryOf, fileOf } from './keys.js';
@@ -198,7 +198,8 @@ function reveal(list) {
   if (d3.sum(elements, e => e.residues.length) <= MANY_BEADS || elements.size === 1) elements.forEach(e => opened.elements.add(e.id));
   if (opened.parts.size + opened.elements.size !== before) redrawParts();
 }
-const revealMotif = motif => reveal(recs.flatMap(rec => rec.residues.filter(r => motif.generic.includes(r.generic)).map(r => ({ rec, seq: r.seq }))));
+// Boxes stay closed for disulfide bonds: their lines end at the box.
+const revealMotif = motif => !motif.bonds && reveal(recs.flatMap(rec => rec.residues.filter(r => inMotif(motif, rec, r)).map(r => ({ rec, seq: r.seq }))));
 
 // Select these residues everywhere: plots, 3D, label.
 function select(rs, { focus3d = true } = {}) {
@@ -434,8 +435,7 @@ function renderLegend() {
   if (partsOnScreen().some(n => opened.parts.has(n))) entries.push(
     '<span><svg class="key" viewBox="0 0 22 12"><path class="key-helix" d="M1 6Q3.5-3 6 6T11 6T16 6T21 6"/></svg>Helix</span>',
     '<span><svg class="key" viewBox="0 0 22 12"><path class="key-strand" d="M1 4H13V1L21 6L13 11V8H1Z"/></svg>Strand</span>',
-    `<span>Loose line = flexible${recs.some(rec => !rec.upload) ? ', or AlphaFold is not confident (pLDDT below 70)' : ''}</span>`,
-    '<span><svg class="key" viewBox="0 0 22 12"><path class="key-disulfide" d="M1 6H21"/></svg>Disulfide bond</span>');
+    `<span>Loose line = flexible${recs.some(rec => !rec.upload) ? ', or AlphaFold is not confident (pLDDT below 70)' : ''}</span>`);
   const name = rec => escapeHtml(short(rec));
   if (view.mode === 'overlay' && !['compare', 'segment'].includes(view.color)) entries.push(`<span>Bead colours are for ${name(A)}</span>`);
   const gpcrs = d3.groups(recs, rec => rec.entry_name);   // several receptors can be structures of one GPCR
@@ -451,39 +451,47 @@ function renderLegend() {
   if (recs.some(rec => rec.residues.some(r => r.missing))) entries.push('<span><span class="swatch swatch-missing"></span>Pale, dotted = not resolved in ' +
     `${view.mode === 'overlay' ? 'at least one uploaded structure' : 'the uploaded structure'}</span>`);
   if (recs.some(rec => rec.upload?.differences.length)) entries.push('<span><span class="mutation-key">◆</span> Differs from the human sequence</span>');
-  activeMotifs().forEach(m => entries.push(
-    `<span><span class="ring" style="border-color:${m.color}"></span>${m.name} (${m.generic.join(', ')})</span>`));
+  activeMotifs().forEach(m => entries.push(m.bonds ? `<span><svg class="key" viewBox="0 0 22 12"><path class="key-disulfide" d="M1 6H21"/></svg>${bondNames()}</span>`
+    : `<span><span class="ring" style="border-color:${m.color}"></span>${m.name} (${m.generic.join(', ')})</span>`));
   view.custom.forEach(g => entries.push(`<span>${sw(g.color)}${escapeHtml(g.text)}</span>`));
   entries.push('<span>Faded = faces the lipids, solid = faces the helix bundle</span>');
   el.innerHTML = entries.join('');
 }
 
 // ------------------------------------------------------------------ motifs
-// Toggle buttons, one per motif of the receptor's class. Several can be on.
-const activeMotifs = () => motifsForClass(A?.class_template).filter(m => view.motifs.has(m.id));
+// Toggle buttons, one per motif of the receptor's class, and one for disulfide bonds. Several can be on.
+const activeMotifs = () => motifsFor(recs).filter(m => view.motifs.has(m.id));
 const motifGroup = document.getElementById('motif-group');
 function renderMotifButtons() {
   motifGroup.querySelectorAll('button').forEach(b => b.remove());
-  const motifs = motifsForClass(A.class_template);
+  const motifs = motifsFor(recs);
   motifGroup.hidden = motifs.length === 0;   // no presets for this class yet
   motifs.forEach(m => {
     const b = document.createElement('button');
     b.dataset.motif = m.id;
     b.style.setProperty('--m', m.color);
-    b.title = m.generic.join(', ');
+    b.title = m.bonds ? 'Show the disulfide bonds and their cysteines' : m.generic.join(', ');
     b.innerHTML = `<span class="ring"></span>${m.name}`;
     b.classList.toggle('on', view.motifs.has(m.id));
     b.setAttribute('aria-pressed', String(view.motifs.has(m.id)));
     motifGroup.appendChild(b);
   });
 }
+// For the legend: which bonds there are, or how many if that would be a long list.
+function bondNames() {
+  const names = recs.map(rec => {
+    const bonds = rec.disulfides || [];
+    return `${compareMode() ? `${escapeHtml(short(rec))} ` : ''}${bonds.length && bonds.length <= 4 ? bonds.map(([a, b]) => `C${a}–C${b}`).join(', ') : bonds.length || 'none'}`;
+  });
+  return `Disulfide bonds: ${names.join('; ')}`;
+}
 // The motif residues of every receptor on screen, as 3D targets.
 // (Also the residues of the user's highlight groups.)
 function motifTargets() {
-  const generics = new Set(activeMotifs().flatMap(m => m.generic));
+  const motifs = activeMotifs();
   const custom = resolvedCustom();
   return recs.flatMap((rec, index) => rec.residues
-    .filter(r => generics.has(r.generic) || custom.some(g => g.seqs.get(rec.key)?.has(r.seq)))
+    .filter(r => motifs.some(m => inMotif(m, rec, r)) || custom.some(g => g.seqs.get(rec.key)?.has(r.seq)))
     .map(r => ({ index, seq: r.seq })));
 }
 
@@ -600,7 +608,7 @@ document.getElementById('export-list').addEventListener('click', e => runExport(
     const seqs = resolveSelection(g.tokens, rec, rec.entry_name === A.entry_name).seqs;
     add(g.text, g.color, rec, r => seqs.has(r.seq));
   }));
-  activeMotifs().forEach(m => recs.forEach(rec => add(m.name, m.color, rec, r => m.generic.includes(r.generic))));
+  activeMotifs().forEach(m => recs.forEach(rec => add(m.name, m.color, rec, r => inMotif(m, rec, r))));
   if (rows.length === 1) return 'nothing to list: add a highlight or turn on a motif first';
   return saveFile(exportName('csv').replace('_snakeplot', '_selection'), toCsv(rows));
 }));

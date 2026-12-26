@@ -1,6 +1,6 @@
 // Conserved motif presets for the toolbar (from the internship roadmap).
 //
-// Each preset is just a list of generic numbers, so it works on every
+// Each preset is a list of generic numbers, so it works on every
 // receptor of its class without extra code: the template puts e.g. 3x50 on
 // the same spot for all of them.
 //
@@ -39,7 +39,6 @@ export const MOTIFS = [
   { id: 'pif', name: 'PIF', cls: 'A', color: '#e07b00', generic: ['3x40', '5x50', '6x44'] },
   { id: 'na', name: 'Na⁺ site', cls: 'A', color: '#2266cc', generic: ['2x50', '3x39', '7x45', '7x46', '7x49'] },
   { id: 'npxxy', name: 'NPxxY', cls: 'A', color: '#8a6d00', generic: ['7x49', '7x50', '7x51', '7x52', '7x53'] },
-  { id: 'ss', name: 'Disulfide', cls: 'A', color: '#b8860b', generic: ['3x25', '45x50'] },
   // Class B1
   { id: 'hetx', name: 'HETX', cls: 'B1', color: '#d62f6c', generic: ['2x50', '3x50', '6x42', '7x57'] },
   { id: 'polar', name: 'Central polar network', cls: 'B1', color: '#2266cc', generic: ['2x60', '3x43', '6x52', '7x49'] },
@@ -49,15 +48,12 @@ export const MOTIFS = [
   { id: 'kink6', name: 'TM6 kink (xxG)', cls: 'B2', color: '#0e8f7e', generic: ['6x47', '6x50'] },
   { id: 'toggle', name: 'W6x53 toggle', cls: 'B2', color: '#7b3fc4', generic: ['6x53'] },
   { id: 'qg', name: 'TM7 QG', cls: 'B2', color: '#e07b00', generic: ['7x49', '7x50'] },
-  { id: 'ss', name: 'Disulfide', cls: 'B2', color: '#b8860b', generic: ['3x29', '45x50'] },
   // Class C (glutamate)
   { id: 'ionic', name: 'Ionic lock', cls: 'C', color: '#7b3fc4', generic: ['3x50', '6x35'] },
   { id: 'toggle', name: 'W6x50 toggle', cls: 'C', color: '#0e8f7e', generic: ['6x50'] },
-  { id: 'ss', name: 'Disulfide', cls: 'C', color: '#b8860b', generic: ['3x29', '45x50'] },
   // Class F (frizzled)
   { id: 'switch', name: 'R6x32–W7x55 switch', cls: 'F', color: '#d62f6c', generic: ['6x32', '7x55'] },
   { id: 'ktxxxw', name: 'KTxxxW', cls: 'F', color: '#2266cc', generic: ['8x49', '8x50', '8x54'] },
-  { id: 'ss', name: 'Disulfide', cls: 'F', color: '#b8860b', generic: ['3x25', '45x50'] },
   // Class T2 (taste 2)
   { id: 'lxxxr', name: 'LxxxR (TM2)', cls: 'T2', color: '#2266cc', generic: ['2x46', '2x50'] },
   { id: 'fyxxk', name: 'FYxxK (TM3)', cls: 'T2', color: '#d62f6c', generic: ['3x49', '3x50', '3x53'] },
@@ -65,4 +61,12 @@ export const MOTIFS = [
   { id: 'hsxxl', name: 'HSxxL (TM7)', cls: 'T2', color: '#8a6d00', generic: ['7x49', '7x50', '7x53'] },
 ];
 
-export const motifsForClass = cls => MOTIFS.filter(m => m.cls === cls);
+// Disulfide bonds work like a motif, but go by the structure on screen and not by generic numbers:
+// rec.disulfides holds the bonded pairs. The plot also draws a line for each bond.
+export const DISULFIDE = { id: 'ss', name: 'Disulfide', color: '#b8860b', bonds: true };
+
+// The buttons for the receptors on screen, which are all of one class.
+export const motifsFor = recs => [...MOTIFS.filter(m => m.cls === recs[0]?.class_template),
+  ...(recs.some(rec => rec.disulfides?.length) ? [DISULFIDE] : [])];
+// Does residue r of this receptor belong to the motif?
+export const inMotif = (motif, rec, r) => (motif.bonds ? !!rec.disulfides?.some(pair => pair.includes(r.seq)) : motif.generic.includes(r.generic));

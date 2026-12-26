@@ -43,14 +43,18 @@ adds the model in grey. See "Uploaded structures stay private" below.
 
 Loops and termini start as boxes (**ECL2**, **N-term**...), as on GPCRdb. Click a box to open
 that part and its **–** to close it, or use **Expand all** / **Collapse all**. An opened part shows
-its real shape: helices as coils, strands as arrows, flexible stretches as a loose line and
-disulfide bonds as gold links. It is a tidy diagram, not a projection of the 3D path. For AlphaFold models, helices and
+its real shape: helices as coils, strands as arrows, and flexible stretches
+as a loose line. It is a tidy diagram, not a projection of the 3D path. For AlphaFold models, helices and
 strands with a mean pLDDT below 70 are drawn as flexible. Parts of more than 60 residues first open as an outline of
 symbols; click one to see its residues. In a comparison a click opens the part for every receptor, and an overlay draws
 each one next to the others in its own colour. Selecting a residue, adding a highlight or
 switching on a motif opens the box that hides it; a box you close again gets a coloured outline.
 
-Motif presets (E/DRY, ionic lock, CWxP, PIF, Na⁺ site, NPxxY, disulfide)
+**Disulfide**, in the Motifs row, draws every disulfide bond of the structure on screen as a gold line and
+marks its cysteines, also in 3D. Loops that are closed stay closed: the line then ends at the box. The button is there
+when a GPCR on screen has a bond.
+
+Motif presets (E/DRY, ionic lock, CWxP, PIF, Na⁺ site, NPxxY)
 ring their residues on the plot and select them in 3D; several can be on at
 once. Each preset is a list of generic numbers in site/js/motifs.js.
 
