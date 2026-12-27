@@ -69,7 +69,7 @@ that residue only; the rest of its group stays. (Shift-click selects a highlight
 it another colour.) **Clear all** clears the highlights, the selection and the motifs. In 3D, the side chains of
 selected and highlighted residues are sticks coloured by atom (oxygen red, nitrogen blue, sulphur yellow), with carbons
 in the highlight colour or grey. The backbone is only drawn as the ribbon, and a glycine is a ball on it. Residues
-near the selected one are thin sticks, also side chains only, so hydrogen bonds to the backbone are not shown. **Export**: SVG, PNG (3x) and a CSV list of
+near the selected one are thin, slightly see-through sticks, also side chains only, so hydrogen bonds to the backbone are not shown. **Export**: SVG, PNG (3x) and a CSV list of
 the highlighted and motif residues.
 
 A template-based snake plot (D3) sits next to the AlphaFold model (Mol*).

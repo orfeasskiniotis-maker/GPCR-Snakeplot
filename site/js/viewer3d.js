@@ -153,7 +153,7 @@ export async function createViewer3D(el, { onPick }) {
   const lociFor = targets => targets.filter(t => t.seq != null && !hidden.has(t.index))
     .map(t => residueLoci(t.index, t.seq)).filter(Boolean);
 
-  // Side chains as sticks coloured by atom: thick for the marked residues, thin for the neighbours of
+  // Side chains as sticks coloured by atom: thick for the marked residues, thin and see-through for the neighbours of
   // whatever is in focus (the last selected residue, or a ligand clicked in 3D). The backbone is left to the
   // ribbon. C-alphas are kept, to join the side chain to the ribbon; for a glycine that is all there is, a ball.
   let marked = [];                       // the residues to draw: [{ index, seq, color }]
@@ -194,7 +194,7 @@ export async function createViewer3D(el, { onPick }) {
       const near = withoutBackbone(`(sel.atom.include-surroundings ${atomsOf(loci)} :radius 5 :as-whole-residues true)`);
       const covered = [atomsOf(loci), ...(thick[index] || [])];
       out.push({ index, label: 'Nearby residues', expression: covered.reduce((e, x) => `(sel.atom.except-by ${e} :by ${x})`, near),
-        type: 'ball-and-stick', typeParams: { sizeFactor: 0.16 }, ...atomColors(PALE_GREY) });
+        type: 'ball-and-stick', typeParams: { sizeFactor: 0.16, alpha: 0.6 }, ...atomColors(PALE_GREY) });
       out.push({ index, label: 'Interactions', expression: near, type: 'interactions', color: 'interaction-type' });
     }
     return out;
