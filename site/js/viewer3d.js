@@ -39,13 +39,11 @@ export async function createViewer3D(el, { onPick }) {
     camera.setState({ ...camera.getSnapshot(), target: v.target, position, up: v.up }, durationMs);
   }
 
-  // Around the selected residue Mol* shows the neighbours as thin sticks. The selected residue itself is
-  // drawn by drawSticks() below, so switch off Mol*'s own version.
+  // Mol* can draw the residue in focus and its neighbours itself, but only with their backbone and in the
+  // colours of the ribbon. Switch that off: updateSticks() below draws them.
   const focusBehavior = [...plugin.state.behaviors.cells.values()]
     .find(c => c.transform.transformer.definition.name === 'create-structure-focus-representation');
-  await plugin.state.updateBehavior(focusBehavior.transform.transformer, old => {
-    old.components = ['surroundings', 'interactions'];
-  });
+  await plugin.state.updateBehavior(focusBehavior.transform.transformer, old => { old.components = []; });
 
   // White background (Mol* colours are 0xRRGGBB numbers).
   plugin.canvas3d?.setProps({ renderer: { backgroundColor: 0xffffff } });
@@ -58,7 +56,7 @@ export async function createViewer3D(el, { onPick }) {
     model = list[0];
     models = [];              // show() does nothing until the load is done
     hidden = new Set();
-    wanted = null;
+    marked = [];
     await drawing;
     sticks = new Map();
     await plugin.clear();
@@ -135,7 +133,7 @@ export async function createViewer3D(el, { onPick }) {
   function seqFromLoci(loci, m) {
     if (!loci || loci.kind !== 'element-loci' || !loci.elements.length) return null;
     const { unit, indices } = loci.elements[0];
-    const first = typeof indices === 'number' ? intervalStart(indices) : indices[0];
+    const first = typeof indices === 'number' ? interval(indices)[0] : indices[0];
     const res = unit.model.atomicHierarchy.residueAtomSegments.index[unit.elements[first]];
     const label = unit.model.atomicHierarchy.residues.label_seq_id.value(res);
     if (!m.seqOf) return label;
@@ -155,40 +153,73 @@ export async function createViewer3D(el, { onPick }) {
   const lociFor = targets => targets.filter(t => t.seq != null && !hidden.has(t.index))
     .map(t => residueLoci(t.index, t.seq)).filter(Boolean);
 
-  // Residues as sticks coloured by atom. Residues of one model with the same carbon colour are
-  // one Mol* component, and only the components that change are made again.
-  let sticks = new Map();                // "model/colour/residues" -> its Mol* component
-  let wanted = null, drawing = null;     // Mol* needs a moment, so draw one after the other and skip to the latest
-  function drawSticks(targets) {
-    wanted = targets;
+  // Side chains as sticks coloured by atom: thick for the marked residues, thin for the neighbours of
+  // whatever is in focus (the last selected residue, or a ligand clicked in 3D). The backbone is left to the
+  // ribbon. C-alphas are kept, to join the side chain to the ribbon; for a glycine that is all there is, a ball.
+  let marked = [];                       // the residues to draw: [{ index, seq, color }]
+  let sticks = new Map();                // what is drawn: a description of it -> its Mol* component
+  let again = false, drawing = null;     // Mol* needs a moment, so draw one after the other and skip to the latest
+  function drawSticks() {
+    again = true;
     drawing ??= (async () => {
-      try { while (wanted) { const next = wanted; wanted = null; await updateSticks(next); } }
+      try { while (again) { again = false; await updateSticks(); } }
       finally { drawing = null; }
     })();
   }
-  async function updateSticks(targets) {
-    const groups = new Map(), list = models;   // "model/colour" -> { index, color, labels }
-    targets.filter(t => t.seq != null && !hidden.has(t.index) && list[t.index]).forEach(({ index, seq, color }) => {
-      const m = list[index], label = m.labelOf ? m.labelOf.get(seq) : seq;
+  plugin.managers.structure.focus.behaviors.current.subscribe(drawSticks);
+
+  // The components wanted now: [{ index, label, expression, type, color, colorParams, typeParams }].
+  function wantedSticks() {
+    const out = [], groups = new Map();   // "model/colour" -> { index, color, labels }
+    marked.filter(t => t.seq != null && !hidden.has(t.index) && models[t.index]).forEach(({ index, seq, color }) => {
+      const m = models[index], label = m.labelOf ? m.labelOf.get(seq) : seq;
       if (label == null) return;   // not resolved in this structure
       const id = `${index}/${color}`;
       if (!groups.has(id)) groups.set(id, { index, color, labels: new Set() });
       groups.get(id).labels.add(label);
     });
-    const next = new Map();
-    for (const [id, { index, color, labels }] of groups) {
-      const numbers = [...labels].sort((a, b) => a - b).join(' '), key = `${id}/${numbers}`;
+    const thick = [];   // per model, what the thick sticks cover
+    groups.forEach(({ index, color, labels }) => {
+      const numbers = [...labels].sort((a, b) => a - b).join(' '), { asym } = models[index];
+      const residues = `(sel.atom.atom-groups ${asym ? `:chain-test (= atom.label_asym_id ${asym}) ` : ''}` +
+        `:residue-test (set.has (set ${numbers}) atom.label_seq_id))`;
+      (thick[index] ??= []).push(residues);
+      out.push({ index, label: 'Selected and highlighted residues', expression: withoutBackbone(residues),
+        type: 'ball-and-stick', typeParams: { sizeFactor: 0.26 }, ...atomColors(color) });
+    });
+
+    const loci = plugin.managers.structure.focus.current?.loci;
+    const index = loci ? structures().findIndex(x => x && (x === loci.structure || x === loci.structure.root)) : -1;
+    if (models[index] && !hidden.has(index)) {
+      const near = withoutBackbone(`(sel.atom.include-surroundings ${atomsOf(loci)} :radius 5 :as-whole-residues true)`);
+      const covered = [atomsOf(loci), ...(thick[index] || [])];
+      out.push({ index, label: 'Nearby residues', expression: covered.reduce((e, x) => `(sel.atom.except-by ${e} :by ${x})`, near),
+        type: 'ball-and-stick', typeParams: { sizeFactor: 0.16 }, ...atomColors(PALE_GREY) });
+      out.push({ index, label: 'Interactions', expression: near, type: 'interactions', color: 'interaction-type' });
+    }
+    return out;
+  }
+  // The atoms of a loci, by their number in the file.
+  function atomsOf(loci) {
+    const ids = loci.elements.flatMap(({ unit, indices }) => {
+      const list = typeof indices === 'number' ? d3.range(...interval(indices)) : [...indices];
+      return list.map(i => unit.model.atomicConformation.atomId.value(unit.elements[i]));
+    });
+    return `(sel.atom.atom-groups :atom-test (set.has (set ${ids.join(' ')}) atom.id))`;
+  }
+
+  // Draw what is wanted, making only the components that change.
+  async function updateSticks() {
+    const next = new Map(), { builders } = plugin;
+    for (const { index, label, expression, ...style } of wantedSticks()) {
+      const key = `${index}/${JSON.stringify(style)}/${expression}`;
+      if (sticks.has(key)) { next.set(key, sticks.get(key)); continue; }
       const structure = current()[index]?.cell;
-      if (sticks.has(key) || !structure) { if (structure) next.set(key, sticks.get(key)); continue; }
-      const chain = list[index].asym ? `:chain-test (= atom.label_asym_id ${list[index].asym}) ` : '';
-      const component = await plugin.builders.structure.tryCreateComponent(structure, {
-        type: { name: 'script', params: { language: 'mol-script',
-          expression: `(sel.atom.atom-groups ${chain}:residue-test (set.has (set ${numbers}) atom.label_seq_id))` } },
-        nullIfEmpty: true, label: 'Selected and highlighted residues' }, `sticks-${key}`);
+      if (!structure) continue;
+      const component = await builders.structure.tryCreateComponent(structure, {
+        type: { name: 'script', params: { language: 'mol-script', expression } }, nullIfEmpty: true, label }, `sticks-${key}`);
       if (!component) continue;
-      const { name, params } = atomColors(color);
-      await plugin.builders.structure.representation.addRepresentation(component,
-        { type: 'ball-and-stick', typeParams: { sizeFactor: 0.26 }, color: name, colorParams: params });
+      await builders.structure.representation.addRepresentation(component, style);
       next.set(key, component.ref);
     }
     // The old ones go last, so that nothing flickers.
@@ -218,7 +249,7 @@ export async function createViewer3D(el, { onPick }) {
     },
     resize() { viewer.handleResize(); },
     // Everything that is marked in 3D, replacing what was marked before:
-    //   atoms   [{ index, seq, color }] sticks coloured by atom, with carbons in `color` (0xRRGGBB)
+    //   atoms   [{ index, seq, color }] side chains as sticks coloured by atom, with carbons in `color` (0xRRGGBB)
     //   tint    [{ index, seq }]        painted in Mol*'s selection colour (motifs)
     //   around  [{ index, seq }]        the neighbours of the first of these that the models have are shown too
     // moveCamera: also zoom in on `around`.
@@ -230,7 +261,8 @@ export async function createViewer3D(el, { onPick }) {
       const [centre] = lociFor(around);
       if (centre) structure.focus.setFromLoci(centre); else structure.focus.clear();
       if (centre && moveCamera) camera.focusLoci(centre, { extraRadius: 11, durationMs: 400 });
-      drawSticks(atoms);
+      marked = atoms;
+      drawSticks();
     },
     highlight(targets) {
       plugin.managers.interactivity.lociHighlights.clearHighlights();
@@ -240,14 +272,18 @@ export async function createViewer3D(el, { onPick }) {
 }
 
 // Mol*'s colouring by atom (oxygen red, nitrogen blue, sulphur yellow) with this carbon colour.
-const atomColors = carbon => ({ name: 'element-symbol', params: { carbonColor: { name: 'uniform', params: { value: carbon } } } });
+const atomColors = carbon => ({ color: 'element-symbol', colorParams: { carbonColor: { name: 'uniform', params: { value: carbon } } } });
+const PALE_GREY = 0xb4bac5;   // carbons of neighbours
+// A selection without the backbone of its proteins. (A ligand can have atoms of the same names: they stay.)
+const withoutBackbone = expression => `(sel.atom.except-by ${expression} :by (sel.atom.atom-groups ` +
+  ':entity-test (= atom.entity-type polymer) :atom-test (set.has (set N C O OXT H HN H1 H2 H3 HA HA2 HA3 HXT) atom.label_atom_id)))';
 // Colours for the other proteins of an uploaded structure.
 const OTHERS = [0xd9b26f, 0x9cc29a, 0xc39ac9, 0x8fb9c9, 0xd99a8f, 0xb7b06a];
 // Blend two 0xRRGGBB colours; t = 0 gives a, 1 gives b.
 const mix = (a, b, t) => [16, 8, 0].reduce((c, s) => c | (Math.round(((a >> s) & 255) * (1 - t) + ((b >> s) & 255) * t) << s), 0);
 
 // Mol* stores a contiguous index range as two 32-bit ints packed into one
-// float64 (its "Interval" type). This unpacks the first index.
+// float64 (its "Interval" type). This unpacks them: [first, last + 1].
 const f64 = new Float64Array(1);
 const i32 = new Int32Array(f64.buffer);
-function intervalStart(packed) { f64[0] = packed; return i32[0]; }
+function interval(packed) { f64[0] = packed; return [i32[0], i32[1]]; }
