@@ -2599,7 +2599,7 @@
   {
    "seq": 320,
    "aa": "I",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 63.9
@@ -2607,7 +2607,7 @@
   {
    "seq": 321,
    "aa": "R",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 62.7

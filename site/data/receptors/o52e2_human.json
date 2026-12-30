@@ -2619,7 +2619,7 @@
   {
    "seq": 323,
    "aa": "T",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 63.0

@@ -35,7 +35,7 @@
 // Classes O1 and O2 (olfactory, added 2026-12-30): the well-known conserved stretches of TM2, TM3, TM6 and TM7.
 // The usual amino acids were counted in all 57 and 350 human sequences of GPCRdb; one that at least 14% have
 // also counts as usual. R6x59 (75% of O1) holds the acid group of propionate in OR51E2 (Billesbolle et al.
-// 2023, Nature 615:742). Y6x55 is in 96% of O2 and in no more than 9% of O1.
+// 2023, Nature 615:742). Y6x55 is in 96% of O2 and in one receptor of O1.
 
 // usual: the amino acids that make up the motif, position by position ('ED' = either, '' = any). A residue
 // that is another one gets a dashed ring. In class B2, HETX is only held to its H and E.

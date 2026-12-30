@@ -236,6 +236,8 @@ are not committed.
   store lacks many recent cryo-EM entries: about 100 Class A entries were
   skipped). B1 and F rest on 5 and 4 structures. B2 and T2 use one AlphaFold
   model each, with a membrane estimated from the model and assumed 30 Å thick.
+  O1 and O2 use one model each, with the membrane of one active-state structure (8F76).
+- GPCRdb stops numbering helix 8 at 8x72. What follows it counts as the C-terminus here (19 olfactory receptors).
 - Helix tilt is ignored: every residue rises 1.5 Å, as in the roadmap.
 - The angle formula carries the helix direction in θ as well as in y
   (θ = φ + 100° · d · (p − 50)); see build_template.py for why.

@@ -2567,7 +2567,7 @@
   {
    "seq": 316,
    "aa": "T",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 65.1
@@ -2575,7 +2575,7 @@
   {
    "seq": 317,
    "aa": "S",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 61.0
@@ -2583,7 +2583,7 @@
   {
    "seq": 318,
    "aa": "N",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 58.5
@@ -2591,7 +2591,7 @@
   {
    "seq": 319,
    "aa": "N",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 57.9
@@ -2599,7 +2599,7 @@
   {
    "seq": 320,
    "aa": "D",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 57.5

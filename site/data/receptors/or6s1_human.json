@@ -2623,7 +2623,7 @@
   {
    "seq": 323,
    "aa": "K",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 76.6
@@ -2631,7 +2631,7 @@
   {
    "seq": 324,
    "aa": "C",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 74.4
@@ -2639,7 +2639,7 @@
   {
    "seq": 325,
    "aa": "L",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 75.8
@@ -2647,7 +2647,7 @@
   {
    "seq": 326,
    "aa": "S",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 75.6
@@ -2655,7 +2655,7 @@
   {
    "seq": 327,
    "aa": "E",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 71.1
@@ -2663,7 +2663,7 @@
   {
    "seq": 328,
    "aa": "K",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 69.1
@@ -2671,7 +2671,7 @@
   {
    "seq": 329,
    "aa": "A",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 66.8
@@ -2679,7 +2679,7 @@
   {
    "seq": 330,
    "aa": "V",
-   "segment": "H8",
+   "segment": "C-term",
    "generic": null,
    "display": null,
    "plddt": 61.2
