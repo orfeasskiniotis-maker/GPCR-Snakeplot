@@ -7,6 +7,7 @@
 //   #adrb2_human+drd2_human   a comparison of 2 to 4 receptors of one class
 //   #adrb2_human~k3x9q        a structure the user uploaded, by a random id (keys.js)
 //   #all            every receptor, searchable; picking one opens it in a tab
+// After a "?" it also holds the highlights and motifs that are on (link.js).
 //
 // A comparison is drawn in one of two ways:
 //   side     one plot each, next to each other (two receptors)
@@ -20,7 +21,8 @@ import { COMPARE_COLORS, PLDDT_BANDS, plddtColor, COMPARE_CLASSES, COMPARE_LABEL
 import { parseSelection, resolveSelection, tokenFor } from './selection.js';
 import { addDomains, domainRange, domainSources, NO_DOMAIN } from './domains.js';
 import { buildSvg, svgToPng, toCsv, saveFile } from './export.js';
-import { motifsFor, inMotif } from './motifs.js';
+import { motifsFor, inMotif, unlikeMotif, departures } from './motifs.js';
+import { readState, writeState } from './link.js';
 import { renderIndex } from './index-page.js';
 import { createTabs, MAX_COMPARE } from './tabs.js';
 import { entryOf, fileOf } from './keys.js';
@@ -137,8 +139,9 @@ function tipRow(r, rec, color) {
   const facts = [compareMode() ? name : '', r.segment, r.domain?.label, rec.upload ? '' : r.plddt == null ? 'not in the AlphaFold model' : `pLDDT ${r.plddt}`,
     r.missing ? 'not resolved in this structure' : '', r.mutation ? `${r.mutation}, differs from the human sequence` : '',
     r.fileNumber ? `${escapeHtml(r.fileNumber)} in your file` : ''].filter(Boolean);
+  const unlike = activeMotifs().filter(m => inMotif(m, rec, r) && unlikeMotif(m, r)).map(m => `<div>${m.name}: usually ${unlikeMotif(m, r)} here</div>`);
   return `<div class="row">${dot}<b>${r.aa}${r.seq}</b> <span class="muted">${r.display || 'no generic number'}</span></div>
-    <div class="muted">${facts.join(' · ')}</div>`;
+    <div class="muted">${facts.join(' · ')}</div>${unlike.join('')}`;
 }
 // rs: one residue (or null) per receptor on screen, in the order of recs.
 function showTip(rs, event) {
@@ -446,6 +449,8 @@ async function draw3D() {
 // Show/hide buttons under the 3D viewer's title: one per model in a comparison, and for
 // uploaded structures one per part (G protein, nanobody, ligands...).
 const toggles = document.getElementById('model-toggles');
+document.getElementById('look-helices').addEventListener('click', () => viewer?.look());
+document.getElementById('look-whole').addEventListener('click', () => viewer?.look({ whole: true }));
 function renderToggles() {
   // Each button: { html, title, on, flip() }
   const buttons = [], press = (html, title, on, flip) => buttons.push({ html, title, on, flip });
@@ -549,6 +554,8 @@ function renderLegend() {
   if (recs.some(rec => rec.upload?.differences.length)) entries.push('<span><span class="mutation-key">◆</span> Differs from the human sequence</span>');
   activeMotifs().forEach(m => entries.push(m.bonds ? `<span><svg class="key" viewBox="0 0 22 12"><path class="key-disulfide" d="M1 6H21"/></svg>${bondNames()}</span>`
     : `<span><span class="ring" style="border-color:${m.color}"></span>${m.name} (${m.generic.join(', ')})</span>`));
+  if (activeMotifs().some(m => recs.some(rec => rec.residues.some(r => inMotif(m, rec, r) && unlikeMotif(m, r)))))
+    entries.push('<span><span class="ring unlike"></span>Dashed ring = not the usual residue of the motif</span>');
   view.custom.forEach(g => entries.push(`${sw(g.color)}${escapeHtml(groupName(g))}</span>`));
   entries.push('<span>Faded = faces the lipids, solid = faces the helix bundle</span>');
   el.innerHTML = entries.join('');
@@ -566,7 +573,11 @@ function renderMotifButtons() {
     const b = document.createElement('button');
     b.dataset.motif = m.id;
     b.style.setProperty('--m', m.color);
-    b.title = m.bonds ? 'Show the disulfide bonds and their cysteines' : m.generic.join(', ');
+    // A dashed ring on the button: a GPCR on screen does not have the whole motif.
+    const missing = recs.map(rec => [rec, departures(m, rec)]).filter(([, list]) => list.length);
+    b.classList.toggle('unlike', missing.length > 0);
+    b.title = m.bonds ? 'Show the disulfide bonds and their cysteines' : [m.generic.join(', '),
+      ...missing.map(([rec, list]) => `${compareMode() ? short(rec) : 'Differs'}: ${list.join('; ')}`)].join('\n');
     b.innerHTML = `<span class="ring"></span>${m.name}`;
     b.classList.toggle('on', view.motifs.has(m.id));
     b.setAttribute('aria-pressed', String(view.motifs.has(m.id)));
@@ -605,12 +616,14 @@ function residuesOf(g, rec) {
   const removed = find(g.removed);
   return new Set([...find(g.tokens)].filter(seq => !removed.has(seq)));
 }
+const newGroup = ({ tokens, color, removed = [] }) => ({ id: nextId++, text: tokens.map(t => t.raw).join(', '), color, tokens, removed });
 const groupName = g => g.text + (g.removed.length ? ` (${g.removed.length} removed)` : '');
 const count = n => `${n} residue${n === 1 ? '' : 's'}`;
 
+const nextColor = () => { hlColor.value = PALETTE[view.custom.length % PALETTE.length]; };   // each group gets a new colour
 function addGroup(tokens) {
-  view.custom.push({ id: nextId++, text: tokens.map(t => t.raw).join(', '), color: hlColor.value, tokens, removed: [] });
-  hlColor.value = PALETTE[view.custom.length % PALETTE.length];   // next group gets a new colour
+  view.custom.push(newGroup({ tokens, color: hlColor.value }));
+  nextColor();
   customChanged();
 }
 // Take this residue ([one per receptor]) out of every highlight group. Returns whether it was in one.
@@ -658,6 +671,7 @@ function customChanged() {
   plots.forEach(p => p.set('custom', groups));
   renderChips(); renderLegend();
   update3D();
+  updateAddress();
 }
 
 hlForm.addEventListener('submit', e => {
@@ -703,6 +717,12 @@ document.getElementById('highlight-clear').addEventListener('click', () => {
   customChanged();
   select([]);
 });
+// The "?" at the end of the toolbar.
+const helpButton = document.getElementById('help-button'), help = document.getElementById('help');
+function showHelp(on) { help.hidden = !on; helpButton.setAttribute('aria-expanded', String(on)); }
+helpButton.addEventListener('click', () => showHelp(help.hidden));
+document.addEventListener('pointerdown', e => { if (!help.contains(e.target) && !helpButton.contains(e.target)) showHelp(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !help.hidden) { showHelp(false); helpButton.focus(); } });
 // Shift-click would otherwise also select the text of the page up to there.
 document.getElementById('plots').addEventListener('mousedown', e => { if (e.shiftKey) e.preventDefault(); });
 
@@ -747,14 +767,14 @@ document.getElementById('export-png').addEventListener('click', e =>
 document.getElementById('export-list').addEventListener('click', e => runExport(e.currentTarget, () => {
   // One row per residue: each highlight group and each active motif, for every receptor on screen.
   const rows = [['group', 'colour', 'receptor', 'residue', 'number', 'generic_number', 'segment', 'domain', 'plddt', 'note']];
-  const add = (group, color, rec, set) => rec.residues.filter(r => set(r)).forEach(r =>
+  const add = (group, color, rec, set, note = () => '') => rec.residues.filter(r => set(r)).forEach(r =>
     rows.push([group, color, short(rec), `${r.aa}${r.seq}`, r.seq, r.display || '', r.segment, r.domain?.label || '', r.plddt ?? '',
-      [r.missing && 'not resolved', r.mutation].filter(Boolean).join(' ')]));
+      [r.missing && 'not resolved', r.mutation, note(r)].filter(Boolean).join('; ')]));
   view.custom.forEach(g => recs.forEach(rec => {
     const seqs = residuesOf(g, rec);
     add(g.text, g.color, rec, r => seqs.has(r.seq));
   }));
-  activeMotifs().forEach(m => recs.forEach(rec => add(m.name, m.color, rec, r => inMotif(m, rec, r))));
+  activeMotifs().forEach(m => recs.forEach(rec => add(m.name, m.color, rec, r => inMotif(m, rec, r), r => unlikeMotif(m, r) && `usually ${unlikeMotif(m, r)}`)));
   if (rows.length === 1) return 'Nothing to list yet: add a highlight or turn on a motif first';
   return saveFile(exportName('csv').replace('_snakeplot', '_selection'), `\uFEFF${toCsv(rows)}`);   // the mark at the start makes Excel read ⁺ and β correctly
 }));
@@ -769,9 +789,38 @@ motifGroup.addEventListener('click', e => {
   activeMotifs().filter(m => m.id === id).forEach(revealMotif);
   renderLegend();
   update3D();
+  updateAddress();
 });
 
 // ------------------------------------------------------------------ routing
+// The address has two parts: what is showing, and after "?" the highlights and motifs that are on.
+// The page keeps the second part up to date itself, without adding steps for the back button.
+const addressBase = () => location.hash.slice(1).split('?')[0];
+function updateAddress(base = addressBase()) {
+  const state = writeState(view.custom, view.motifs);
+  if (state && !base) base = recs.map(rec => rec.key).join('+');   // the opening page has no address of its own
+  const hash = base ? `#${base}${state ? `?${state}` : ''}` : '';
+  if (hash !== location.hash || !history.state?.seen) history.replaceState({ seen: true }, '', hash || location.pathname + location.search);
+}
+// Take the highlights and motifs from an address that was typed, pasted or refreshed. Going to another
+// tab, or back, keeps those that are on. Returns whether there were any.
+let firstRoute = true;
+function readAddress(keys) {
+  const fresh = firstRoute || !history.state?.seen, text = location.hash.split('?').slice(1).join('?');
+  firstRoute = false;
+  if (!fresh || !text) return false;
+  const { groups, motifs } = readState(text, { several: keys.length > 1, geneOf: entry => byEntry.get(entry)?.gene || null });
+  view.custom = groups.map(newGroup);
+  view.motifs = motifs;
+  nextColor();
+  return true;
+}
+// A link to what is already showing does nothing, though the address may have highlights that the link lacks.
+document.addEventListener('click', e => {
+  const href = e.target.closest?.('a[href^="#"]')?.getAttribute('href');
+  if (href && href.slice(1) === addressBase() && !e.metaKey && !e.ctrlKey && !e.shiftKey) e.preventDefault();
+});
+
 const tabs = createTabs(document.getElementById('tabs'), byEntry, uploads, { onChange: updateModeButtons });
 const uploadDialog = createUploadDialog({ rows: index, loadReceptor, loadSequences, loadCas,
   async onAdd(files, remember) {
@@ -798,7 +847,7 @@ document.querySelector('#notice button').addEventListener('click', () => notice(
 
 // Show these receptors (keys of one class): one page, or a comparison.
 let routeRequest = 0;
-async function show(keys) {
+async function show(keys, restored = false) {
   const request = ++routeRequest;
   const [tpl, ...loaded] = await Promise.all([loadTemplate(byEntry.get(entryOf(keys[0])).class), ...keys.map(loadRecord)]);
   if (request !== routeRequest) return;   // another tab was clicked meanwhile
@@ -818,7 +867,12 @@ async function show(keys) {
   tip.hidden = true;
   renderMotifButtons();
   await renderPlots();
+  if (request !== routeRequest) return;
   renderChips();
+  if (restored) {   // open the boxes that hide something, as when it was added
+    activeMotifs().forEach(revealMotif);
+    resolvedCustom().forEach(g => reveal(recs.flatMap(rec => [...g.seqs.get(rec.key)].map(seq => ({ rec, seq })))));
+  }
   await render3D();
 }
 
@@ -835,9 +889,9 @@ function showIndex() {
 let routeNotice = false;   // is the notice on screen about the address?
 const tell = text => { notice(text); routeNotice = true; };
 async function route() {
-  const hash = location.hash.slice(1).toLowerCase();
+  const hash = addressBase().toLowerCase();
   if (routeNotice) { notice(''); routeNotice = false; }   // it was about the page before this one
-  if (hash === 'all') return showIndex();
+  if (hash === 'all') { readAddress([]); updateAddress(); return showIndex(); }
   // Names that do not exist, repeats and other classes are dropped.
   // An uploaded structure that is no longer here is replaced by the AlphaFold model.
   const asked = hash.split('+').filter(Boolean), wanted = asked.filter(k => byEntry.has(entryOf(k)));
@@ -851,8 +905,10 @@ async function route() {
   if (unknown.length) tell(`There is no GPCR called ${unknown.join(' or ')} here. Use "+ Add GPCR" to find one.`);
   else if (left.length) tell(`${left.join(', ')} left out: only up to ${MAX_COMPARE} GPCRs of the same class can be compared.`);
   // The address then says what is really shown.
-  if (hash && routeNotice) history.replaceState(null, '', `#${(keys.length ? keys : [tabs.firstKey]).join('+')}`);
-  try { await show(keys.length ? keys : [tabs.firstKey]); }
+  const showing = keys.length ? keys : [tabs.firstKey];
+  const restored = readAddress(showing);
+  updateAddress(hash && routeNotice ? showing.join('+') : undefined);
+  try { await show(showing, restored); }
   catch (e) {
     console.error(e);
     notice(e instanceof FileProblem ? `This structure cannot be shown. ${e.message}` : 'Something went wrong while loading this page. Refresh to try again.');

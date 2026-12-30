@@ -32,33 +32,36 @@
 //            L5x61-S5x64-L5x65 in 24 (TAS2R14 M). HSxxL H7x49-S7x50-L7x53 in
 //            15; seven have P7x50 (TAS2R30/31/41/43/45/46/60).
 
+// usual: the amino acids that make up the motif, position by position ('ED' = either, '' = any). A residue
+// that is another one gets a dashed ring. In class B2, HETX is only held to its H and E.
+
 export const MOTIFS = [
-  { id: 'dry', name: 'E/DRY', cls: 'A', color: '#d62f6c', generic: ['3x49', '3x50', '3x51'] },
-  { id: 'ionic', name: 'Ionic lock', cls: 'A', color: '#7b3fc4', generic: ['3x50', '6x30'] },
-  { id: 'cwxp', name: 'CWxP toggle', cls: 'A', color: '#0e8f7e', generic: ['6x47', '6x48', '6x49', '6x50'] },
-  { id: 'pif', name: 'PIF', cls: 'A', color: '#e07b00', generic: ['3x40', '5x50', '6x44'] },
-  { id: 'na', name: 'Na⁺ site', cls: 'A', color: '#2266cc', generic: ['2x50', '3x39', '7x45', '7x46', '7x49'] },
-  { id: 'npxxy', name: 'NPxxY', cls: 'A', color: '#8a6d00', generic: ['7x49', '7x50', '7x51', '7x52', '7x53'] },
+  { id: 'dry', name: 'E/DRY', cls: 'A', color: '#d62f6c', generic: ['3x49', '3x50', '3x51'], usual: ['DE', 'R', 'Y'] },
+  { id: 'ionic', name: 'Ionic lock', cls: 'A', color: '#7b3fc4', generic: ['3x50', '6x30'], usual: ['R', 'ED'] },
+  { id: 'cwxp', name: 'CWxP toggle', cls: 'A', color: '#0e8f7e', generic: ['6x47', '6x48', '6x49', '6x50'], usual: ['C', 'W', '', 'P'] },
+  { id: 'pif', name: 'PIF', cls: 'A', color: '#e07b00', generic: ['3x40', '5x50', '6x44'], usual: ['I', 'P', 'F'] },
+  { id: 'na', name: 'Na⁺ site', cls: 'A', color: '#2266cc', generic: ['2x50', '3x39', '7x45', '7x46', '7x49'], usual: ['D', 'S', 'N', 'S', 'N'] },
+  { id: 'npxxy', name: 'NPxxY', cls: 'A', color: '#8a6d00', generic: ['7x49', '7x50', '7x51', '7x52', '7x53'], usual: ['N', 'P', '', '', 'Y'] },
   // Class B1
-  { id: 'hetx', name: 'HETX', cls: 'B1', color: '#d62f6c', generic: ['2x50', '3x50', '6x42', '7x57'] },
-  { id: 'polar', name: 'Central polar network', cls: 'B1', color: '#2266cc', generic: ['2x60', '3x43', '6x52', '7x49'] },
-  { id: 'pxxg', name: 'PxxG kink', cls: 'B1', color: '#0e8f7e', generic: ['6x47', '6x50'] },
+  { id: 'hetx', name: 'HETX', cls: 'B1', color: '#d62f6c', generic: ['2x50', '3x50', '6x42', '7x57'], usual: ['H', 'E', 'T', 'Y'] },
+  { id: 'polar', name: 'Central polar network', cls: 'B1', color: '#2266cc', generic: ['2x60', '3x43', '6x52', '7x49'], usual: ['R', 'N', 'H', 'Q'] },
+  { id: 'pxxg', name: 'PxxG kink', cls: 'B1', color: '#0e8f7e', generic: ['6x47', '6x50'], usual: ['P', 'G'] },
   // Class B2 (adhesion)
-  { id: 'hetx', name: 'HETX', cls: 'B2', color: '#d62f6c', generic: ['2x50', '3x50', '6x42', '7x57'] },
-  { id: 'kink6', name: 'TM6 kink (xxG)', cls: 'B2', color: '#0e8f7e', generic: ['6x47', '6x50'] },
-  { id: 'toggle', name: 'W6x53 toggle', cls: 'B2', color: '#7b3fc4', generic: ['6x53'] },
-  { id: 'qg', name: 'TM7 QG', cls: 'B2', color: '#e07b00', generic: ['7x49', '7x50'] },
+  { id: 'hetx', name: 'HETX', cls: 'B2', color: '#d62f6c', generic: ['2x50', '3x50', '6x42', '7x57'], usual: ['H', 'E', '', ''] },
+  { id: 'kink6', name: 'TM6 kink (xxG)', cls: 'B2', color: '#0e8f7e', generic: ['6x47', '6x50'], usual: ['', 'G'] },
+  { id: 'toggle', name: 'W6x53 toggle', cls: 'B2', color: '#7b3fc4', generic: ['6x53'], usual: ['W'] },
+  { id: 'qg', name: 'TM7 QG', cls: 'B2', color: '#e07b00', generic: ['7x49', '7x50'], usual: ['Q', 'G'] },
   // Class C (glutamate)
-  { id: 'ionic', name: 'Ionic lock', cls: 'C', color: '#7b3fc4', generic: ['3x50', '6x35'] },
-  { id: 'toggle', name: 'W6x50 toggle', cls: 'C', color: '#0e8f7e', generic: ['6x50'] },
+  { id: 'ionic', name: 'Ionic lock', cls: 'C', color: '#7b3fc4', generic: ['3x50', '6x35'], usual: ['K', 'E'] },
+  { id: 'toggle', name: 'W6x50 toggle', cls: 'C', color: '#0e8f7e', generic: ['6x50'], usual: ['W'] },
   // Class F (frizzled)
-  { id: 'switch', name: 'R6x32–W7x55 switch', cls: 'F', color: '#d62f6c', generic: ['6x32', '7x55'] },
-  { id: 'ktxxxw', name: 'KTxxxW', cls: 'F', color: '#2266cc', generic: ['8x49', '8x50', '8x54'] },
+  { id: 'switch', name: 'R6x32–W7x55 switch', cls: 'F', color: '#d62f6c', generic: ['6x32', '7x55'], usual: ['R', 'W'] },
+  { id: 'ktxxxw', name: 'KTxxxW', cls: 'F', color: '#2266cc', generic: ['8x49', '8x50', '8x54'], usual: ['K', 'T', 'W'] },
   // Class T2 (taste 2)
-  { id: 'lxxxr', name: 'LxxxR (TM2)', cls: 'T2', color: '#2266cc', generic: ['2x46', '2x50'] },
-  { id: 'fyxxk', name: 'FYxxK (TM3)', cls: 'T2', color: '#d62f6c', generic: ['3x49', '3x50', '3x53'] },
-  { id: 'lxxsl', name: 'LxxSL (TM5)', cls: 'T2', color: '#e07b00', generic: ['5x61', '5x64', '5x65'] },
-  { id: 'hsxxl', name: 'HSxxL (TM7)', cls: 'T2', color: '#8a6d00', generic: ['7x49', '7x50', '7x53'] },
+  { id: 'lxxxr', name: 'LxxxR (TM2)', cls: 'T2', color: '#2266cc', generic: ['2x46', '2x50'], usual: ['L', 'R'] },
+  { id: 'fyxxk', name: 'FYxxK (TM3)', cls: 'T2', color: '#d62f6c', generic: ['3x49', '3x50', '3x53'], usual: ['F', 'Y', 'K'] },
+  { id: 'lxxsl', name: 'LxxSL (TM5)', cls: 'T2', color: '#e07b00', generic: ['5x61', '5x64', '5x65'], usual: ['L', 'S', 'L'] },
+  { id: 'hsxxl', name: 'HSxxL (TM7)', cls: 'T2', color: '#8a6d00', generic: ['7x49', '7x50', '7x53'], usual: ['H', 'S', 'L'] },
 ];
 
 // Disulfide bonds work like a motif, but go by the structure on screen and not by generic numbers:
@@ -70,3 +73,19 @@ export const motifsFor = recs => [...MOTIFS.filter(m => m.cls === recs[0]?.class
   ...(recs.some(rec => rec.disulfides?.length) ? [DISULFIDE] : [])];
 // Does residue r of this receptor belong to the motif?
 export const inMotif = (motif, rec, r) => (motif.bonds ? !!rec.disulfides?.some(pair => pair.includes(r.seq)) : motif.generic.includes(r.generic));
+
+// The usual amino acids at residue r if it is not one of them, e.g. "E or D"; otherwise null.
+export function unlikeMotif(motif, r) {
+  const usual = motif.bonds ? '' : motif.usual[motif.generic.indexOf(r.generic)];
+  return usual && !usual.includes(r.aa) ? either(usual) : null;
+}
+const either = usual => [...usual].join(' or ');
+// Where this receptor departs from the motif: ["6x30 is K268, usually E or D", "no 6x35, usually E"].
+export function departures(motif, rec) {
+  if (motif.bonds) return [];
+  return motif.generic.flatMap((generic, i) => {
+    const r = rec.residues.find(x => x.generic === generic);
+    if (!r) return motif.usual[i] ? [`no ${generic}, usually ${either(motif.usual[i])}`] : [];
+    return unlikeMotif(motif, r) ? [`${generic} is ${r.aa}${r.seq}, usually ${unlikeMotif(motif, r)}`] : [];
+  });
+}

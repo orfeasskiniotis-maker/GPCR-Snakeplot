@@ -61,7 +61,9 @@ when a GPCR on screen has a bond.
 
 Motif presets (E/DRY, ionic lock, CWxP, PIF, Na⁺ site, NPxxY)
 ring their residues on the plot and select them in 3D; several can be on at
-once. Each preset is a list of generic numbers in site/js/motifs.js.
+once. A dashed ring is a residue that is not the usual one of the motif: hover it to see which is expected. The button's own ring
+is dashed too if a GPCR on screen departs from the motif. Each preset is a list of generic numbers with their usual
+amino acids in site/js/motifs.js.
 
 Colour modes: segment, pLDDT, hydrophobicity (Kyte-Doolittle), charge,
 residue type, and compare. **Highlight**: type residues (113, D113, 110-120),
@@ -77,9 +79,15 @@ in the highlight colour or grey. The backbone is only drawn as the ribbon, and a
 near the selected one are thin, slightly see-through sticks, also side chains only, so hydrogen bonds to the backbone are not shown. **Export**: SVG, PNG (3x) and a CSV list of
 the highlighted and motif residues.
 
+Highlights and motifs are kept in the address after a `?` (site/js/link.js), so they survive a refresh and are part of a link, e.g.
+`#adrb2_human?hl=e6375a:3x50,ECL2&motifs=dry`. Nothing about an uploaded file goes into it.
+
+The search finds other names too, such as serotonin, GPR40 or beta2: the protein names and gene synonyms of UniProt
+(pipeline/names.py).
+
 A template-based snake plot (D3) sits next to the AlphaFold model (Mol*).
 Hover a residue for its details; click it to select it and focus it in 3D; click a residue
-in 3D to select it on the plot.
+in 3D to select it on the plot. The 3D view opens on the helices; **Whole model** zooms out to everything and **Helices** goes back.
 
 ## Layout
 
@@ -95,6 +103,8 @@ pipeline/                Python: download data and write static JSON
   build_receptor.py      One receptor's residues, pLDDT, model file and 3D camera
   superpose.py           Moves each model onto the class reference (Kabsch on TM C-alphas)
   batch_build.py         Every receptor of a class + site/data/index.json
+  names.py               Other names of each receptor, for the search
+  check_numbering.py     Finds helices whose numbers and AlphaFold model disagree, and notes it under the plot
   build_sequences.py     All sequences in one file, to recognise uploaded structures
 site/                    Static website, no build step
   index.html, style.css
@@ -115,8 +125,9 @@ site/                    Static website, no build step
   js/snakeplot.js        SVG drawing and interaction (D3)
   js/viewer3d.js         Mol* viewer: load, focus, highlight, pick
   js/colors.js           segment, pLDDT and compare colours
-  js/motifs.js           motif presets (generic numbers per class)
+  js/motifs.js           motif presets (generic numbers and usual residues per class)
   js/selection.js        parse the Highlight box into residues
+  js/link.js             highlights and motifs in the address
   js/export.js           SVG / PNG / CSV export (inlines CSS so files look the same)
   data/                  output of the pipeline
   vendor/                d3 7.9, Mol* 4.18
@@ -174,6 +185,9 @@ pipeline/corrections.py holds the few places where the site differs from its sou
 
 A model with an RMSD above 6 Å to its class reference is placed again without the helices that do not fit, if most residues do (GPR148).
 The AlphaFold model of GPR160 does not fit in any way (12 Å), so its place in a 3D comparison means little.
+
+In 35 receptors a helix of the AlphaFold model lies 2 or more residues away from where GPCRdb's numbers put it, compared with the class
+reference (pipeline/check_numbering.py). It can be the numbers or the shape of the helix, so nothing is changed: a note under the plot says it.
 
 ## Uploaded structures stay private
 

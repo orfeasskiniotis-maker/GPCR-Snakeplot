@@ -6,6 +6,7 @@
  "class": "Class A (Rhodopsin)",
  "class_template": "A",
  "family": "Orphan receptors",
+ "note": "most helices of its AlphaFold model do not lie as in ADRB2, so comparing it with other GPCRs in 3D is not reliable.",
  "model": {
   "file": "data/models/AF-Q9UJ42-F1.cif",
   "id": "AF-Q9UJ42-F1",

@@ -6,6 +6,7 @@
  "class": "Class A (Rhodopsin)",
  "class_template": "A",
  "family": "Orphan receptors",
+ "note": "in the AlphaFold model TM5 does not lie as in ADRB2, so compare its numbers with care.",
  "model": {
   "file": "data/models/AF-Q7Z602-F1.cif",
   "id": "AF-Q7Z602-F1",

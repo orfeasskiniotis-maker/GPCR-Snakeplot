@@ -6,6 +6,7 @@
  "class": "Class C (Glutamate)",
  "class_template": "C",
  "family": "Taste 1 receptors",
+ "note": "the numbers of TM3 may be 3 residues off, which is not corrected here. In the AlphaFold model Q654, not L651, sits where 3x50 is in GRM5.",
  "model": {
   "file": "data/models/AF-Q7RTX0-F1.cif",
   "id": "AF-Q7RTX0-F1",

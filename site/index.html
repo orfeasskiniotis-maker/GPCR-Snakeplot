@@ -24,7 +24,7 @@
     <div class="index-head">
       <h1>Human GPCR snake plots</h1>
       <p class="meta" id="index-summary"></p>
-      <input id="search" type="search" placeholder="Search by gene, receptor name, UniProt name or family"
+      <input id="search" type="search" placeholder="Search by gene, name or family, such as ADRB2, serotonin or GPR40"
              autocomplete="off" aria-label="Search receptors">
     </div>
     <div id="index-list" class="index-list"></div>
@@ -41,45 +41,43 @@
     <p id="receptor-meta" class="meta"></p>
   </header>
 
-  <main class="layout">
-    <section class="panel plot-panel" aria-label="Snake plot">
-      <div class="toolbar" role="toolbar">
-        <div class="group" data-control="mode">
-          <span class="group-label">View</span>
-          <button data-value="single" class="on">Single</button>
-          <button data-value="side">Side by side</button>
-          <button data-value="overlay">Overlay</button>
-        </div>
-        <div class="group" data-control="color">
-          <span class="group-label">Colour</span>
-          <button data-value="segment" class="on">Segment</button>
-          <button data-value="plddt">pLDDT</button>
-          <button data-value="hydro" title="Kyte-Doolittle hydrophobicity">Hydrophobicity</button>
-          <button data-value="charge">Charge</button>
-          <button data-value="type">Residue type</button>
-          <button data-value="domain" title="Folded domains in the loops and ends, also in 3D">Domain</button>
-          <button data-value="compare" class="compare-only">Compare</button>
-        </div>
-        <div class="group motif-group" id="motif-group">
-          <span class="group-label">Motifs</span>
-        </div>
-        <div class="group" data-control="label">
-          <span class="group-label">Label</span>
-          <button data-value="aa" class="on">Residue</button>
-          <button data-value="seq">Number</button>
-          <button data-value="generic">Generic</button>
-        </div>
-        <div class="group" aria-label="Loops and termini">
-          <span class="group-label">Loops</span>
-          <button type="button" id="expand-all" title="Open every loop and terminus">Expand all</button>
-          <button type="button" id="collapse-all" title="Turn every loop and terminus back into a box">Collapse all</button>
-        </div>
-        <div class="group export-group">
-          <span class="group-label">Export</span>
-          <button id="export-svg" title="Save the plot as an SVG file">SVG</button>
-          <button id="export-png" title="Save the plot as a PNG image">PNG</button>
-          <button id="export-list" title="Save the highlighted and motif residues as a CSV table">List</button>
-        </div>
+  <main>
+    <div class="panel toolbar" role="toolbar" aria-label="Plot options">
+      <div class="group" data-control="mode">
+        <span class="group-label">View</span>
+        <button data-value="single" class="on">Single</button>
+        <button data-value="side">Side by side</button>
+        <button data-value="overlay">Overlay</button>
+      </div>
+      <div class="group" data-control="color">
+        <span class="group-label">Colour</span>
+        <button data-value="segment" class="on">Segment</button>
+        <button data-value="plddt">pLDDT</button>
+        <button data-value="hydro" title="Kyte-Doolittle hydrophobicity">Hydrophobicity</button>
+        <button data-value="charge">Charge</button>
+        <button data-value="type">Residue type</button>
+        <button data-value="domain" title="Folded domains in the loops and ends, also in 3D">Domain</button>
+        <button data-value="compare" class="compare-only">Compare</button>
+      </div>
+      <div class="group" data-control="label">
+        <span class="group-label">Label</span>
+        <button data-value="aa" class="on">Residue</button>
+        <button data-value="seq">Number</button>
+        <button data-value="generic">Generic</button>
+      </div>
+      <div class="group" aria-label="Loops and termini">
+        <span class="group-label">Loops</span>
+        <button type="button" id="expand-all" title="Open every loop and terminus">Expand all</button>
+        <button type="button" id="collapse-all" title="Turn every loop and terminus back into a box">Collapse all</button>
+      </div>
+      <div class="group export-group">
+        <span class="group-label">Export</span>
+        <button id="export-svg" title="Save the plot as an SVG file">SVG</button>
+        <button id="export-png" title="Save the plot as a PNG image">PNG</button>
+        <button id="export-list" title="Save the highlighted and motif residues as a CSV table">List</button>
+      </div>
+      <div class="group motif-group" id="motif-group">
+        <span class="group-label">Motifs</span>
       </div>
       <form class="highlight-bar" id="highlight-form" autocomplete="off">
         <label class="group-label" for="highlight-input">Highlight</label>
@@ -91,28 +89,49 @@
         <span id="highlight-status" class="highlight-status" role="status"></span>
         <div id="highlight-chips" class="chips"></div>
       </form>
-      <div class="plots" id="plots">
+      <div class="help-wrap">
+        <button type="button" id="help-button" class="help-button" title="How to use this page" aria-label="How to use this page" aria-expanded="false" aria-controls="help">?</button>
+        <div id="help" class="help" role="region" aria-label="How to use this page" hidden>
+          <h2>How to use this page</h2>
+          <ul>
+            <li><b>Residues.</b> Hover one for details. Click it to select it and show it in 3D; Shift-click or Cmd-click selects several. Press <b>Add</b> to highlight them, and click a marked residue again to clear it.</li>
+            <li><b>Links.</b> Highlights and motifs are part of this page's address. Copy it to show someone else the same.</li>
+            <li><b>Motifs.</b> A dashed ring means that the residue is not the usual one of the motif. Hover it to see which is.</li>
+            <li><b>Loops and ends.</b> Click a box such as ECL2 to open that loop, and its – to close it. Long ones open as an outline: click a piece to see its residues.</li>
+            <li><b>Folded domains</b> are shaded blocks. Click one to see its residues, or its name to highlight it in 3D.</li>
+            <li><b>3D.</b> Side chains of selected and highlighted residues are coloured by atom (a glycine is a ball): oxygen red, nitrogen blue, sulphur yellow.</li>
+          </ul>
+        </div>
       </div>
-      <div id="legend" class="legend"></div>
-      <p class="hint">Hover a residue for details. Click it to select it and show it in 3D, Shift-click or Cmd-click to select several, and press Add to highlight them. Click a marked residue again to clear it. In 3D, side chains of selected and highlighted residues are coloured by atom (a glycine is a ball): oxygen red, nitrogen blue, sulphur yellow. Click a box such as ECL2 to open that loop, and its – to close it. Long ones open as an outline: click a piece to see its residues. Folded domains are shaded blocks: click one to see its residues, or its name to highlight it in 3D.</p>
-      <p class="hint" id="template-note"></p>
-    </section>
+    </div>
+    <div class="layout">
+      <section class="panel plot-panel" aria-label="Snake plot">
+        <div class="plots" id="plots">
+        </div>
+        <div id="legend" class="legend"></div>
+        <p class="hint" id="template-note"></p>
+      </section>
 
-    <section class="panel viewer-panel" aria-label="3D structure">
-      <div class="viewer-head">
-        <span id="model-label">AlphaFold model</span>
-        <div id="model-toggles" class="model-toggles" role="group" aria-label="Show or hide proteins in 3D"></div>
-        <span id="selection-label" class="selection"></span>
-      </div>
-      <div id="viewer3d"></div>
-    </section>
+      <section class="panel viewer-panel" aria-label="3D structure">
+        <div class="viewer-head">
+          <span id="model-label">AlphaFold model</span>
+          <div id="model-toggles" class="model-toggles" role="group" aria-label="Show or hide proteins in 3D"></div>
+          <span id="selection-label" class="selection"></span>
+          <div class="look" role="group" aria-label="Zoom of the 3D view">
+            <button type="button" id="look-helices" title="Zoom to the seven helices">Helices</button>
+            <button type="button" id="look-whole" title="Zoom out until everything is in view">Whole model</button>
+          </div>
+        </div>
+        <div id="viewer3d"></div>
+      </section>
+    </div>
   </main>
   </div>
 
   <footer class="credits">
     Residue numbering and segments from <a href="https://gpcrdb.org" target="_blank" rel="noopener">GPCRdb</a>.
     Predicted structures from <a href="https://alphafold.ebi.ac.uk" target="_blank" rel="noopener">AlphaFold DB</a> (CC BY 4.0).
-    Folded domains from <a href="https://www.uniprot.org" target="_blank" rel="noopener">UniProt</a> (CC BY 4.0), <a href="https://ted.cathdb.info" target="_blank" rel="noopener">TED</a> and AlphaFold's predicted aligned error.
+    Folded domains and other names from <a href="https://www.uniprot.org" target="_blank" rel="noopener">UniProt</a> (CC BY 4.0), <a href="https://ted.cathdb.info" target="_blank" rel="noopener">TED</a> and AlphaFold's predicted aligned error.
     Structures you upload stay in your browser.
     3D viewer: <a href="https://molstar.org" target="_blank" rel="noopener">Mol*</a>.
   </footer>

@@ -3,6 +3,7 @@
 Every function caches its download in pipeline/cache/ so re-running the
 pipeline does not hit the APIs again. Delete the cache folder to refresh.
 """
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -62,6 +63,17 @@ def uniprot_entry(accession):
     """The sequence and domains of a UniProt entry."""
     fields = "sequence,ft_domain,ft_repeat,ft_coiled"
     return json.loads(_get(f"https://rest.uniprot.org/uniprotkb/{accession}.json?fields={fields}", f"{accession}_uniprot.json"))
+
+
+def uniprot_names(accessions):
+    """{accession: UniProt entry with only its protein and gene names}, for many accessions at once."""
+    out = {}
+    for i in range(0, len(accessions), 100):
+        some = accessions[i:i + 100]
+        url = f"https://rest.uniprot.org/uniprotkb/accessions?accessions={','.join(some)}&fields=accession,protein_name,gene_names&size=500"
+        name = f"names_{hashlib.md5(','.join(some).encode()).hexdigest()[:12]}.json"
+        out.update({e["primaryAccession"]: e for e in json.loads(_get(url, name))["results"]})
+    return out
 
 
 def ted_domains(accession):

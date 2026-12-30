@@ -22,7 +22,7 @@
 // that order (null where there is none). onHover and onClick receive that list and the event.
 import { layoutPlot, boxWidth } from './layout.js';
 import { shapePath, BEAD as R } from './loops.js';
-import { inMotif } from './motifs.js';
+import { inMotif, unlikeMotif } from './motifs.js';
 import { fillFor, isDark, plddtColor } from './colors.js';
 
 const PAD = 24;  // margin around the drawing
@@ -385,11 +385,11 @@ export function createSnakePlot(svgEl, receptor, template, {
   }
 
   // Motif rings: one coloured ring per active motif the residue belongs to
-  // (a residue in two motifs, like N7x49, gets two rings).
+  // (a residue in two motifs, like N7x49, gets two rings). Dashed if it is not the usual one of the motif.
   function ring(node, rs, radius) {
     const hits = state.motifs.filter(m => rs.some((r, i) => r && inMotif(m, all[i], r)));
     hits.forEach((m, i) => d3.select(node).insert('circle', ':first-child')
-      .attr('class', 'motif-ring').attr('r', radius + 3 + i * 2.6).attr('stroke', m.color));
+      .attr('class', `motif-ring${rs.some(r => r && inMotif(m, receptor, r) && unlikeMotif(m, r)) ? ' unlike' : ''}`).attr('r', radius + 3 + i * 2.6).attr('stroke', m.color));
     if (hits.length) d3.select(node).classed('in-motif', true);
   }
 

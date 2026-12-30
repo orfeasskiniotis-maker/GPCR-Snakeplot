@@ -6,6 +6,7 @@
  "class": "Class T2 (Taste 2)",
  "class_template": "T2",
  "family": "Taste 2 receptors",
+ "note": "in the AlphaFold model TM4 does not lie as in TAS2R46, so compare its numbers with care.",
  "model": {
   "file": "data/models/AF-Q9NYW4-F1.cif",
   "id": "AF-Q9NYW4-F1",

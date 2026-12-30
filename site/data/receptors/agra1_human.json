@@ -6,6 +6,7 @@
  "class": "Class B2 (Adhesion)",
  "class_template": "B2",
  "family": "ADGRA",
+ "note": "the numbers of TM1 may be 3 residues off, which is not corrected here. In the AlphaFold model M28, not C31, sits where 1x50 is in ADGRL3. In the AlphaFold model TM2 lies about 2 residues away from its place in ADGRL3, though its 2x50 (H) is the usual one. Its shape may differ.",
  "model": {
   "file": "data/models/AF-Q86SQ6-F1.cif",
   "id": "AF-Q86SQ6-F1",

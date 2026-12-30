@@ -7,7 +7,15 @@
   "family": "Hydroxycarboxylic acid receptors",
   "ligand_type": "Alicarboxylic acid receptors",
   "class": "A",
-  "mean_plddt": 80.94
+  "mean_plddt": 80.94,
+  "also": [
+   "Hydroxycarboxylic acid receptor 1",
+   "G protein-coupled receptor 104",
+   "G protein-coupled receptor 81",
+   "GPR104",
+   "GPR81",
+   "HCA1"
+  ]
  },
  {
   "entry": "hcar2_human",
@@ -17,7 +25,18 @@
   "family": "Hydroxycarboxylic acid receptors",
   "ligand_type": "Alicarboxylic acid receptors",
   "class": "A",
-  "mean_plddt": 82.75
+  "mean_plddt": 82.75,
+  "also": [
+   "Hydroxycarboxylic acid receptor 2",
+   "G protein-coupled receptor 109A",
+   "G protein-coupled receptor HM74A",
+   "Niacin receptor 1",
+   "Nicotinic acid receptor",
+   "GPR109A",
+   "HCA2",
+   "HM74A",
+   "NIACR1"
+  ]
  },
  {
   "entry": "hcar3_human",
@@ -27,7 +46,19 @@
   "family": "Hydroxycarboxylic acid receptors",
   "ligand_type": "Alicarboxylic acid receptors",
   "class": "A",
-  "mean_plddt": 79.19
+  "mean_plddt": 79.19,
+  "also": [
+   "Hydroxycarboxylic acid receptor 3",
+   "G protein-coupled receptor 109B",
+   "G protein-coupled receptor HM74",
+   "G protein-coupled receptor HM74B",
+   "Niacin receptor 2",
+   "Nicotinic acid receptor 2",
+   "GPR109B",
+   "HCA3",
+   "HM74B",
+   "NIACR2"
+  ]
  },
  {
   "entry": "oxgr1_human",
@@ -37,7 +68,20 @@
   "family": "Oxoglutarate receptors",
   "ligand_type": "Alicarboxylic acid receptors",
   "class": "A",
-  "mean_plddt": 86.38
+  "mean_plddt": 86.38,
+  "also": [
+   "2-oxoglutarate receptor 1",
+   "Alpha-ketoglutarate receptor 1",
+   "G protein-coupled receptor 80",
+   "G protein-coupled receptor 99",
+   "P2Y purinoceptor 15",
+   "P2Y15",
+   "P2Y-like GPCR",
+   "P2Y-like nucleotide receptor",
+   "GPR80",
+   "GPR99",
+   "P2RY15"
+  ]
  },
  {
   "entry": "sucr1_human",
@@ -47,7 +91,13 @@
   "family": "Succinate receptors",
   "ligand_type": "Alicarboxylic acid receptors",
   "class": "A",
-  "mean_plddt": 87.56
+  "mean_plddt": 87.56,
+  "also": [
+   "Succinate receptor 1",
+   "G protein-coupled receptor 91",
+   "P2Y purinoceptor 1-like",
+   "GPR91"
+  ]
  },
  {
   "entry": "5ht1a_human",
@@ -57,7 +107,16 @@
   "family": "5-Hydroxytryptamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 77.81
+  "mean_plddt": 77.81,
+  "also": [
+   "5-hydroxytryptamine receptor 1A",
+   "5-HT-1A",
+   "5-HT1A",
+   "G-21",
+   "Serotonin receptor 1A",
+   "ADRB2RL1",
+   "ADRBRL1"
+  ]
  },
  {
   "entry": "5ht1b_human",
@@ -67,7 +126,17 @@
   "family": "5-Hydroxytryptamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 79.19
+  "mean_plddt": 79.19,
+  "also": [
+   "5-hydroxytryptamine receptor 1B",
+   "5-HT-1B",
+   "5-HT1B",
+   "S12",
+   "Serotonin 1D beta receptor",
+   "5-HT-1D-beta",
+   "Serotonin receptor 1B",
+   "HTR1DB"
+  ]
  },
  {
   "entry": "5ht1d_human",
@@ -77,7 +146,17 @@
   "family": "5-Hydroxytryptamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 78.94
+  "mean_plddt": 78.94,
+  "also": [
+   "5-hydroxytryptamine receptor 1D",
+   "5-HT-1D",
+   "5-HT1D",
+   "Serotonin 1D alpha receptor",
+   "5-HT-1D-alpha",
+   "Serotonin receptor 1D",
+   "HTR1DA",
+   "HTRL"
+  ]
  },
  {
   "entry": "5ht1e_human",
@@ -87,7 +166,14 @@
   "family": "5-Hydroxytryptamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 78.44
+  "mean_plddt": 78.44,
+  "also": [
+   "5-hydroxytryptamine receptor 1E",
+   "5-HT-1E",
+   "5-HT1E",
+   "S31",
+   "Serotonin receptor 1E"
+  ]
  },
  {
   "entry": "5ht1f_human",
@@ -97,7 +183,14 @@
   "family": "5-Hydroxytryptamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 83.38
+  "mean_plddt": 83.38,
+  "also": [
+   "5-hydroxytryptamine receptor 1F",
+   "5-HT-1F",
+   "5-HT1F",
+   "Serotonin receptor 1F",
+   "HTR1EL"
+  ]
  },
  {
   "entry": "5ht2a_human",
@@ -107,7 +200,14 @@
   "family": "5-Hydroxytryptamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 73.75
+  "mean_plddt": 73.75,
+  "also": [
+   "5-hydroxytryptamine receptor 2A",
+   "5-HT-2",
+   "5-HT-2A",
+   "Serotonin receptor 2A",
+   "HTR2"
+  ]
  },
  {
   "entry": "5ht2b_human",
@@ -117,7 +217,13 @@
   "family": "5-Hydroxytryptamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 71.56
+  "mean_plddt": 71.56,
+  "also": [
+   "5-hydroxytryptamine receptor 2B",
+   "5-HT-2B",
+   "5-HT2B",
+   "Serotonin receptor 2B"
+  ]
  },
  {
   "entry": "5ht2c_human",
@@ -127,7 +233,18 @@
   "family": "5-Hydroxytryptamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 73.56
+  "mean_plddt": 73.56,
+  "also": [
+   "5-hydroxytryptamine receptor 2C",
+   "5-HT-2C",
+   "5-HT2C",
+   "5-HTR2C",
+   "5-hydroxytryptamine receptor 1C",
+   "5-HT-1C",
+   "5-HT1C",
+   "Serotonin receptor 2C",
+   "HTR1C"
+  ]
  },
  {
   "entry": "5ht4r_human",
@@ -137,7 +254,13 @@
   "family": "5-Hydroxytryptamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 80.88
+  "mean_plddt": 80.88,
+  "also": [
+   "5-hydroxytryptamine receptor 4",
+   "5-HT-4",
+   "5-HT4",
+   "Serotonin receptor 4"
+  ]
  },
  {
   "entry": "5ht5a_human",
@@ -147,7 +270,14 @@
   "family": "5-Hydroxytryptamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 79.62
+  "mean_plddt": 79.62,
+  "also": [
+   "5-hydroxytryptamine receptor 5A",
+   "5-HT-5",
+   "5-HT-5A",
+   "5-HT5A",
+   "Serotonin receptor 5A"
+  ]
  },
  {
   "entry": "5ht6r_human",
@@ -157,7 +287,13 @@
   "family": "5-Hydroxytryptamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 72.62
+  "mean_plddt": 72.62,
+  "also": [
+   "5-hydroxytryptamine receptor 6",
+   "5-HT-6",
+   "5-HT6",
+   "Serotonin receptor 6"
+  ]
  },
  {
   "entry": "5ht7r_human",
@@ -167,7 +303,14 @@
   "family": "5-Hydroxytryptamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 73.31
+  "mean_plddt": 73.31,
+  "also": [
+   "5-hydroxytryptamine receptor 7",
+   "5-HT-7",
+   "5-HT7",
+   "5-HT-X",
+   "Serotonin receptor 7"
+  ]
  },
  {
   "entry": "acm1_human",
@@ -177,7 +320,10 @@
   "family": "Acetylcholine receptors (muscarinic)",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 74.69
+  "mean_plddt": 74.69,
+  "also": [
+   "Muscarinic acetylcholine receptor M1"
+  ]
  },
  {
   "entry": "acm2_human",
@@ -187,7 +333,10 @@
   "family": "Acetylcholine receptors (muscarinic)",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 72.06
+  "mean_plddt": 72.06,
+  "also": [
+   "Muscarinic acetylcholine receptor M2"
+  ]
  },
  {
   "entry": "acm3_human",
@@ -197,7 +346,10 @@
   "family": "Acetylcholine receptors (muscarinic)",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 66.69
+  "mean_plddt": 66.69,
+  "also": [
+   "Muscarinic acetylcholine receptor M3"
+  ]
  },
  {
   "entry": "acm4_human",
@@ -207,7 +359,10 @@
   "family": "Acetylcholine receptors (muscarinic)",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 75.38
+  "mean_plddt": 75.38,
+  "also": [
+   "Muscarinic acetylcholine receptor M4"
+  ]
  },
  {
   "entry": "acm5_human",
@@ -217,7 +372,10 @@
   "family": "Acetylcholine receptors (muscarinic)",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 68.62
+  "mean_plddt": 68.62,
+  "also": [
+   "Muscarinic acetylcholine receptor M5"
+  ]
  },
  {
   "entry": "ada1a_human",
@@ -227,7 +385,19 @@
   "family": "Adrenoceptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 70.31
+  "mean_plddt": 70.31,
+  "also": [
+   "Alpha-1A adrenergic receptor",
+   "Alpha-1A adrenoreceptor",
+   "Alpha-1A adrenoceptor",
+   "Alpha-1C adrenergic receptor",
+   "Alpha-adrenergic receptor 1c",
+   "ADRA1C",
+   "Adrenaline receptor",
+   "Noradrenaline receptor",
+   "Epinephrine receptor",
+   "Norepinephrine receptor"
+  ]
  },
  {
   "entry": "ada1b_human",
@@ -237,7 +407,16 @@
   "family": "Adrenoceptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 67.38
+  "mean_plddt": 67.38,
+  "also": [
+   "Alpha-1B adrenergic receptor",
+   "Alpha-1B adrenoreceptor",
+   "Alpha-1B adrenoceptor",
+   "Adrenaline receptor",
+   "Noradrenaline receptor",
+   "Epinephrine receptor",
+   "Norepinephrine receptor"
+  ]
  },
  {
   "entry": "ada1d_human",
@@ -247,7 +426,19 @@
   "family": "Adrenoceptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 64.81
+  "mean_plddt": 64.81,
+  "also": [
+   "Alpha-1D adrenergic receptor",
+   "Alpha-1A adrenergic receptor",
+   "Alpha-1D adrenoreceptor",
+   "Alpha-1D adrenoceptor",
+   "Alpha-adrenergic receptor 1a",
+   "ADRA1A",
+   "Adrenaline receptor",
+   "Noradrenaline receptor",
+   "Epinephrine receptor",
+   "Norepinephrine receptor"
+  ]
  },
  {
   "entry": "ada2a_human",
@@ -257,7 +448,20 @@
   "family": "Adrenoceptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 70.19
+  "mean_plddt": 70.19,
+  "also": [
+   "Alpha-2A adrenergic receptor",
+   "Alpha-2 adrenergic receptor subtype C10",
+   "Alpha-2A adrenoreceptor",
+   "Alpha-2A adrenoceptor",
+   "Alpha-2AAR",
+   "ADRA2R",
+   "ADRAR",
+   "Adrenaline receptor",
+   "Noradrenaline receptor",
+   "Epinephrine receptor",
+   "Norepinephrine receptor"
+  ]
  },
  {
   "entry": "ada2b_human",
@@ -267,7 +471,20 @@
   "family": "Adrenoceptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 71.56
+  "mean_plddt": 71.56,
+  "also": [
+   "Alpha-2B adrenergic receptor",
+   "Alpha-2 adrenergic receptor subtype C2",
+   "Alpha-2B adrenoreceptor",
+   "Alpha-2B adrenoceptor",
+   "Alpha-2BAR",
+   "ADRA2L1",
+   "ADRA2RL1",
+   "Adrenaline receptor",
+   "Noradrenaline receptor",
+   "Epinephrine receptor",
+   "Norepinephrine receptor"
+  ]
  },
  {
   "entry": "ada2c_human",
@@ -277,7 +494,20 @@
   "family": "Adrenoceptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 72.81
+  "mean_plddt": 72.81,
+  "also": [
+   "Alpha-2C adrenergic receptor",
+   "Alpha-2 adrenergic receptor subtype C4",
+   "Alpha-2C adrenoreceptor",
+   "Alpha-2C adrenoceptor",
+   "Alpha-2CAR",
+   "ADRA2L2",
+   "ADRA2RL2",
+   "Adrenaline receptor",
+   "Noradrenaline receptor",
+   "Epinephrine receptor",
+   "Norepinephrine receptor"
+  ]
  },
  {
   "entry": "adrb1_human",
@@ -287,7 +517,18 @@
   "family": "Adrenoceptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 75.31
+  "mean_plddt": 75.31,
+  "also": [
+   "Beta-1 adrenergic receptor",
+   "Beta-1 adrenoreceptor",
+   "Beta-1 adrenoceptor",
+   "ADRB1R",
+   "B1AR",
+   "Adrenaline receptor",
+   "Noradrenaline receptor",
+   "Epinephrine receptor",
+   "Norepinephrine receptor"
+  ]
  },
  {
   "entry": "adrb2_human",
@@ -297,7 +538,18 @@
   "family": "Adrenoceptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 79.12
+  "mean_plddt": 79.12,
+  "also": [
+   "Beta-2 adrenergic receptor",
+   "Beta-2 adrenoreceptor",
+   "Beta-2 adrenoceptor",
+   "ADRB2R",
+   "B2AR",
+   "Adrenaline receptor",
+   "Noradrenaline receptor",
+   "Epinephrine receptor",
+   "Norepinephrine receptor"
+  ]
  },
  {
   "entry": "adrb3_human",
@@ -307,7 +559,18 @@
   "family": "Adrenoceptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 78.94
+  "mean_plddt": 78.94,
+  "also": [
+   "Beta-3 adrenergic receptor",
+   "Beta-3 adrenoreceptor",
+   "Beta-3 adrenoceptor",
+   "ADRB3R",
+   "B3AR",
+   "Adrenaline receptor",
+   "Noradrenaline receptor",
+   "Epinephrine receptor",
+   "Norepinephrine receptor"
+  ]
  },
  {
   "entry": "drd1_human",
@@ -317,7 +580,12 @@
   "family": "Dopamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 72.44
+  "mean_plddt": 72.44,
+  "also": [
+   "Dopamine receptor D1",
+   "D(1A) dopamine receptor",
+   "Dopamine D1 receptor"
+  ]
  },
  {
   "entry": "drd2_human",
@@ -327,7 +595,11 @@
   "family": "Dopamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 72.44
+  "mean_plddt": 72.44,
+  "also": [
+   "Dopamine receptor D2",
+   "Dopamine D2 receptor"
+  ]
  },
  {
   "entry": "drd3_human",
@@ -337,7 +609,11 @@
   "family": "Dopamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 75.38
+  "mean_plddt": 75.38,
+  "also": [
+   "Dopamine receptor D3",
+   "Dopamine D3 receptor"
+  ]
  },
  {
   "entry": "drd4_human",
@@ -347,7 +623,12 @@
   "family": "Dopamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 77.12
+  "mean_plddt": 77.12,
+  "also": [
+   "Dopamine receptor D4",
+   "D(2C) dopamine receptor",
+   "Dopamine D4 receptor"
+  ]
  },
  {
   "entry": "drd5_human",
@@ -357,7 +638,16 @@
   "family": "Dopamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 69.12
+  "mean_plddt": 69.12,
+  "also": [
+   "Dopamine receptor D5",
+   "D(1B) dopamine receptor",
+   "D(5) dopamine receptor",
+   "D1beta dopamine receptor",
+   "Dopamine D5 receptor",
+   "DRD1B",
+   "DRD1L2"
+  ]
  },
  {
   "entry": "hrh1_human",
@@ -367,7 +657,13 @@
   "family": "Histamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 69.94
+  "mean_plddt": 69.94,
+  "also": [
+   "Histamine H1 receptor",
+   "H1-R",
+   "H1R",
+   "HH1R"
+  ]
  },
  {
   "entry": "hrh2_human",
@@ -377,7 +673,13 @@
   "family": "Histamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 82.94
+  "mean_plddt": 82.94,
+  "also": [
+   "Histamine H2 receptor",
+   "H2R",
+   "HH2R",
+   "Gastric receptor I"
+  ]
  },
  {
   "entry": "hrh3_human",
@@ -387,7 +689,14 @@
   "family": "Histamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 75.56
+  "mean_plddt": 75.56,
+  "also": [
+   "Histamine H3 receptor",
+   "H3R",
+   "HH3R",
+   "G protein-coupled receptor 97",
+   "GPCR97"
+  ]
  },
  {
   "entry": "hrh4_human",
@@ -397,7 +706,18 @@
   "family": "Histamine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 76.31
+  "mean_plddt": 76.31,
+  "also": [
+   "Histamine H4 receptor",
+   "H4R",
+   "HH4R",
+   "AXOR35",
+   "G protein-coupled receptor 105",
+   "GPRv53",
+   "Pfi-013",
+   "SP9144",
+   "GPCR105"
+  ]
  },
  {
   "entry": "taar1_human",
@@ -407,7 +727,15 @@
   "family": "Trace amine receptors",
   "ligand_type": "Aminergic receptors",
   "class": "A",
-  "mean_plddt": 90.06
+  "mean_plddt": 90.06,
+  "also": [
+   "Trace amine-associated receptor 1",
+   "TaR-1",
+   "Trace amine receptor 1",
+   "TA1",
+   "TAR1",
+   "TRAR1"
+  ]
  },
  {
   "entry": "cnr1_human",
@@ -417,7 +745,14 @@
   "family": "Cannabinoid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 71.69
+  "mean_plddt": 71.69,
+  "also": [
+   "Cannabinoid receptor 1",
+   "CB-R",
+   "CB1",
+   "CANN6",
+   "CNR"
+  ]
  },
  {
   "entry": "cnr2_human",
@@ -427,7 +762,16 @@
   "family": "Cannabinoid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 84.44
+  "mean_plddt": 84.44,
+  "also": [
+   "Cannabinoid receptor 2",
+   "CB-2",
+   "CB2",
+   "hCB2",
+   "CX5",
+   "CB2A",
+   "CB2B"
+  ]
  },
  {
   "entry": "ffar1_human",
@@ -437,7 +781,12 @@
   "family": "Free fatty acid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 89.75
+  "mean_plddt": 89.75,
+  "also": [
+   "Free fatty acid receptor 1",
+   "G protein-coupled receptor 40",
+   "GPR40"
+  ]
  },
  {
   "entry": "ffar2_human",
@@ -447,7 +796,14 @@
   "family": "Free fatty acid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 88.06
+  "mean_plddt": 88.06,
+  "also": [
+   "Free fatty acid receptor 2",
+   "G protein-coupled receptor 43",
+   "FFA2",
+   "GPCR43",
+   "GPR43"
+  ]
  },
  {
   "entry": "ffar3_human",
@@ -457,7 +813,12 @@
   "family": "Free fatty acid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 86.38
+  "mean_plddt": 86.38,
+  "also": [
+   "Free fatty acid receptor 3",
+   "G protein-coupled receptor 41",
+   "GPR41"
+  ]
  },
  {
   "entry": "ffar4_human",
@@ -467,7 +828,19 @@
   "family": "Free fatty acid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 79.31
+  "mean_plddt": 79.31,
+  "also": [
+   "Free fatty acid receptor 4",
+   "G protein-coupled receptor 120",
+   "G protein-coupled receptor 129",
+   "G protein-coupled receptor GT01",
+   "G protein-coupled receptor PGR4",
+   "Omega-3 fatty acid receptor 1",
+   "GPR120",
+   "GPR129",
+   "O3FAR1",
+   "PGR4"
+  ]
  },
  {
   "entry": "gpr42_human",
@@ -477,7 +850,11 @@
   "family": "Free fatty acid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 87.06
+  "mean_plddt": 87.06,
+  "also": [
+   "G protein-coupled receptor 42",
+   "GPR42P"
+  ]
  },
  {
   "entry": "gp119_human",
@@ -487,7 +864,11 @@
   "family": "GPR18, GPR55 and GPR119",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 86.75
+  "mean_plddt": 86.75,
+  "also": [
+   "Glucose-dependent insulinotropic receptor",
+   "G protein-coupled receptor 119"
+  ]
  },
  {
   "entry": "gpr18_human",
@@ -497,7 +878,13 @@
   "family": "GPR18, GPR55 and GPR119",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 86.31
+  "mean_plddt": 86.31,
+  "also": [
+   "N-arachidonyl glycine receptor",
+   "NAGly receptor",
+   "G protein-coupled receptor 18",
+   "GPCRW"
+  ]
  },
  {
   "entry": "gpr55_human",
@@ -507,7 +894,10 @@
   "family": "GPR18, GPR55 and GPR119",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 87.38
+  "mean_plddt": 87.38,
+  "also": [
+   "G protein-coupled receptor 55"
+  ]
  },
  {
   "entry": "cltr1_human",
@@ -517,7 +907,15 @@
   "family": "Leukotriene receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 85.62
+  "mean_plddt": 85.62,
+  "also": [
+   "Cysteinyl leukotriene receptor 1",
+   "Cysteinyl leukotriene D4 receptor",
+   "LTD4 receptor",
+   "G protein-coupled receptor HG55",
+   "HMTMF81",
+   "CYSLT1"
+  ]
  },
  {
   "entry": "cltr2_human",
@@ -527,7 +925,16 @@
   "family": "Leukotriene receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 84.5
+  "mean_plddt": 84.5,
+  "also": [
+   "Cysteinyl leukotriene receptor 2",
+   "G protein-coupled receptor GPCR21",
+   "hGPCR21",
+   "G protein-coupled receptor HG57",
+   "HPN321",
+   "CYSLT2",
+   "CYSLT2R"
+  ]
  },
  {
   "entry": "lt4r1_human",
@@ -537,7 +944,22 @@
   "family": "Leukotriene receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 81.38
+  "mean_plddt": 81.38,
+  "also": [
+   "Leukotriene B4 receptor 1",
+   "LTB4-R 1",
+   "LTB4-R1",
+   "Chemoattractant receptor-like 1",
+   "G protein-coupled receptor 16",
+   "P2Y purinoceptor 7",
+   "P2Y7",
+   "BLT",
+   "BLT1",
+   "BLTR",
+   "CMKRL1",
+   "GPR16",
+   "P2RY7"
+  ]
  },
  {
   "entry": "lt4r2_human",
@@ -547,7 +969,17 @@
   "family": "Leukotriene receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 81.12
+  "mean_plddt": 81.12,
+  "also": [
+   "Leukotriene B4 receptor 2",
+   "LTB4-R 2",
+   "LTB4-R2",
+   "LTB4 receptor JULF2",
+   "Leukotriene B4 receptor BLT2",
+   "Seven transmembrane receptor BLTR2",
+   "BLT2R",
+   "BLTR2"
+  ]
  },
  {
   "entry": "oxer1_human",
@@ -557,7 +989,16 @@
   "family": "Leukotriene receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 81.69
+  "mean_plddt": 81.69,
+  "also": [
+   "Oxoeicosanoid receptor 1",
+   "5-oxo-ETE G protein-coupled receptor",
+   "G protein-coupled receptor 170",
+   "G protein-coupled receptor R527",
+   "G protein-coupled receptor TG1019",
+   "GPR170",
+   "TG1019"
+  ]
  },
  {
   "entry": "lpar1_human",
@@ -567,7 +1008,15 @@
   "family": "Lysophospholipid (LPA) receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 83.62
+  "mean_plddt": 83.62,
+  "also": [
+   "Lysophosphatidic acid receptor 1",
+   "LPA receptor 1",
+   "LPA-1",
+   "Lysophosphatidic acid receptor Edg-2",
+   "EDG2",
+   "LPA1"
+  ]
  },
  {
   "entry": "lpar2_human",
@@ -577,7 +1026,15 @@
   "family": "Lysophospholipid (LPA) receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 85.56
+  "mean_plddt": 85.56,
+  "also": [
+   "Lysophosphatidic acid receptor 2",
+   "LPA receptor 2",
+   "LPA-2",
+   "Lysophosphatidic acid receptor Edg-4",
+   "EDG4",
+   "LPA2"
+  ]
  },
  {
   "entry": "lpar3_human",
@@ -587,7 +1044,15 @@
   "family": "Lysophospholipid (LPA) receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 81.44
+  "mean_plddt": 81.44,
+  "also": [
+   "Lysophosphatidic acid receptor 3",
+   "LPA receptor 3",
+   "LPA-3",
+   "Lysophosphatidic acid receptor Edg-7",
+   "EDG7",
+   "LPA3"
+  ]
  },
  {
   "entry": "lpar4_human",
@@ -597,7 +1062,20 @@
   "family": "Lysophospholipid (LPA) receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 82.56
+  "mean_plddt": 82.56,
+  "also": [
+   "Lysophosphatidic acid receptor 4",
+   "LPA receptor 4",
+   "LPA-4",
+   "G protein-coupled receptor 23",
+   "P2Y purinoceptor 9",
+   "P2Y9",
+   "P2Y5-like receptor",
+   "Purinergic receptor 9",
+   "GPR23",
+   "LPA4",
+   "P2RY9"
+  ]
  },
  {
   "entry": "lpar5_human",
@@ -607,7 +1085,16 @@
   "family": "Lysophospholipid (LPA) receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 84.0
+  "mean_plddt": 84.0,
+  "also": [
+   "Lysophosphatidic acid receptor 5",
+   "LPA receptor 5",
+   "LPA-5",
+   "G protein-coupled receptor 92",
+   "G protein-coupled receptor 93",
+   "GPR92",
+   "GPR93"
+  ]
  },
  {
   "entry": "lpar6_human",
@@ -617,7 +1104,18 @@
   "family": "Lysophospholipid (LPA) receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 84.44
+  "mean_plddt": 84.44,
+  "also": [
+   "Lysophosphatidic acid receptor 6",
+   "LPA receptor 6",
+   "LPA-6",
+   "Oleoyl-L-alpha-lysophosphatidic acid receptor",
+   "P2Y purinoceptor 5",
+   "P2Y5",
+   "Purinergic receptor 5",
+   "RB intron encoded G protein-coupled receptor",
+   "P2RY5"
+  ]
  },
  {
   "entry": "s1pr1_human",
@@ -627,7 +1125,18 @@
   "family": "Lysophospholipid (S1P) receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 81.0
+  "mean_plddt": 81.0,
+  "also": [
+   "Sphingosine 1-phosphate receptor 1",
+   "S1P receptor 1",
+   "S1P1",
+   "Endothelial differentiation G protein-coupled receptor 1",
+   "Sphingosine 1-phosphate receptor Edg-1",
+   "S1P receptor Edg-1",
+   "CD363",
+   "CHEDG1",
+   "EDG1"
+  ]
  },
  {
   "entry": "s1pr2_human",
@@ -637,7 +1146,16 @@
   "family": "Lysophospholipid (S1P) receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 82.56
+  "mean_plddt": 82.56,
+  "also": [
+   "Sphingosine 1-phosphate receptor 2",
+   "S1P receptor 2",
+   "S1P2",
+   "Endothelial differentiation G protein-coupled receptor 5",
+   "Sphingosine 1-phosphate receptor Edg-5",
+   "S1P receptor Edg-5",
+   "EDG5"
+  ]
  },
  {
   "entry": "s1pr3_human",
@@ -647,7 +1165,18 @@
   "family": "Lysophospholipid (S1P) receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 79.31
+  "mean_plddt": 79.31,
+  "also": [
+   "Sphingosine 1-phosphate receptor 3",
+   "S1P receptor 3",
+   "S1P3",
+   "Endothelial differentiation G protein-coupled receptor 3",
+   "Sphingosine 1-phosphate receptor Edg-3",
+   "S1P receptor Edg-3",
+   "C9orf108",
+   "C9orf47",
+   "EDG3"
+  ]
  },
  {
   "entry": "s1pr4_human",
@@ -657,7 +1186,16 @@
   "family": "Lysophospholipid (S1P) receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 78.38
+  "mean_plddt": 78.38,
+  "also": [
+   "Sphingosine 1-phosphate receptor 4",
+   "S1P receptor 4",
+   "S1P4",
+   "Endothelial differentiation G protein-coupled receptor 6",
+   "Sphingosine 1-phosphate receptor Edg-6",
+   "S1P receptor Edg-6",
+   "EDG6"
+  ]
  },
  {
   "entry": "s1pr5_human",
@@ -667,7 +1205,16 @@
   "family": "Lysophospholipid (S1P) receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 77.75
+  "mean_plddt": 77.75,
+  "also": [
+   "Sphingosine 1-phosphate receptor 5",
+   "S1P receptor 5",
+   "S1P5",
+   "Endothelial differentiation G protein-coupled receptor 8",
+   "Sphingosine 1-phosphate receptor Edg-8",
+   "S1P receptor Edg-8",
+   "EDG8"
+  ]
  },
  {
   "entry": "ptafr_human",
@@ -677,7 +1224,13 @@
   "family": "Platelet-activating factor receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 86.5
+  "mean_plddt": 86.5,
+  "also": [
+   "Platelet-activating factor receptor",
+   "PAF-R",
+   "PAFr",
+   "PAFR"
+  ]
  },
  {
   "entry": "pd2r_human",
@@ -687,7 +1240,13 @@
   "family": "Prostanoid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 79.38
+  "mean_plddt": 79.38,
+  "also": [
+   "Prostaglandin D2 receptor",
+   "PGD receptor",
+   "PGD2 receptor",
+   "Prostanoid DP receptor"
+  ]
  },
  {
   "entry": "pd2r2_human",
@@ -697,7 +1256,16 @@
   "family": "Prostanoid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 81.0
+  "mean_plddt": 81.0,
+  "also": [
+   "Prostaglandin D2 receptor 2",
+   "Chemoattractant receptor-homologous molecule expressed on Th2 cells",
+   "G protein-coupled receptor 44",
+   "CD294",
+   "CRTH2",
+   "DL1R",
+   "GPR44"
+  ]
  },
  {
   "entry": "pe2r1_human",
@@ -707,7 +1275,13 @@
   "family": "Prostanoid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 74.81
+  "mean_plddt": 74.81,
+  "also": [
+   "Prostaglandin E2 receptor EP1 subtype",
+   "PGE receptor EP1 subtype",
+   "PGE2 receptor EP1 subtype",
+   "Prostanoid EP1 receptor"
+  ]
  },
  {
   "entry": "pe2r2_human",
@@ -717,7 +1291,13 @@
   "family": "Prostanoid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 77.56
+  "mean_plddt": 77.56,
+  "also": [
+   "Prostaglandin E2 receptor EP2 subtype",
+   "PGE receptor EP2 subtype",
+   "PGE2 receptor EP2 subtype",
+   "Prostanoid EP2 receptor"
+  ]
  },
  {
   "entry": "pe2r3_human",
@@ -727,7 +1307,14 @@
   "family": "Prostanoid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 76.06
+  "mean_plddt": 76.06,
+  "also": [
+   "Prostaglandin E2 receptor EP3 subtype",
+   "PGE receptor EP3 subtype",
+   "PGE2 receptor EP3 subtype",
+   "PGE2-R",
+   "Prostanoid EP3 receptor"
+  ]
  },
  {
   "entry": "pe2r4_human",
@@ -737,7 +1324,14 @@
   "family": "Prostanoid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 70.88
+  "mean_plddt": 70.88,
+  "also": [
+   "Prostaglandin E2 receptor EP4 subtype",
+   "PGE receptor EP4 subtype",
+   "PGE2 receptor EP4 subtype",
+   "Prostanoid EP4 receptor",
+   "PTGER2"
+  ]
  },
  {
   "entry": "pf2r_human",
@@ -747,7 +1341,13 @@
   "family": "Prostanoid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 80.56
+  "mean_plddt": 80.56,
+  "also": [
+   "Prostaglandin F2-alpha receptor",
+   "PGF receptor",
+   "PGF2-alpha receptor",
+   "Prostanoid FP receptor"
+  ]
  },
  {
   "entry": "pi2r_human",
@@ -757,7 +1357,15 @@
   "family": "Prostanoid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 76.19
+  "mean_plddt": 76.19,
+  "also": [
+   "Prostacyclin receptor",
+   "Prostaglandin I2 receptor",
+   "PGI receptor",
+   "PGI2 receptor",
+   "Prostanoid IP receptor",
+   "PRIPR"
+  ]
  },
  {
   "entry": "ta2r_human",
@@ -767,7 +1375,12 @@
   "family": "Prostanoid receptors",
   "ligand_type": "Lipid receptors",
   "class": "A",
-  "mean_plddt": 86.25
+  "mean_plddt": 86.25,
+  "also": [
+   "Thromboxane A2 receptor",
+   "TXA2-R",
+   "Prostanoid TP receptor"
+  ]
  },
  {
   "entry": "mtr1a_human",
@@ -777,7 +1390,12 @@
   "family": "Melatonin",
   "ligand_type": "Melatonin receptors",
   "class": "A",
-  "mean_plddt": 85.75
+  "mean_plddt": 85.75,
+  "also": [
+   "Melatonin receptor type 1A",
+   "Mel-1A-R",
+   "Mel1a receptor"
+  ]
  },
  {
   "entry": "mtr1b_human",
@@ -787,7 +1405,12 @@
   "family": "Melatonin",
   "ligand_type": "Melatonin receptors",
   "class": "A",
-  "mean_plddt": 84.0
+  "mean_plddt": 84.0,
+  "also": [
+   "Melatonin receptor type 1B",
+   "Mel-1B-R",
+   "Mel1b receptor"
+  ]
  },
  {
   "entry": "aa1r_human",
@@ -797,7 +1420,10 @@
   "family": "Adenosine receptors",
   "ligand_type": "Nucleotide receptors",
   "class": "A",
-  "mean_plddt": 92.44
+  "mean_plddt": 92.44,
+  "also": [
+   "Adenosine receptor A1"
+  ]
  },
  {
   "entry": "aa2ar_human",
@@ -807,7 +1433,11 @@
   "family": "Adenosine receptors",
   "ligand_type": "Nucleotide receptors",
   "class": "A",
-  "mean_plddt": 80.38
+  "mean_plddt": 80.38,
+  "also": [
+   "Adenosine receptor A2a",
+   "ADORA2"
+  ]
  },
  {
   "entry": "aa2br_human",
@@ -817,7 +1447,10 @@
   "family": "Adenosine receptors",
   "ligand_type": "Nucleotide receptors",
   "class": "A",
-  "mean_plddt": 88.12
+  "mean_plddt": 88.12,
+  "also": [
+   "Adenosine receptor A2b"
+  ]
  },
  {
   "entry": "aa3r_human",
@@ -827,7 +1460,10 @@
   "family": "Adenosine receptors",
   "ligand_type": "Nucleotide receptors",
   "class": "A",
-  "mean_plddt": 91.31
+  "mean_plddt": 91.31,
+  "also": [
+   "Adenosine receptor A3"
+  ]
  },
  {
   "entry": "p2ry1_human",
@@ -837,7 +1473,13 @@
   "family": "P2Y receptors",
   "ligand_type": "Nucleotide receptors",
   "class": "A",
-  "mean_plddt": 85.31
+  "mean_plddt": 85.31,
+  "also": [
+   "P2Y purinoceptor 1",
+   "P2Y1",
+   "ADP receptor",
+   "Purinergic receptor"
+  ]
  },
  {
   "entry": "p2y11_human",
@@ -847,7 +1489,11 @@
   "family": "P2Y receptors",
   "ligand_type": "Nucleotide receptors",
   "class": "A",
-  "mean_plddt": 80.69
+  "mean_plddt": 80.69,
+  "also": [
+   "P2Y purinoceptor 11",
+   "P2Y11"
+  ]
  },
  {
   "entry": "p2y12_human",
@@ -857,7 +1503,20 @@
   "family": "P2Y receptors",
   "ligand_type": "Nucleotide receptors",
   "class": "A",
-  "mean_plddt": 84.44
+  "mean_plddt": 84.44,
+  "also": [
+   "P2Y purinoceptor 12",
+   "P2Y12",
+   "ADP-glucose receptor",
+   "ADPG-R",
+   "P2T(AC)",
+   "P2Y(AC)",
+   "P2Y(cyc)",
+   "P2Y12 platelet ADP receptor",
+   "P2Y(ADP)",
+   "SP1999",
+   "HORK3"
+  ]
  },
  {
   "entry": "p2y13_human",
@@ -867,7 +1526,15 @@
   "family": "P2Y receptors",
   "ligand_type": "Nucleotide receptors",
   "class": "A",
-  "mean_plddt": 83.06
+  "mean_plddt": 83.06,
+  "also": [
+   "P2Y purinoceptor 13",
+   "P2Y13",
+   "G protein-coupled receptor 86",
+   "G protein-coupled receptor 94",
+   "GPR86",
+   "GPR94"
+  ]
  },
  {
   "entry": "p2y14_human",
@@ -877,7 +1544,15 @@
   "family": "P2Y receptors",
   "ligand_type": "Nucleotide receptors",
   "class": "A",
-  "mean_plddt": 87.12
+  "mean_plddt": 87.12,
+  "also": [
+   "P2Y purinoceptor 14",
+   "P2Y14",
+   "G protein-coupled receptor 105",
+   "UDP-glucose receptor",
+   "GPR105",
+   "KIAA0001"
+  ]
  },
  {
   "entry": "p2ry2_human",
@@ -887,7 +1562,17 @@
   "family": "P2Y receptors",
   "ligand_type": "Nucleotide receptors",
   "class": "A",
-  "mean_plddt": 78.88
+  "mean_plddt": 78.88,
+  "also": [
+   "P2Y purinoceptor 2",
+   "P2Y2",
+   "ATP receptor",
+   "P2U purinoceptor 1",
+   "P2U1",
+   "P2U receptor 1",
+   "Purinergic receptor",
+   "P2RU1"
+  ]
  },
  {
   "entry": "p2ry4_human",
@@ -897,7 +1582,15 @@
   "family": "P2Y receptors",
   "ligand_type": "Nucleotide receptors",
   "class": "A",
-  "mean_plddt": 82.56
+  "mean_plddt": 82.56,
+  "also": [
+   "P2Y purinoceptor 4",
+   "P2Y4",
+   "P2P",
+   "Uridine nucleotide receptor",
+   "UNR",
+   "NRU"
+  ]
  },
  {
   "entry": "p2ry6_human",
@@ -907,7 +1600,11 @@
   "family": "P2Y receptors",
   "ligand_type": "Nucleotide receptors",
   "class": "A",
-  "mean_plddt": 85.94
+  "mean_plddt": 85.94,
+  "also": [
+   "P2Y purinoceptor 6",
+   "P2Y6"
+  ]
  },
  {
   "entry": "gp101_human",
@@ -917,7 +1614,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 68.75
+  "mean_plddt": 68.75,
+  "also": [
+   "Probable G protein-coupled receptor 101"
+  ]
  },
  {
   "entry": "gpr12_human",
@@ -927,7 +1627,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 84.25
+  "mean_plddt": 84.25,
+  "also": [
+   "G protein-coupled receptor 12"
+  ]
  },
  {
   "entry": "gp135_human",
@@ -937,7 +1640,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 67.38
+  "mean_plddt": 67.38,
+  "also": [
+   "G protein-coupled receptor 135"
+  ]
  },
  {
   "entry": "gp139_human",
@@ -947,7 +1653,14 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 77.75
+  "mean_plddt": 77.75,
+  "also": [
+   "Probable G protein-coupled receptor 139",
+   "G protein-coupled receptor PGR3",
+   "G(q)-coupled orphan receptor GPRg1",
+   "GPRG1",
+   "PGR3"
+  ]
  },
  {
   "entry": "gp141_human",
@@ -957,7 +1670,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 81.62
+  "mean_plddt": 81.62,
+  "also": [
+   "Probable G protein-coupled receptor 141",
+   "G protein-coupled receptor PGR13",
+   "PGR13"
+  ]
  },
  {
   "entry": "gp142_human",
@@ -967,7 +1685,13 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 63.66
+  "mean_plddt": 63.66,
+  "also": [
+   "G protein-coupled receptor 142",
+   "G protein-coupled receptor PGR2",
+   "GPRG1B",
+   "PGR2"
+  ]
  },
  {
   "entry": "gp146_human",
@@ -977,7 +1701,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 78.06
+  "mean_plddt": 78.06,
+  "also": [
+   "G protein-coupled receptor 146",
+   "G protein-coupled receptor PGR8",
+   "PGR8"
+  ]
  },
  {
   "entry": "gp148_human",
@@ -987,7 +1716,14 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 72.75
+  "mean_plddt": 72.75,
+  "also": [
+   "Probable G protein-coupled receptor 148",
+   "Brain and testis restricted GPCR",
+   "G protein-coupled receptor PGR6",
+   "BTR",
+   "PGR6"
+  ]
  },
  {
   "entry": "gp149_human",
@@ -997,7 +1733,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 53.97
+  "mean_plddt": 53.97,
+  "also": [
+   "Probable G protein-coupled receptor 149",
+   "G protein-coupled receptor PGR10",
+   "PGR10"
+  ]
  },
  {
   "entry": "gpr15_human",
@@ -1007,7 +1748,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 81.88
+  "mean_plddt": 81.88,
+  "also": [
+   "G protein-coupled receptor 15",
+   "Brother of Bonzo",
+   "BoB"
+  ]
  },
  {
   "entry": "gp150_human",
@@ -1017,7 +1763,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 70.81
+  "mean_plddt": 70.81,
+  "also": [
+   "Probable G protein-coupled receptor 150"
+  ]
  },
  {
   "entry": "gp151_human",
@@ -1027,7 +1776,18 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 78.06
+  "mean_plddt": 78.06,
+  "also": [
+   "G protein-coupled receptor 151",
+   "G protein-coupled receptor PGR7",
+   "GPCR-2037",
+   "Galanin receptor 4",
+   "Galanin-receptor-like protein",
+   "GalRL",
+   "GALR4",
+   "GALRL",
+   "PGR7"
+  ]
  },
  {
   "entry": "gp152_human",
@@ -1037,7 +1797,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 70.81
+  "mean_plddt": 70.81,
+  "also": [
+   "Probable G protein-coupled receptor 152",
+   "G protein-coupled receptor PGR5",
+   "PGR5"
+  ]
  },
  {
   "entry": "gp153_human",
@@ -1047,7 +1812,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 65.12
+  "mean_plddt": 65.12,
+  "also": [
+   "Probable G protein-coupled receptor 153",
+   "G protein-coupled receptor PGR1",
+   "PGR1"
+  ]
  },
  {
   "entry": "gp160_human",
@@ -1057,7 +1827,13 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 76.5
+  "mean_plddt": 76.5,
+  "also": [
+   "Probable G protein-coupled receptor 160",
+   "G protein-coupled receptor GPCR1",
+   "hGPCR1",
+   "GPCR150"
+  ]
  },
  {
   "entry": "gp161_human",
@@ -1067,7 +1843,11 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 68.62
+  "mean_plddt": 68.62,
+  "also": [
+   "G protein-coupled receptor 161",
+   "G protein-coupled receptor RE2"
+  ]
  },
  {
   "entry": "gp162_human",
@@ -1077,7 +1857,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 63.97
+  "mean_plddt": 63.97,
+  "also": [
+   "Probable G protein-coupled receptor 162",
+   "Gene-rich cluster gene A protein",
+   "GRCA"
+  ]
  },
  {
   "entry": "gpr17_human",
@@ -1087,7 +1872,14 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 80.31
+  "mean_plddt": 80.31,
+  "also": [
+   "Uracil nucleotide/cysteinyl leukotriene receptor",
+   "UDP/CysLT receptor",
+   "G protein-coupled receptor 17",
+   "P2Y-like receptor",
+   "R12"
+  ]
  },
  {
   "entry": "gp171_human",
@@ -1097,7 +1889,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 87.69
+  "mean_plddt": 87.69,
+  "also": [
+   "G protein-coupled receptor 171",
+   "G protein-coupled receptor H963",
+   "H963"
+  ]
  },
  {
   "entry": "gp173_human",
@@ -1107,7 +1904,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 81.25
+  "mean_plddt": 81.25,
+  "also": [
+   "Probable G protein-coupled receptor 173",
+   "Super conserved receptor expressed in brain 3",
+   "SREB3"
+  ]
  },
  {
   "entry": "gp174_human",
@@ -1117,7 +1919,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 84.12
+  "mean_plddt": 84.12,
+  "also": [
+   "Probable G protein-coupled receptor 174"
+  ]
  },
  {
   "entry": "gp176_human",
@@ -1127,7 +1932,11 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 66.44
+  "mean_plddt": 66.44,
+  "also": [
+   "G protein-coupled receptor 176",
+   "HB-954"
+  ]
  },
  {
   "entry": "gp182_human",
@@ -1137,7 +1946,13 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 78.56
+  "mean_plddt": 78.56,
+  "also": [
+   "Atypical chemokine receptor 5",
+   "G protein-coupled receptor 182",
+   "ACKR5",
+   "ADMR"
+  ]
  },
  {
   "entry": "gp183_human",
@@ -1147,7 +1962,14 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 86.56
+  "mean_plddt": 86.56,
+  "also": [
+   "G protein-coupled receptor 183",
+   "Epstein-Barr virus-induced G protein-coupled receptor 2",
+   "EBI2",
+   "EBV-induced G protein-coupled receptor 2",
+   "hEBI2"
+  ]
  },
  {
   "entry": "gpr19_human",
@@ -1157,7 +1979,11 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 74.44
+  "mean_plddt": 74.44,
+  "also": [
+   "Probable G protein-coupled receptor 19",
+   "GPR-NGA"
+  ]
  },
  {
   "entry": "gpr20_human",
@@ -1167,7 +1993,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 78.88
+  "mean_plddt": 78.88,
+  "also": [
+   "G protein-coupled receptor 20"
+  ]
  },
  {
   "entry": "gpr21_human",
@@ -1177,7 +2006,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 83.12
+  "mean_plddt": 83.12,
+  "also": [
+   "Probable G protein-coupled receptor 21"
+  ]
  },
  {
   "entry": "gpr22_human",
@@ -1187,7 +2019,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 72.38
+  "mean_plddt": 72.38,
+  "also": [
+   "G protein-coupled receptor 22"
+  ]
  },
  {
   "entry": "gpr25_human",
@@ -1197,7 +2032,11 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 82.44
+  "mean_plddt": 82.44,
+  "also": [
+   "C-X-C chemokine receptor GPR25",
+   "G protein-coupled receptor 25"
+  ]
  },
  {
   "entry": "gpr26_human",
@@ -1207,7 +2046,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 91.0
+  "mean_plddt": 91.0,
+  "also": [
+   "G protein-coupled receptor 26"
+  ]
  },
  {
   "entry": "gpr27_human",
@@ -1217,7 +2059,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 78.69
+  "mean_plddt": 78.69,
+  "also": [
+   "Probable G protein-coupled receptor 27",
+   "Super conserved receptor expressed in brain 1",
+   "SREB1"
+  ]
  },
  {
   "entry": "gpr3_human",
@@ -1227,7 +2074,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 81.81
+  "mean_plddt": 81.81,
+  "also": [
+   "G protein-coupled receptor 3",
+   "ACCA orphan receptor",
+   "ACCA"
+  ]
  },
  {
   "entry": "gpr31_human",
@@ -1237,7 +2089,14 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 83.19
+  "mean_plddt": 83.19,
+  "also": [
+   "12-(S)-hydroxy-5,8,10,14-eicosatetraenoic acid receptor",
+   "12-(S)-HETE receptor",
+   "12-HETER",
+   "G protein-coupled receptor 31",
+   "GPR31/12-HETER"
+  ]
  },
  {
   "entry": "gpr32_human",
@@ -1247,7 +2106,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 80.75
+  "mean_plddt": 80.75,
+  "also": [
+   "Probable G protein-coupled receptor 32"
+  ]
  },
  {
   "entry": "gpr33_human",
@@ -1257,7 +2119,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 87.56
+  "mean_plddt": 87.56,
+  "also": [
+   "Probable G protein-coupled receptor 33"
+  ]
  },
  {
   "entry": "gpr34_human",
@@ -1267,7 +2132,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 77.5
+  "mean_plddt": 77.5,
+  "also": [
+   "Probable G protein-coupled receptor 34"
+  ]
  },
  {
   "entry": "gpr35_human",
@@ -1277,7 +2145,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 84.38
+  "mean_plddt": 84.38,
+  "also": [
+   "G protein-coupled receptor 35",
+   "Kynurenic acid receptor",
+   "KYNA receptor"
+  ]
  },
  {
   "entry": "gpr37_human",
@@ -1287,7 +2160,15 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 61.88
+  "mean_plddt": 61.88,
+  "also": [
+   "Prosaposin receptor GPR37",
+   "Endothelin B receptor-like protein 1",
+   "ETBR-LP-1",
+   "G protein-coupled receptor 37",
+   "Parkin-associated endothelin receptor-like receptor",
+   "PAELR"
+  ]
  },
  {
   "entry": "g37l1_human",
@@ -1297,7 +2178,13 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 67.75
+  "mean_plddt": 67.75,
+  "also": [
+   "G protein-coupled receptor 37-like 1",
+   "Endothelin B receptor-like protein 2",
+   "ETBR-LP-2",
+   "ETBRLP2"
+  ]
  },
  {
   "entry": "gpr39_human",
@@ -1307,7 +2194,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 76.06
+  "mean_plddt": 76.06,
+  "also": [
+   "G protein-coupled receptor 39"
+  ]
  },
  {
   "entry": "gpr45_human",
@@ -1317,7 +2207,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 83.31
+  "mean_plddt": 83.31,
+  "also": [
+   "Probable G protein-coupled receptor 45"
+  ]
  },
  {
   "entry": "mtr1l_human",
@@ -1327,7 +2220,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 66.25
+  "mean_plddt": 66.25,
+  "also": [
+   "Melatonin-related receptor",
+   "G protein-coupled receptor 50",
+   "H9"
+  ]
  },
  {
   "entry": "gpr52_human",
@@ -1337,7 +2235,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 81.75
+  "mean_plddt": 81.75,
+  "also": [
+   "G protein-coupled receptor 52"
+  ]
  },
  {
   "entry": "gpr6_human",
@@ -1347,7 +2248,11 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 77.56
+  "mean_plddt": 77.56,
+  "also": [
+   "G protein-coupled receptor 6",
+   "Sphingosine 1-phosphate receptor GPR6"
+  ]
  },
  {
   "entry": "gpr61_human",
@@ -1357,7 +2262,13 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 69.25
+  "mean_plddt": 69.25,
+  "also": [
+   "G protein-coupled receptor 61",
+   "Biogenic amine receptor-like G protein-coupled receptor",
+   "BALGR",
+   "GPCR3"
+  ]
  },
  {
   "entry": "gpr62_human",
@@ -1367,7 +2278,13 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 76.56
+  "mean_plddt": 76.56,
+  "also": [
+   "G protein-coupled receptor 62",
+   "G protein-coupled receptor GPCR8",
+   "hGPCR8",
+   "G protein-coupled receptor KPG_005"
+  ]
  },
  {
   "entry": "gpr63_human",
@@ -1377,7 +2294,13 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 75.0
+  "mean_plddt": 75.0,
+  "also": [
+   "Probable G protein-coupled receptor 63",
+   "PSP24-2",
+   "PSP24-beta",
+   "PSP24B"
+  ]
  },
  {
   "entry": "gpr75_human",
@@ -1387,7 +2310,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 63.94
+  "mean_plddt": 63.94,
+  "also": [
+   "Probable G protein-coupled receptor 75"
+  ]
  },
  {
   "entry": "gpr78_human",
@@ -1397,7 +2323,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 84.62
+  "mean_plddt": 84.62,
+  "also": [
+   "G protein-coupled receptor 78"
+  ]
  },
  {
   "entry": "gpr82_human",
@@ -1407,7 +2336,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 84.19
+  "mean_plddt": 84.19,
+  "also": [
+   "Probable G protein-coupled receptor 82"
+  ]
  },
  {
   "entry": "gpr83_human",
@@ -1417,7 +2349,14 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 76.0
+  "mean_plddt": 76.0,
+  "also": [
+   "G protein-coupled receptor 83",
+   "G protein-coupled receptor 72",
+   "GPR72",
+   "JP05",
+   "KIAA1540"
+  ]
  },
  {
   "entry": "gpr84_human",
@@ -1427,7 +2366,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 80.69
+  "mean_plddt": 80.69,
+  "also": [
+   "G protein-coupled receptor 84",
+   "Inflammation-related G protein-coupled receptor EX33",
+   "EX33"
+  ]
  },
  {
   "entry": "gpr85_human",
@@ -1437,7 +2381,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 82.62
+  "mean_plddt": 82.62,
+  "also": [
+   "Probable G protein-coupled receptor 85",
+   "Super conserved receptor expressed in brain 2",
+   "SREB2"
+  ]
  },
  {
   "entry": "gpr87_human",
@@ -1447,7 +2396,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 81.88
+  "mean_plddt": 81.88,
+  "also": [
+   "G protein-coupled receptor 87",
+   "G protein-coupled receptor 95",
+   "GPR95"
+  ]
  },
  {
   "entry": "gpr88_human",
@@ -1457,7 +2411,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 75.81
+  "mean_plddt": 75.81,
+  "also": [
+   "G protein-coupled receptor 88",
+   "Striatum-specific G protein-coupled receptor",
+   "STRG"
+  ]
  },
  {
   "entry": "lgr4_human",
@@ -1467,7 +2426,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 78.81
+  "mean_plddt": 78.81,
+  "also": [
+   "Leucine-rich repeat-containing G protein-coupled receptor 4",
+   "G protein-coupled receptor 48",
+   "GPR48"
+  ]
  },
  {
   "entry": "lgr5_human",
@@ -1477,7 +2441,15 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 80.25
+  "mean_plddt": 80.25,
+  "also": [
+   "Leucine-rich repeat-containing G protein-coupled receptor 5",
+   "G protein-coupled receptor 49",
+   "G protein-coupled receptor 67",
+   "G protein-coupled receptor HG38",
+   "GPR49",
+   "GPR67"
+  ]
  },
  {
   "entry": "lgr6_human",
@@ -1487,7 +2459,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 77.38
+  "mean_plddt": 77.38,
+  "also": [
+   "Leucine-rich repeat-containing G protein-coupled receptor 6"
+  ]
  },
  {
   "entry": "mas_human",
@@ -1497,7 +2472,11 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 83.5
+  "mean_plddt": 83.5,
+  "also": [
+   "Proto-oncogene Mas",
+   "MAS"
+  ]
  },
  {
   "entry": "mas1l_human",
@@ -1507,7 +2486,13 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 66.88
+  "mean_plddt": 66.88,
+  "also": [
+   "Mas-related G protein-coupled receptor MRG",
+   "MAS-R",
+   "MAS1-like",
+   "MRG"
+  ]
  },
  {
   "entry": "mrgrd_human",
@@ -1517,7 +2502,13 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 85.44
+  "mean_plddt": 85.44,
+  "also": [
+   "Mas-related G protein-coupled receptor member D",
+   "Beta-alanine receptor",
+   "G protein-coupled receptor TGR7",
+   "MRGD"
+  ]
  },
  {
   "entry": "mrgre_human",
@@ -1527,7 +2518,13 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 85.25
+  "mean_plddt": 85.25,
+  "also": [
+   "Mas-related G protein-coupled receptor member E",
+   "G protein-coupled receptor 167",
+   "GPR167",
+   "MRGE"
+  ]
  },
  {
   "entry": "mrgrf_human",
@@ -1537,7 +2534,16 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 79.94
+  "mean_plddt": 79.94,
+  "also": [
+   "Mas-related G protein-coupled receptor member F",
+   "Mas-related gene F protein",
+   "G protein-coupled receptor 140",
+   "G protein-coupled receptor 168",
+   "GPR140",
+   "GPR168",
+   "MRGF"
+  ]
  },
  {
   "entry": "mrgrg_human",
@@ -1547,7 +2553,13 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 86.06
+  "mean_plddt": 86.06,
+  "also": [
+   "Mas-related G protein-coupled receptor member G",
+   "G protein-coupled receptor 169",
+   "GPR169",
+   "MRGG"
+  ]
  },
  {
   "entry": "mrgx1_human",
@@ -1557,7 +2569,14 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 82.81
+  "mean_plddt": 82.81,
+  "also": [
+   "Mas-related G protein-coupled receptor member X1",
+   "Sensory neuron-specific G protein-coupled receptor 3/4",
+   "MRGX1",
+   "SNSR3",
+   "SNSR4"
+  ]
  },
  {
   "entry": "mrgx2_human",
@@ -1567,7 +2586,11 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 81.69
+  "mean_plddt": 81.69,
+  "also": [
+   "Mas-related G protein-coupled receptor member X2",
+   "MRGX2"
+  ]
  },
  {
   "entry": "mrgx3_human",
@@ -1577,7 +2600,14 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 82.0
+  "mean_plddt": 82.0,
+  "also": [
+   "Mas-related G protein-coupled receptor member X3",
+   "Sensory neuron-specific G protein-coupled receptor 1/2",
+   "MRGX3",
+   "SNSR1",
+   "SNSR2"
+  ]
  },
  {
   "entry": "mrgx4_human",
@@ -1587,7 +2617,14 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 81.44
+  "mean_plddt": 81.44,
+  "also": [
+   "Mas-related G protein-coupled receptor member X4",
+   "Sensory neuron-specific G protein-coupled receptor 5/6",
+   "MRGX4",
+   "SNSR5",
+   "SNSR6"
+  ]
  },
  {
   "entry": "p2y10_human",
@@ -1597,7 +2634,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 83.81
+  "mean_plddt": 83.81,
+  "also": [
+   "Putative P2Y purinoceptor 10",
+   "P2Y10",
+   "P2Y-like receptor"
+  ]
  },
  {
   "entry": "p2ry8_human",
@@ -1607,7 +2649,12 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 84.25
+  "mean_plddt": 84.25,
+  "also": [
+   "S-geranylgeranyl-glutathione receptor P2RY8",
+   "P2Y purinoceptor 8",
+   "P2Y8"
+  ]
  },
  {
   "entry": "taar2_human",
@@ -1617,7 +2664,14 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 88.12
+  "mean_plddt": 88.12,
+  "also": [
+   "Trace amine-associated receptor 2",
+   "TaR-2",
+   "Trace amine receptor 2",
+   "G protein-coupled receptor 58",
+   "GPR58"
+  ]
  },
  {
   "entry": "taar3_human",
@@ -1627,7 +2681,15 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 82.88
+  "mean_plddt": 82.88,
+  "also": [
+   "Putative trace amine-associated receptor 3",
+   "TaR-3",
+   "Trace amine receptor 3",
+   "hTaar3",
+   "G protein-coupled receptor 57",
+   "GPR57"
+  ]
  },
  {
   "entry": "taar5_human",
@@ -1637,7 +2699,15 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 85.19
+  "mean_plddt": 85.19,
+  "also": [
+   "Trace amine-associated receptor 5",
+   "TaR-5",
+   "Trace amine receptor 5",
+   "hTaar5",
+   "Putative neurotransmitter receptor",
+   "PNR"
+  ]
  },
  {
   "entry": "taar6_human",
@@ -1647,7 +2717,17 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 90.69
+  "mean_plddt": 90.69,
+  "also": [
+   "Trace amine-associated receptor 6",
+   "TaR-6",
+   "Trace amine receptor 6",
+   "Trace amine receptor 4",
+   "TaR-4",
+   "TA4",
+   "TAR4",
+   "TRAR4"
+  ]
  },
  {
   "entry": "taar8_human",
@@ -1657,7 +2737,19 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 91.19
+  "mean_plddt": 91.19,
+  "also": [
+   "Trace amine-associated receptor 8",
+   "TaR-8",
+   "Trace amine receptor 8",
+   "G protein-coupled receptor 102",
+   "Trace amine receptor 5",
+   "TaR-5",
+   "GPR102",
+   "TA5",
+   "TAR5",
+   "TRAR5"
+  ]
  },
  {
   "entry": "taar9_human",
@@ -1667,7 +2759,17 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "A",
-  "mean_plddt": 90.38
+  "mean_plddt": 90.38,
+  "also": [
+   "Trace amine-associated receptor 9",
+   "TaR-9",
+   "Trace amine receptor 9",
+   "Trace amine receptor 3",
+   "TaR-3",
+   "TA3",
+   "TAR3",
+   "TRAR3"
+  ]
  },
  {
   "entry": "agtr1_human",
@@ -1677,7 +2779,17 @@
   "family": "Angiotensin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 82.31
+  "mean_plddt": 82.31,
+  "also": [
+   "Type-1 angiotensin II receptor",
+   "AT1AR",
+   "AT1BR",
+   "Angiotensin II type-1 receptor",
+   "AGTR1A",
+   "AGTR1B",
+   "AT2R1",
+   "AT2R1B"
+  ]
  },
  {
   "entry": "agtr2_human",
@@ -1687,7 +2799,11 @@
   "family": "Angiotensin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 82.0
+  "mean_plddt": 82.0,
+  "also": [
+   "Type-2 angiotensin II receptor",
+   "Angiotensin II type-2 receptor"
+  ]
  },
  {
   "entry": "apj_human",
@@ -1697,7 +2813,14 @@
   "family": "Apelin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 81.69
+  "mean_plddt": 81.69,
+  "also": [
+   "Angiotensin receptor-like 1",
+   "G protein-coupled receptor APJ",
+   "G protein-coupled receptor HG11",
+   "AGTRL1",
+   "APJ"
+  ]
  },
  {
   "entry": "brs3_human",
@@ -1707,7 +2830,11 @@
   "family": "Bombesin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 78.94
+  "mean_plddt": 78.94,
+  "also": [
+   "Bombesin receptor subtype-3",
+   "BRS-3"
+  ]
  },
  {
   "entry": "grpr_human",
@@ -1717,7 +2844,12 @@
   "family": "Bombesin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 78.5
+  "mean_plddt": 78.5,
+  "also": [
+   "Gastrin-releasing peptide receptor",
+   "GRP-R",
+   "GRP-preferring bombesin receptor"
+  ]
  },
  {
   "entry": "nmbr_human",
@@ -1727,7 +2859,13 @@
   "family": "Bombesin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 79.31
+  "mean_plddt": 79.31,
+  "also": [
+   "Neuromedin-B receptor",
+   "NMB-R",
+   "Epididymis tissue protein Li 185a",
+   "Neuromedin-B-preferring bombesin receptor"
+  ]
  },
  {
   "entry": "bkrb1_human",
@@ -1737,7 +2875,13 @@
   "family": "Bradykinin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 85.12
+  "mean_plddt": 85.12,
+  "also": [
+   "B1 bradykinin receptor",
+   "B1R",
+   "BK-1 receptor",
+   "BRADYB1"
+  ]
  },
  {
   "entry": "bkrb2_human",
@@ -1747,7 +2891,13 @@
   "family": "Bradykinin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 79.5
+  "mean_plddt": 79.5,
+  "also": [
+   "B2 bradykinin receptor",
+   "B2R",
+   "BK-2 receptor",
+   "BKR2"
+  ]
  },
  {
   "entry": "cckar_human",
@@ -1757,7 +2907,15 @@
   "family": "Cholecystokinin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 77.69
+  "mean_plddt": 77.69,
+  "also": [
+   "Cholecystokinin receptor type A",
+   "CCK-A receptor",
+   "CCK-AR",
+   "Cholecystokinin-1 receptor",
+   "CCK1-R",
+   "CCKRA"
+  ]
  },
  {
   "entry": "gasr_human",
@@ -1767,7 +2925,15 @@
   "family": "Cholecystokinin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 75.75
+  "mean_plddt": 75.75,
+  "also": [
+   "Gastrin/cholecystokinin type B receptor",
+   "CCK-B receptor",
+   "CCK-BR",
+   "Cholecystokinin-2 receptor",
+   "CCK2-R",
+   "CCKRB"
+  ]
  },
  {
   "entry": "c3ar_human",
@@ -1777,7 +2943,15 @@
   "family": "Complement peptide receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 68.81
+  "mean_plddt": 68.81,
+  "also": [
+   "C3a anaphylatoxin chemotactic receptor",
+   "C3AR",
+   "C3a-R",
+   "AZ3B",
+   "C3R1",
+   "HNFAG09"
+  ]
  },
  {
   "entry": "c5ar1_human",
@@ -1787,7 +2961,16 @@
   "family": "Complement peptide receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 85.75
+  "mean_plddt": 85.75,
+  "also": [
+   "C5a anaphylatoxin chemotactic receptor 1",
+   "C5a anaphylatoxin chemotactic receptor",
+   "C5a-R",
+   "C5aR",
+   "CD88",
+   "C5AR",
+   "C5R1"
+  ]
  },
  {
   "entry": "c5ar2_human",
@@ -1797,7 +2980,14 @@
   "family": "Complement peptide receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 86.5
+  "mean_plddt": 86.5,
+  "also": [
+   "C5a anaphylatoxin chemotactic receptor 2",
+   "Complement component 5a receptor 2",
+   "G protein-coupled receptor 77",
+   "C5L2",
+   "GPR77"
+  ]
  },
  {
   "entry": "ednra_human",
@@ -1807,7 +2997,16 @@
   "family": "Endothelin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 74.38
+  "mean_plddt": 74.38,
+  "also": [
+   "Endothelin-1 receptor",
+   "Endothelin receptor type A",
+   "ET-A",
+   "ETA-R",
+   "hET-AR",
+   "ETA",
+   "ETRA"
+  ]
  },
  {
   "entry": "ednrb_human",
@@ -1817,7 +3016,14 @@
   "family": "Endothelin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 75.0
+  "mean_plddt": 75.0,
+  "also": [
+   "Endothelin receptor type B",
+   "ET-B",
+   "ET-BR",
+   "Endothelin receptor non-selective type",
+   "ETRB"
+  ]
  },
  {
   "entry": "fpr1_human",
@@ -1827,7 +3033,13 @@
   "family": "Formylpeptide receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 83.81
+  "mean_plddt": 83.81,
+  "also": [
+   "N-formyl peptide receptor 1",
+   "N-formylpeptide chemoattractant receptor",
+   "fMet-Leu-Phe receptor",
+   "fMLP receptor"
+  ]
  },
  {
   "entry": "fpr2_human",
@@ -1837,7 +3049,21 @@
   "family": "Formylpeptide receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 84.81
+  "mean_plddt": 84.81,
+  "also": [
+   "N-formyl peptide receptor 2",
+   "FMLP-related receptor I",
+   "FMLP-R-I",
+   "Formyl peptide receptor-like 1",
+   "HM63",
+   "Lipoxin A4 receptor",
+   "ALX",
+   "LXA4 receptor",
+   "RFP",
+   "FPRH1",
+   "FPRL1",
+   "LXA4R"
+  ]
  },
  {
   "entry": "fpr3_human",
@@ -1847,7 +3073,14 @@
   "family": "Formylpeptide receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 83.38
+  "mean_plddt": 83.38,
+  "also": [
+   "N-formyl peptide receptor 3",
+   "FMLP-related receptor II",
+   "FMLP-R-II",
+   "Formyl peptide receptor-like 2",
+   "FPRL2"
+  ]
  },
  {
   "entry": "galr1_human",
@@ -1857,7 +3090,14 @@
   "family": "Galanin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 83.81
+  "mean_plddt": 83.81,
+  "also": [
+   "Galanin receptor type 1",
+   "GAL1-R",
+   "GALR-1",
+   "GALNR",
+   "GALNR1"
+  ]
  },
  {
   "entry": "galr2_human",
@@ -1867,7 +3107,13 @@
   "family": "Galanin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 77.94
+  "mean_plddt": 77.94,
+  "also": [
+   "Galanin receptor type 2",
+   "GAL2-R",
+   "GALR-2",
+   "GALNR2"
+  ]
  },
  {
   "entry": "galr3_human",
@@ -1877,7 +3123,13 @@
   "family": "Galanin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 81.0
+  "mean_plddt": 81.0,
+  "also": [
+   "Galanin receptor type 3",
+   "GAL3-R",
+   "GALR-3",
+   "GALNR3"
+  ]
  },
  {
   "entry": "ghsr_human",
@@ -1887,7 +3139,13 @@
   "family": "Ghrelin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 81.62
+  "mean_plddt": 81.62,
+  "also": [
+   "Growth hormone secretagogue receptor type 1",
+   "GHS-R",
+   "GH-releasing peptide receptor",
+   "GHRP"
+  ]
  },
  {
   "entry": "gnrhr_human",
@@ -1897,7 +3155,13 @@
   "family": "Gonadotrophin-releasing hormone receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 84.19
+  "mean_plddt": 84.19,
+  "also": [
+   "Gonadotropin-releasing hormone receptor",
+   "GnRH receptor",
+   "GnRH-R",
+   "GRHR"
+  ]
  },
  {
   "entry": "kissr_human",
@@ -1907,7 +3171,19 @@
   "family": "Kisspeptin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 75.25
+  "mean_plddt": 75.25,
+  "also": [
+   "KiSS-1 receptor",
+   "KiSS-1R",
+   "G protein-coupled receptor 54",
+   "G protein-coupled receptor OT7T175",
+   "hOT7T175",
+   "Hypogonadotropin-1",
+   "Kisspeptins receptor",
+   "Metastin receptor",
+   "AXOR12",
+   "GPR54"
+  ]
  },
  {
   "entry": "mchr1_human",
@@ -1917,7 +3193,21 @@
   "family": "Melanin-concentrating hormone",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 84.44
+  "mean_plddt": 84.44,
+  "also": [
+   "Melanin-concentrating hormone receptor 1",
+   "MCH receptor 1",
+   "MCH-R1",
+   "MCHR-1",
+   "G protein-coupled receptor 24",
+   "MCH-1R",
+   "MCH1R",
+   "MCHR",
+   "SLC-1",
+   "Somatostatin receptor-like protein",
+   "GPR24",
+   "SLC1"
+  ]
  },
  {
   "entry": "mchr2_human",
@@ -1927,7 +3217,20 @@
   "family": "Melanin-concentrating hormone",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 88.88
+  "mean_plddt": 88.88,
+  "also": [
+   "Melanin-concentrating hormone receptor 2",
+   "MCH receptor 2",
+   "MCH-R2",
+   "MCHR-2",
+   "G protein-coupled receptor 145",
+   "GPRv17",
+   "MCH-2R",
+   "MCH2",
+   "MCH2R",
+   "GPR145",
+   "SLT"
+  ]
  },
  {
   "entry": "mshr_human",
@@ -1937,7 +3240,14 @@
   "family": "Melanocortin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 80.5
+  "mean_plddt": 80.5,
+  "also": [
+   "Melanocyte-stimulating hormone receptor",
+   "MSH-R",
+   "Melanocortin receptor 1",
+   "MC1-R",
+   "MSHR"
+  ]
  },
  {
   "entry": "acthr_human",
@@ -1947,7 +3257,16 @@
   "family": "Melanocortin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 85.38
+  "mean_plddt": 85.38,
+  "also": [
+   "Adrenocorticotropic hormone receptor",
+   "ACTH receptor",
+   "ACTH-R",
+   "Adrenocorticotropin receptor",
+   "Melanocortin receptor 2",
+   "MC2-R",
+   "ACTHR"
+  ]
  },
  {
   "entry": "mc3r_human",
@@ -1957,7 +3276,11 @@
   "family": "Melanocortin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 83.88
+  "mean_plddt": 83.88,
+  "also": [
+   "Melanocortin receptor 3",
+   "MC3-R"
+  ]
  },
  {
   "entry": "mc4r_human",
@@ -1967,7 +3290,11 @@
   "family": "Melanocortin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 80.12
+  "mean_plddt": 80.12,
+  "also": [
+   "Melanocortin receptor 4",
+   "MC4-R"
+  ]
  },
  {
   "entry": "mc5r_human",
@@ -1977,7 +3304,12 @@
   "family": "Melanocortin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 82.62
+  "mean_plddt": 82.62,
+  "also": [
+   "Melanocortin receptor 5",
+   "MC5-R",
+   "MC-2"
+  ]
  },
  {
   "entry": "mtlr_human",
@@ -1987,7 +3319,13 @@
   "family": "Motilin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 77.19
+  "mean_plddt": 77.19,
+  "also": [
+   "G protein-coupled receptor 38",
+   "GPR38",
+   "MTLR",
+   "MTLR1"
+  ]
  },
  {
   "entry": "nmur1_human",
@@ -1997,7 +3335,18 @@
   "family": "Neuromedin U receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 80.56
+  "mean_plddt": 80.56,
+  "also": [
+   "Neuromedin-U receptor 1",
+   "NMU-R1",
+   "hNmU-R1",
+   "G protein-coupled receptor 66",
+   "G protein-coupled receptor FM-3",
+   "FM-3",
+   "hFM-3",
+   "GPR66",
+   "NMU1"
+  ]
  },
  {
   "entry": "nmur2_human",
@@ -2007,7 +3356,17 @@
   "family": "Neuromedin U receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 80.0
+  "mean_plddt": 80.0,
+  "also": [
+   "Neuromedin-U receptor 2",
+   "NMU-R2",
+   "G protein-coupled receptor FM-4",
+   "G protein-coupled receptor TGR-1",
+   "TGR-1",
+   "NMU2",
+   "NMU2R",
+   "TGR1"
+  ]
  },
  {
   "entry": "npff1_human",
@@ -2017,7 +3376,14 @@
   "family": "Neuropeptide FF/neuropeptide AF receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 77.56
+  "mean_plddt": 77.56,
+  "also": [
+   "Neuropeptide FF receptor 1",
+   "G protein-coupled receptor 147",
+   "RFamide-related peptide receptor OT7T022",
+   "GPR147",
+   "NPFF1"
+  ]
  },
  {
   "entry": "npff2_human",
@@ -2027,7 +3393,16 @@
   "family": "Neuropeptide FF/neuropeptide AF receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 69.38
+  "mean_plddt": 69.38,
+  "also": [
+   "Neuropeptide FF receptor 2",
+   "G protein-coupled receptor 74",
+   "G protein-coupled receptor HLWAR77",
+   "Neuropeptide G protein-coupled receptor",
+   "GPR74",
+   "NPFF2",
+   "NPGPR"
+  ]
  },
  {
   "entry": "npsr1_human",
@@ -2037,7 +3412,16 @@
   "family": "Neuropeptide S receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 81.44
+  "mean_plddt": 81.44,
+  "also": [
+   "Neuropeptide S receptor",
+   "G protein-coupled receptor 154",
+   "G protein-coupled receptor PGR14",
+   "G protein-coupled receptor for asthma susceptibility",
+   "GPR154",
+   "GPRA",
+   "PGR14"
+  ]
  },
  {
   "entry": "npbw1_human",
@@ -2047,7 +3431,12 @@
   "family": "Neuropeptide W/neuropeptide B receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 83.31
+  "mean_plddt": 83.31,
+  "also": [
+   "Neuropeptides B/W receptor type 1",
+   "G protein-coupled receptor 7",
+   "GPR7"
+  ]
  },
  {
   "entry": "npbw2_human",
@@ -2057,7 +3446,12 @@
   "family": "Neuropeptide W/neuropeptide B receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 82.88
+  "mean_plddt": 82.88,
+  "also": [
+   "Neuropeptides B/W receptor type 2",
+   "G protein-coupled receptor 8",
+   "GPR8"
+  ]
  },
  {
   "entry": "npy1r_human",
@@ -2067,7 +3461,13 @@
   "family": "Neuropeptide Y receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 79.88
+  "mean_plddt": 79.88,
+  "also": [
+   "Neuropeptide Y receptor type 1",
+   "NPY1-R",
+   "NPYR",
+   "NPYY1"
+  ]
  },
  {
   "entry": "npy2r_human",
@@ -2077,7 +3477,12 @@
   "family": "Neuropeptide Y receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 82.5
+  "mean_plddt": 82.5,
+  "also": [
+   "Neuropeptide Y receptor type 2",
+   "NPY2-R",
+   "NPY-Y2 receptor"
+  ]
  },
  {
   "entry": "npy4r_human",
@@ -2087,7 +3492,14 @@
   "family": "Neuropeptide Y receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 80.31
+  "mean_plddt": 80.31,
+  "also": [
+   "Neuropeptide Y receptor type 4",
+   "NPY4-R",
+   "Pancreatic polypeptide receptor 1",
+   "PP1",
+   "PPYR1"
+  ]
  },
  {
   "entry": "npy5r_human",
@@ -2097,7 +3509,14 @@
   "family": "Neuropeptide Y receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 75.69
+  "mean_plddt": 75.69,
+  "also": [
+   "Neuropeptide Y receptor type 5",
+   "NPY5-R",
+   "NPY-Y5 receptor",
+   "NPYY5-R",
+   "NPYR5"
+  ]
  },
  {
   "entry": "ntr1_human",
@@ -2107,7 +3526,15 @@
   "family": "Neurotensin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 79.62
+  "mean_plddt": 79.62,
+  "also": [
+   "Neurotensin receptor type 1",
+   "NT-R-1",
+   "NTR1",
+   "High-affinity levocabastine-insensitive neurotensin receptor",
+   "NTRH",
+   "NTRR"
+  ]
  },
  {
   "entry": "ntr2_human",
@@ -2117,7 +3544,13 @@
   "family": "Neurotensin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 78.88
+  "mean_plddt": 78.88,
+  "also": [
+   "Neurotensin receptor type 2",
+   "NT-R-2",
+   "NTR2",
+   "Levocabastine-sensitive neurotensin receptor"
+  ]
  },
  {
   "entry": "oprd_human",
@@ -2127,7 +3560,13 @@
   "family": "Opioid receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 80.0
+  "mean_plddt": 80.0,
+  "also": [
+   "Delta-type opioid receptor",
+   "D-OR-1",
+   "DOR-1",
+   "OPRD"
+  ]
  },
  {
   "entry": "oprk_human",
@@ -2137,7 +3576,13 @@
   "family": "Opioid receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 79.5
+  "mean_plddt": 79.5,
+  "also": [
+   "Kappa-type opioid receptor",
+   "K-OR-1",
+   "KOR-1",
+   "OPRK"
+  ]
  },
  {
   "entry": "oprx_human",
@@ -2147,7 +3592,15 @@
   "family": "Opioid receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 82.31
+  "mean_plddt": 82.31,
+  "also": [
+   "Nociceptin receptor",
+   "Kappa-type 3 opioid receptor",
+   "KOR-3",
+   "Orphanin FQ receptor",
+   "OOR",
+   "ORL1"
+  ]
  },
  {
   "entry": "oprm_human",
@@ -2157,7 +3610,17 @@
   "family": "Opioid receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 76.56
+  "mean_plddt": 76.56,
+  "also": [
+   "Mu-type opioid receptor",
+   "M-OR-1",
+   "MOR-1",
+   "Mu opiate receptor",
+   "Mu opioid receptor",
+   "MOP",
+   "hMOP",
+   "MOR1"
+  ]
  },
  {
   "entry": "ox1r_human",
@@ -2167,7 +3630,18 @@
   "family": "Orexin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 78.81
+  "mean_plddt": 78.81,
+  "also": [
+   "Orexin/Hypocretin receptor type 1",
+   "Hypocretin receptor type 1",
+   "Orexin receptor type 1",
+   "Ox-1-R",
+   "Ox1-R",
+   "Ox1R",
+   "ORXR1",
+   "OX1R",
+   "OXR1"
+  ]
  },
  {
   "entry": "ox2r_human",
@@ -2177,7 +3651,17 @@
   "family": "Orexin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 78.94
+  "mean_plddt": 78.94,
+  "also": [
+   "Orexin receptor type 2",
+   "Ox-2-R",
+   "Ox2-R",
+   "Ox2R",
+   "Hypocretin receptor type 2",
+   "ORXR2",
+   "OX2R",
+   "OXR2"
+  ]
  },
  {
   "entry": "prlhr_human",
@@ -2187,7 +3671,15 @@
   "family": "Prolactin-releasing peptide receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 80.56
+  "mean_plddt": 80.56,
+  "also": [
+   "Prolactin-releasing peptide receptor",
+   "PrRPR",
+   "G protein-coupled receptor 10",
+   "hGR3",
+   "GPR10",
+   "GR3"
+  ]
  },
  {
   "entry": "par1_human",
@@ -2197,7 +3689,15 @@
   "family": "Proteinase-activated receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 74.56
+  "mean_plddt": 74.56,
+  "also": [
+   "Proteinase-activated receptor 1",
+   "PAR-1",
+   "Coagulation factor II receptor",
+   "Thrombin receptor",
+   "CF2R",
+   "TR"
+  ]
  },
  {
   "entry": "par2_human",
@@ -2207,7 +3707,15 @@
   "family": "Proteinase-activated receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 82.06
+  "mean_plddt": 82.06,
+  "also": [
+   "Proteinase-activated receptor 2",
+   "PAR-2",
+   "Coagulation factor II receptor-like 1",
+   "G protein-coupled receptor 11",
+   "Thrombin receptor-like 1",
+   "GPR11"
+  ]
  },
  {
   "entry": "par3_human",
@@ -2217,7 +3725,13 @@
   "family": "Proteinase-activated receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 76.31
+  "mean_plddt": 76.31,
+  "also": [
+   "Proteinase-activated receptor 3",
+   "PAR-3",
+   "Coagulation factor II receptor-like 2",
+   "Thrombin receptor-like 2"
+  ]
  },
  {
   "entry": "par4_human",
@@ -2227,7 +3741,13 @@
   "family": "Proteinase-activated receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 80.19
+  "mean_plddt": 80.19,
+  "also": [
+   "Proteinase-activated receptor 4",
+   "PAR-4",
+   "Coagulation factor II receptor-like 3",
+   "Thrombin receptor-like 3"
+  ]
  },
  {
   "entry": "qrfpr_human",
@@ -2237,7 +3757,15 @@
   "family": "QRFP receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 78.75
+  "mean_plddt": 78.75,
+  "also": [
+   "Pyroglutamylated RF-amide peptide receptor",
+   "AQ27",
+   "G protein-coupled receptor 103",
+   "Orexigenic neuropeptide QRFP receptor",
+   "SP9155",
+   "GPR103"
+  ]
  },
  {
   "entry": "rxfp1_human",
@@ -2247,7 +3775,13 @@
   "family": "Relaxin family peptide receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 81.12
+  "mean_plddt": 81.12,
+  "also": [
+   "Relaxin receptor 1",
+   "Leucine-rich repeat-containing G protein-coupled receptor 7",
+   "Relaxin family peptide receptor 1",
+   "LGR7"
+  ]
  },
  {
   "entry": "rxfp2_human",
@@ -2257,7 +3791,17 @@
   "family": "Relaxin family peptide receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 81.0
+  "mean_plddt": 81.0,
+  "also": [
+   "Relaxin receptor 2",
+   "G protein-coupled receptor 106",
+   "G protein-coupled receptor affecting testicular descent",
+   "Leucine-rich repeat-containing G protein-coupled receptor 8",
+   "Relaxin family peptide receptor 2",
+   "GPR106",
+   "GREAT",
+   "LGR8"
+  ]
  },
  {
   "entry": "rl3r1_human",
@@ -2267,7 +3811,18 @@
   "family": "Relaxin family peptide receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 73.0
+  "mean_plddt": 73.0,
+  "also": [
+   "Relaxin-3 receptor 1",
+   "RLN3 receptor 1",
+   "G protein-coupled receptor GPCR135",
+   "G protein-coupled receptor SALPR",
+   "Relaxin family peptide receptor 3",
+   "Somatostatin- and angiotensin-like peptide receptor",
+   "GPCR135",
+   "RLN3R1",
+   "SALPR"
+  ]
  },
  {
   "entry": "rl3r2_human",
@@ -2277,7 +3832,18 @@
   "family": "Relaxin family peptide receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 81.25
+  "mean_plddt": 81.25,
+  "also": [
+   "Relaxin-3 receptor 2",
+   "RLN3 receptor 2",
+   "G protein-coupled receptor 100",
+   "G protein-coupled receptor GPCR142",
+   "Insulin-like peptide INSL5 receptor",
+   "Relaxin family peptide receptor 4",
+   "GPCR142",
+   "GPR100",
+   "RLN3R2"
+  ]
  },
  {
   "entry": "ssr1_human",
@@ -2287,7 +3853,15 @@
   "family": "Somatostatin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 78.81
+  "mean_plddt": 78.81,
+  "also": [
+   "Somatostatin receptor type 1",
+   "SS-1-R",
+   "SS1-R",
+   "SS1R",
+   "SST1",
+   "SRIF-2"
+  ]
  },
  {
   "entry": "ssr2_human",
@@ -2297,7 +3871,15 @@
   "family": "Somatostatin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 81.31
+  "mean_plddt": 81.31,
+  "also": [
+   "Somatostatin receptor type 2",
+   "SS-2-R",
+   "SS2-R",
+   "SS2R",
+   "SST2",
+   "SRIF-1"
+  ]
  },
  {
   "entry": "ssr3_human",
@@ -2307,7 +3889,15 @@
   "family": "Somatostatin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 74.56
+  "mean_plddt": 74.56,
+  "also": [
+   "Somatostatin receptor type 3",
+   "SS-3-R",
+   "SS3-R",
+   "SS3R",
+   "SST3",
+   "SSR-28"
+  ]
  },
  {
   "entry": "ssr4_human",
@@ -2317,7 +3907,14 @@
   "family": "Somatostatin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 77.62
+  "mean_plddt": 77.62,
+  "also": [
+   "Somatostatin receptor type 4",
+   "SS-4-R",
+   "SS4-R",
+   "SS4R",
+   "SST4"
+  ]
  },
  {
   "entry": "ssr5_human",
@@ -2327,7 +3924,14 @@
   "family": "Somatostatin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 81.25
+  "mean_plddt": 81.25,
+  "also": [
+   "Somatostatin receptor type 5",
+   "SS-5-R",
+   "SS5-R",
+   "SS5R",
+   "SST5"
+  ]
  },
  {
   "entry": "nk1r_human",
@@ -2337,7 +3941,16 @@
   "family": "Tachykinin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 78.38
+  "mean_plddt": 78.38,
+  "also": [
+   "Substance-P receptor",
+   "SPR",
+   "NK-1 receptor",
+   "NK-1R",
+   "Tachykinin receptor 1",
+   "NK1R",
+   "TAC1R"
+  ]
  },
  {
   "entry": "nk2r_human",
@@ -2347,7 +3960,18 @@
   "family": "Tachykinin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 79.75
+  "mean_plddt": 79.75,
+  "also": [
+   "Substance-K receptor",
+   "SKR",
+   "NK-2 receptor",
+   "NK-2R",
+   "Neurokinin A receptor",
+   "Tachykinin receptor 2",
+   "NK2R",
+   "NKNAR",
+   "TAC2R"
+  ]
  },
  {
   "entry": "nk3r_human",
@@ -2357,7 +3981,17 @@
   "family": "Tachykinin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 72.81
+  "mean_plddt": 72.81,
+  "also": [
+   "Neuromedin-K receptor",
+   "NKR",
+   "NK-3 receptor",
+   "NK-3R",
+   "Neurokinin B receptor",
+   "Tachykinin receptor 3",
+   "NK3R",
+   "TAC3R"
+  ]
  },
  {
   "entry": "trfr_human",
@@ -2367,7 +4001,12 @@
   "family": "Thyrotropin-releasing hormone receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 79.62
+  "mean_plddt": 79.62,
+  "also": [
+   "Thyrotropin-releasing hormone receptor",
+   "TRH-R",
+   "Thyroliberin receptor"
+  ]
  },
  {
   "entry": "ur2r_human",
@@ -2377,7 +4016,15 @@
   "family": "Urotensin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 76.25
+  "mean_plddt": 76.25,
+  "also": [
+   "Urotensin-2 receptor",
+   "UR-2-R",
+   "G protein-coupled receptor 14",
+   "Urotensin II receptor",
+   "UR-II-R",
+   "GPR14"
+  ]
  },
  {
   "entry": "v1ar_human",
@@ -2387,7 +4034,15 @@
   "family": "Vasopressin and oxytocin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 73.38
+  "mean_plddt": 73.38,
+  "also": [
+   "Vasopressin V1a receptor",
+   "V1aR",
+   "AVPR V1a",
+   "Antidiuretic hormone receptor 1a",
+   "Vascular/hepatic-type arginine vasopressin receptor",
+   "AVPR1"
+  ]
  },
  {
   "entry": "v1br_human",
@@ -2397,7 +4052,17 @@
   "family": "Vasopressin and oxytocin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 73.69
+  "mean_plddt": 73.69,
+  "also": [
+   "Vasopressin V1b receptor",
+   "V1bR",
+   "AVPR V1b",
+   "AVPR V3",
+   "Antidiuretic hormone receptor 1b",
+   "Vasopressin V3 receptor",
+   "AVPR3",
+   "VPR3"
+  ]
  },
  {
   "entry": "v2r_human",
@@ -2407,7 +4072,17 @@
   "family": "Vasopressin and oxytocin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 76.0
+  "mean_plddt": 76.0,
+  "also": [
+   "Vasopressin V2 receptor",
+   "V2R",
+   "AVPR V2",
+   "Antidiuretic hormone receptor",
+   "Renal-type arginine vasopressin receptor",
+   "ADHR",
+   "DIR",
+   "DIR3"
+  ]
  },
  {
   "entry": "oxyr_human",
@@ -2417,7 +4092,11 @@
   "family": "Vasopressin and oxytocin receptors",
   "ligand_type": "Peptide receptors",
   "class": "A",
-  "mean_plddt": 78.62
+  "mean_plddt": 78.62,
+  "also": [
+   "Oxytocin receptor",
+   "OT-R"
+  ]
  },
  {
   "entry": "cml1_human",
@@ -2427,7 +4106,15 @@
   "family": "Chemerin receptor",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 79.0
+  "mean_plddt": 79.0,
+  "also": [
+   "Chemerin-like receptor 1",
+   "Chemokine-like receptor 1",
+   "G protein-coupled receptor ChemR23",
+   "G protein-coupled receptor DEZ",
+   "CHEMR23",
+   "DEZ"
+  ]
  },
  {
   "entry": "cml2_human",
@@ -2437,7 +4124,14 @@
   "family": "Chemerin receptor",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 83.62
+  "mean_plddt": 83.62,
+  "also": [
+   "Chemerin-like receptor 2",
+   "Chemerin chemokine-like receptor 2",
+   "Chemokine-like receptor 2",
+   "G protein-coupled receptor 1",
+   "GPR1"
+  ]
  },
  {
   "entry": "ackr1_human",
@@ -2447,7 +4141,21 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 78.31
+  "mean_plddt": 78.31,
+  "also": [
+   "Atypical chemokine receptor 1",
+   "Duffy antigen receptor for chemokines",
+   "Duffy antigen/chemokine receptor",
+   "Duffy blood group antigen",
+   "Fy glycoprotein",
+   "GpFy",
+   "Glycoprotein D",
+   "Plasmodium vivax receptor",
+   "CD234",
+   "DARC",
+   "FY",
+   "GPD"
+  ]
  },
  {
   "entry": "ackr2_human",
@@ -2457,7 +4165,19 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 80.38
+  "mean_plddt": 80.38,
+  "also": [
+   "Atypical chemokine receptor 2",
+   "C-C chemokine receptor D6",
+   "Chemokine receptor CCR-10",
+   "Chemokine receptor CCR-9",
+   "Chemokine-binding protein 2",
+   "Chemokine-binding protein D6",
+   "CCBP2",
+   "CCR10",
+   "CMKBR9",
+   "D6"
+  ]
  },
  {
   "entry": "ackr3_human",
@@ -2467,7 +4187,21 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 82.44
+  "mean_plddt": 82.44,
+  "also": [
+   "Atypical chemokine receptor 3",
+   "C-X-C chemokine receptor type 7",
+   "CXC-R7",
+   "CXCR-7",
+   "Chemokine orphan receptor 1",
+   "G protein-coupled receptor 159",
+   "G protein-coupled receptor RDC1 homolog",
+   "RDC-1",
+   "CMKOR1",
+   "CXCR7",
+   "GPR159",
+   "RDC1"
+  ]
  },
  {
   "entry": "ackr4_human",
@@ -2477,7 +4211,20 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 81.69
+  "mean_plddt": 81.69,
+  "also": [
+   "Atypical chemokine receptor 4",
+   "C-C chemokine receptor type 11",
+   "C-C CKR-11",
+   "CC-CKR-11",
+   "CCR-11",
+   "CC chemokine receptor-like 1",
+   "CCRL1",
+   "CCX CKR",
+   "CCBP2",
+   "CCR11",
+   "VSHK1"
+  ]
  },
  {
   "entry": "ccr1_human",
@@ -2487,7 +4234,22 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 83.19
+  "mean_plddt": 83.19,
+  "also": [
+   "C-C chemokine receptor type 1",
+   "C-C CKR-1",
+   "CC-CKR-1",
+   "CCR-1",
+   "HM145",
+   "LD78 receptor",
+   "Macrophage inflammatory protein 1-alpha receptor",
+   "MIP-1alpha-R",
+   "RANTES-R",
+   "CD191",
+   "CMKBR1",
+   "CMKR1",
+   "SCYAR1"
+  ]
  },
  {
   "entry": "ccr10_human",
@@ -2497,7 +4259,15 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 76.81
+  "mean_plddt": 76.81,
+  "also": [
+   "C-C chemokine receptor type 10",
+   "C-C CKR-10",
+   "CC-CKR-10",
+   "CCR-10",
+   "G protein-coupled receptor 2",
+   "GPR2"
+  ]
  },
  {
   "entry": "ccr2_human",
@@ -2507,7 +4277,17 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 77.75
+  "mean_plddt": 77.75,
+  "also": [
+   "C-C chemokine receptor type 2",
+   "C-C CKR-2",
+   "CC-CKR-2",
+   "CCR-2",
+   "Monocyte chemoattractant protein 1 receptor",
+   "MCP-1-R",
+   "CD192",
+   "CMKBR2"
+  ]
  },
  {
   "entry": "ccr3_human",
@@ -2517,7 +4297,19 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 83.44
+  "mean_plddt": 83.44,
+  "also": [
+   "C-C chemokine receptor type 3",
+   "C C CKR3",
+   "C-C CKR-3",
+   "CC-CKR-3",
+   "CCR-3",
+   "CKR 3",
+   "CKR3",
+   "Eosinophil eotaxin receptor",
+   "CD193",
+   "CMKBR3"
+  ]
  },
  {
   "entry": "ccr4_human",
@@ -2527,7 +4319,16 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 80.75
+  "mean_plddt": 80.75,
+  "also": [
+   "C-C chemokine receptor type 4",
+   "C-C CKR-4",
+   "CC-CKR-4",
+   "CCR-4",
+   "K5-5",
+   "CD194",
+   "CMKBR4"
+  ]
  },
  {
   "entry": "ccr5_human",
@@ -2537,7 +4338,17 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 85.38
+  "mean_plddt": 85.38,
+  "also": [
+   "C-C chemokine receptor type 5",
+   "C-C CKR-5",
+   "CC-CKR-5",
+   "CCR-5",
+   "CHEMR13",
+   "HIV-1 fusion coreceptor",
+   "CD195",
+   "CMKBR5"
+  ]
  },
  {
   "entry": "ccr6_human",
@@ -2547,7 +4358,25 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 79.56
+  "mean_plddt": 79.56,
+  "also": [
+   "C-C chemokine receptor type 6",
+   "C-C CKR-6",
+   "CC-CKR-6",
+   "CCR-6",
+   "Chemokine receptor-like 3",
+   "CKR-L3",
+   "DRY6",
+   "G protein-coupled receptor 29",
+   "GPR-CY4",
+   "GPRCY4",
+   "LARC receptor",
+   "CD196",
+   "CKRL3",
+   "CMKBR6",
+   "GPR29",
+   "STRL22"
+  ]
  },
  {
   "entry": "ccr7_human",
@@ -2557,7 +4386,22 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 78.38
+  "mean_plddt": 78.38,
+  "also": [
+   "C-C chemokine receptor type 7",
+   "C-C CKR-7",
+   "CC-CKR-7",
+   "CCR-7",
+   "BLR2",
+   "CDw197",
+   "Epstein-Barr virus-induced G protein-coupled receptor 1",
+   "EBI1",
+   "EBV-induced G protein-coupled receptor 1",
+   "MIP-3 beta receptor",
+   "CD197",
+   "CMKBR7",
+   "EVI1"
+  ]
  },
  {
   "entry": "ccr8_human",
@@ -2567,7 +4411,23 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 82.12
+  "mean_plddt": 82.12,
+  "also": [
+   "C-C chemokine receptor type 8",
+   "C-C CKR-8",
+   "CC-CKR-8",
+   "CCR-8",
+   "CC chemokine receptor CHEMR1",
+   "CMKBRL2",
+   "Chemokine receptor-like 1",
+   "CKR-L1",
+   "GPR-CY6",
+   "GPRCY6",
+   "TER1",
+   "CDw198",
+   "CKRL1",
+   "CMKBR8"
+  ]
  },
  {
   "entry": "ccr9_human",
@@ -2577,7 +4437,17 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 83.44
+  "mean_plddt": 83.44,
+  "also": [
+   "C-C chemokine receptor type 9",
+   "C-C CKR-9",
+   "CC-CKR-9",
+   "CCR-9",
+   "G protein-coupled receptor 28",
+   "GPR-9-6",
+   "CDw199",
+   "GPR28"
+  ]
  },
  {
   "entry": "ccrl2_human",
@@ -2587,7 +4457,18 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 77.81
+  "mean_plddt": 77.81,
+  "also": [
+   "C-C chemokine receptor-like 2",
+   "Chemokine receptor CCR11",
+   "Chemokine receptor X",
+   "Putative MCP-1 chemokine receptor",
+   "CCR11",
+   "CCR6",
+   "CKRX",
+   "CRAM",
+   "HCR"
+  ]
  },
  {
   "entry": "cx3c1_human",
@@ -2597,7 +4478,19 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 80.5
+  "mean_plddt": 80.5,
+  "also": [
+   "CX3C chemokine receptor 1",
+   "C-X3-C CKR-1",
+   "Beta chemokine receptor-like 1",
+   "CMK-BRL-1",
+   "CMK-BRL1",
+   "Fractalkine receptor",
+   "G protein-coupled receptor 13",
+   "V28",
+   "CMKBRL1",
+   "GPR13"
+  ]
  },
  {
   "entry": "cxcr1_human",
@@ -2607,7 +4500,19 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 78.06
+  "mean_plddt": 78.06,
+  "also": [
+   "C-X-C chemokine receptor type 1",
+   "CXC-R1",
+   "CXCR-1",
+   "CDw128a",
+   "High affinity interleukin-8 receptor A",
+   "IL-8R A",
+   "IL-8 receptor type 1",
+   "CD181",
+   "CMKAR1",
+   "IL8RA"
+  ]
  },
  {
   "entry": "cxcr2_human",
@@ -2617,7 +4522,19 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 79.56
+  "mean_plddt": 79.56,
+  "also": [
+   "C-X-C chemokine receptor type 2",
+   "CXC-R2",
+   "CXCR-2",
+   "CDw128b",
+   "GRO/MGSA receptor",
+   "High affinity interleukin-8 receptor B",
+   "IL-8R B",
+   "IL-8 receptor type 2",
+   "CD182",
+   "IL8RB"
+  ]
  },
  {
   "entry": "cxcr3_human",
@@ -2627,7 +4544,18 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 80.56
+  "mean_plddt": 80.56,
+  "also": [
+   "C-X-C chemokine receptor type 3",
+   "CXC-R3",
+   "CXCR-3",
+   "CKR-L2",
+   "G protein-coupled receptor 9",
+   "Interferon-inducible protein 10 receptor",
+   "IP-10 receptor",
+   "CD183",
+   "GPR9"
+  ]
  },
  {
   "entry": "cxcr4_human",
@@ -2637,7 +4565,25 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 82.25
+  "mean_plddt": 82.25,
+  "also": [
+   "C-X-C chemokine receptor type 4",
+   "CXC-R4",
+   "CXCR-4",
+   "FB22",
+   "Fusin",
+   "HM89",
+   "LCR1",
+   "Leukocyte-derived seven transmembrane domain receptor",
+   "LESTR",
+   "Lipopolysaccharide-associated protein 3",
+   "LAP-3",
+   "LPS-associated protein 3",
+   "NPYRL",
+   "Stromal cell-derived factor 1 receptor",
+   "SDF-1 receptor",
+   "CD184"
+  ]
  },
  {
   "entry": "cxcr5_human",
@@ -2647,7 +4593,18 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 81.12
+  "mean_plddt": 81.12,
+  "also": [
+   "C-X-C chemokine receptor type 5",
+   "CXC-R5",
+   "CXCR-5",
+   "Burkitt lymphoma receptor 1",
+   "Monocyte-derived receptor 15",
+   "MDR-15",
+   "CD185",
+   "BLR1",
+   "MDR15"
+  ]
  },
  {
   "entry": "cxcr6_human",
@@ -2657,7 +4614,19 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 82.12
+  "mean_plddt": 82.12,
+  "also": [
+   "C-X-C chemokine receptor type 6",
+   "CXC-R6",
+   "CXCR-6",
+   "CDw186",
+   "G protein-coupled receptor STRL33",
+   "G protein-coupled receptor bonzo",
+   "CD186",
+   "BONZO",
+   "STRL33",
+   "TYMSTR"
+  ]
  },
  {
   "entry": "xcr1_human",
@@ -2667,7 +4636,15 @@
   "family": "Chemokine receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 84.94
+  "mean_plddt": 84.94,
+  "also": [
+   "Chemokine XC receptor 1",
+   "G protein-coupled receptor 5",
+   "Lymphotactin receptor",
+   "XC chemokine receptor 1",
+   "CCXCR1",
+   "GPR5"
+  ]
  },
  {
   "entry": "fshr_human",
@@ -2677,7 +4654,13 @@
   "family": "Glycoprotein hormone receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 81.75
+  "mean_plddt": 81.75,
+  "also": [
+   "Follicle-stimulating hormone receptor",
+   "FSH-R",
+   "Follitropin receptor",
+   "LGR1"
+  ]
  },
  {
   "entry": "lshr_human",
@@ -2687,7 +4670,17 @@
   "family": "Glycoprotein hormone receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 80.12
+  "mean_plddt": 80.12,
+  "also": [
+   "Lutropin-choriogonadotropic hormone receptor",
+   "LH/CG-R",
+   "Luteinizing hormone receptor",
+   "LHR",
+   "LSH-R",
+   "LCGR",
+   "LGR2",
+   "LHRHR"
+  ]
  },
  {
   "entry": "tshr_human",
@@ -2697,7 +4690,13 @@
   "family": "Glycoprotein hormone receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 74.0
+  "mean_plddt": 74.0,
+  "also": [
+   "Thyrotropin receptor",
+   "Thyroid-stimulating hormone receptor",
+   "TSH-R",
+   "LGR3"
+  ]
  },
  {
   "entry": "pkr1_human",
@@ -2707,7 +4706,15 @@
   "family": "Prokineticin receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 77.25
+  "mean_plddt": 77.25,
+  "also": [
+   "Prokineticin receptor 1",
+   "PK-R1",
+   "G protein-coupled receptor 73",
+   "G protein-coupled receptor ZAQ",
+   "GPR73a",
+   "GPR73"
+  ]
  },
  {
   "entry": "pkr2_human",
@@ -2717,7 +4724,16 @@
   "family": "Prokineticin receptors",
   "ligand_type": "Protein receptors",
   "class": "A",
-  "mean_plddt": 78.31
+  "mean_plddt": 78.31,
+  "also": [
+   "Prokineticin receptor 2",
+   "PK-R2",
+   "G protein-coupled receptor 73-like 1",
+   "G protein-coupled receptor I5E",
+   "GPR73b",
+   "GPRg2",
+   "GPR73L1"
+  ]
  },
  {
   "entry": "gp132_human",
@@ -2727,7 +4743,12 @@
   "family": "Proton receptors",
   "ligand_type": "Proton receptors",
   "class": "A",
-  "mean_plddt": 79.5
+  "mean_plddt": 79.5,
+  "also": [
+   "Probable G protein-coupled receptor 132",
+   "G2 accumulation protein",
+   "G2A"
+  ]
  },
  {
   "entry": "gpr4_human",
@@ -2737,7 +4758,13 @@
   "family": "Proton receptors",
   "ligand_type": "Proton receptors",
   "class": "A",
-  "mean_plddt": 80.69
+  "mean_plddt": 80.69,
+  "also": [
+   "G protein-coupled receptor 4",
+   "hGPR4",
+   "G protein-coupled receptor 6C.l",
+   "GPR6C.l"
+  ]
  },
  {
   "entry": "gpr65_human",
@@ -2747,7 +4774,13 @@
   "family": "Proton receptors",
   "ligand_type": "Proton receptors",
   "class": "A",
-  "mean_plddt": 82.62
+  "mean_plddt": 82.62,
+  "also": [
+   "G protein-coupled receptor 65",
+   "Psychosine receptor",
+   "T-cell death-associated gene 8 protein",
+   "TDAG8"
+  ]
  },
  {
   "entry": "gpr68_human",
@@ -2757,7 +4790,15 @@
   "family": "Proton receptors",
   "ligand_type": "Proton receptors",
   "class": "A",
-  "mean_plddt": 80.44
+  "mean_plddt": 80.44,
+  "also": [
+   "G protein-coupled receptor 68",
+   "G protein-coupled receptor 12A",
+   "GPR12A",
+   "Ovarian cancer G protein-coupled receptor 1",
+   "OGR-1",
+   "OGR1"
+  ]
  },
  {
   "entry": "opsr_human",
@@ -2767,7 +4808,14 @@
   "family": "Opsin (sight) receptors",
   "ligand_type": "Retinal receptors",
   "class": "A",
-  "mean_plddt": 82.19
+  "mean_plddt": 82.19,
+  "also": [
+   "Long-wave-sensitive opsin 1",
+   "Red cone photoreceptor pigment",
+   "Red-sensitive opsin",
+   "ROP",
+   "RCP"
+  ]
  },
  {
   "entry": "opsg_human",
@@ -2777,7 +4825,14 @@
   "family": "Opsin (sight) receptors",
   "ligand_type": "Retinal receptors",
   "class": "A",
-  "mean_plddt": 82.94
+  "mean_plddt": 82.94,
+  "also": [
+   "Medium-wave-sensitive opsin 1",
+   "Green cone photoreceptor pigment",
+   "Green-sensitive opsin",
+   "GOP",
+   "GCP"
+  ]
  },
  {
   "entry": "opsb_human",
@@ -2787,7 +4842,14 @@
   "family": "Opsin (sight) receptors",
   "ligand_type": "Retinal receptors",
   "class": "A",
-  "mean_plddt": 86.94
+  "mean_plddt": 86.94,
+  "also": [
+   "Short-wave-sensitive opsin 1",
+   "Blue cone photoreceptor pigment",
+   "Blue-sensitive opsin",
+   "BOP",
+   "BCP"
+  ]
  },
  {
   "entry": "opn3_human",
@@ -2797,7 +4859,13 @@
   "family": "Opsin (sight) receptors",
   "ligand_type": "Retinal receptors",
   "class": "A",
-  "mean_plddt": 79.81
+  "mean_plddt": 79.81,
+  "also": [
+   "Opsin-3",
+   "Encephalopsin",
+   "Panopsin",
+   "ECPN"
+  ]
  },
  {
   "entry": "opn4_human",
@@ -2807,7 +4875,12 @@
   "family": "Opsin (sight) receptors",
   "ligand_type": "Retinal receptors",
   "class": "A",
-  "mean_plddt": 74.38
+  "mean_plddt": 74.38,
+  "also": [
+   "Melanopsin",
+   "Opsin-4",
+   "MOP"
+  ]
  },
  {
   "entry": "opn5_human",
@@ -2817,7 +4890,17 @@
   "family": "Opsin (sight) receptors",
   "ligand_type": "Retinal receptors",
   "class": "A",
-  "mean_plddt": 83.94
+  "mean_plddt": 83.94,
+  "also": [
+   "Opsin-5",
+   "G protein-coupled receptor 136",
+   "G protein-coupled receptor PGR12",
+   "Neuropsin",
+   "Transmembrane protein 13",
+   "GPR136",
+   "PGR12",
+   "TMEM13"
+  ]
  },
  {
   "entry": "opsd_human",
@@ -2827,7 +4910,11 @@
   "family": "Opsin (sight) receptors",
   "ligand_type": "Retinal receptors",
   "class": "A",
-  "mean_plddt": 88.75
+  "mean_plddt": 88.75,
+  "also": [
+   "Opsin-2",
+   "OPN2"
+  ]
  },
  {
   "entry": "opsx_human",
@@ -2837,7 +4924,10 @@
   "family": "Opsin (sight) receptors",
   "ligand_type": "Retinal receptors",
   "class": "A",
-  "mean_plddt": 85.75
+  "mean_plddt": 85.75,
+  "also": [
+   "Visual pigment-like receptor peropsin"
+  ]
  },
  {
   "entry": "gpbar_human",
@@ -2847,7 +4937,17 @@
   "family": "Bile acid receptors",
   "ligand_type": "Steroid receptors",
   "class": "A",
-  "mean_plddt": 80.44
+  "mean_plddt": 80.44,
+  "also": [
+   "G protein-coupled bile acid receptor 1",
+   "G protein-coupled receptor GPCR19",
+   "hGPCR19",
+   "Membrane-type receptor for bile acids",
+   "M-BAR",
+   "hBG37",
+   "BG37",
+   "TGR5"
+  ]
  },
  {
   "entry": "gper1_human",
@@ -2857,7 +4957,24 @@
   "family": "Estrogen (G protein-coupled) receptors",
   "ligand_type": "Steroid receptors",
   "class": "A",
-  "mean_plddt": 79.12
+  "mean_plddt": 79.12,
+  "also": [
+   "G protein-coupled estrogen receptor 1",
+   "Chemoattractant receptor-like 2",
+   "Flow-induced endothelial G protein-coupled receptor 1",
+   "FEG-1",
+   "G protein-coupled receptor 30",
+   "GPCR-Br",
+   "IL8-related receptor DRY12",
+   "Lymphocyte-derived G protein-coupled receptor",
+   "LYGPR",
+   "Membrane estrogen receptor",
+   "mER",
+   "CEPR",
+   "CMKRL2",
+   "DRY12",
+   "GPR30"
+  ]
  },
  {
   "entry": "calcr_human",
@@ -2867,7 +4984,11 @@
   "family": "Calcitonin receptors",
   "ligand_type": "Peptide receptors",
   "class": "B1",
-  "mean_plddt": 78.69
+  "mean_plddt": 78.69,
+  "also": [
+   "Calcitonin receptor",
+   "CT-R"
+  ]
  },
  {
   "entry": "calrl_human",
@@ -2877,7 +4998,13 @@
   "family": "Calcitonin receptors",
   "ligand_type": "Peptide receptors",
   "class": "B1",
-  "mean_plddt": 78.69
+  "mean_plddt": 78.69,
+  "also": [
+   "Calcitonin gene-related peptide type 1 receptor",
+   "CGRP type 1 receptor",
+   "CRLR",
+   "CGRPR"
+  ]
  },
  {
   "entry": "crhr1_human",
@@ -2887,7 +5014,19 @@
   "family": "Corticotropin-releasing factor receptors",
   "ligand_type": "Peptide receptors",
   "class": "B1",
-  "mean_plddt": 73.81
+  "mean_plddt": 73.81,
+  "also": [
+   "Isoform CRF-R2 of Corticotropin-releasing hormone receptor 1",
+   "CRH-R-1",
+   "CRH-R1",
+   "Corticotropin-releasing factor receptor 1",
+   "CRF-R-1",
+   "CRF-R1",
+   "CRFR-1",
+   "CRFR",
+   "CRFR1",
+   "CRHR"
+  ]
  },
  {
   "entry": "crhr2_human",
@@ -2897,7 +5036,18 @@
   "family": "Corticotropin-releasing factor receptors",
   "ligand_type": "Peptide receptors",
   "class": "B1",
-  "mean_plddt": 78.38
+  "mean_plddt": 78.38,
+  "also": [
+   "Corticotropin-releasing hormone receptor 2",
+   "CRH-R-2",
+   "CRH-R2",
+   "Corticotropin-releasing factor receptor 2",
+   "CRF-R-2",
+   "CRF-R2",
+   "CRFR-2",
+   "CRF2R",
+   "CRH2R"
+  ]
  },
  {
   "entry": "glr_human",
@@ -2907,7 +5057,10 @@
   "family": "Glucagon receptor family",
   "ligand_type": "Peptide receptors",
   "class": "B1",
-  "mean_plddt": 81.88
+  "mean_plddt": 81.88,
+  "also": [
+   "GL-R"
+  ]
  },
  {
   "entry": "ghrhr_human",
@@ -2917,7 +5070,13 @@
   "family": "Glucagon receptor family",
   "ligand_type": "Peptide receptors",
   "class": "B1",
-  "mean_plddt": 75.81
+  "mean_plddt": 75.81,
+  "also": [
+   "Growth hormone-releasing hormone receptor",
+   "Growth hormone-releasing factor receptor",
+   "GRF receptor",
+   "GRFR"
+  ]
  },
  {
   "entry": "gipr_human",
@@ -2927,7 +5086,12 @@
   "family": "Glucagon receptor family",
   "ligand_type": "Peptide receptors",
   "class": "B1",
-  "mean_plddt": 78.5
+  "mean_plddt": 78.5,
+  "also": [
+   "Gastric inhibitory polypeptide receptor",
+   "GIP-R",
+   "Glucose-dependent insulinotropic polypeptide receptor"
+  ]
  },
  {
   "entry": "glp1r_human",
@@ -2937,7 +5101,12 @@
   "family": "Glucagon receptor family",
   "ligand_type": "Peptide receptors",
   "class": "B1",
-  "mean_plddt": 81.5
+  "mean_plddt": 81.5,
+  "also": [
+   "Glucagon-like peptide 1 receptor",
+   "GLP-1-R",
+   "GLP-1R"
+  ]
  },
  {
   "entry": "glp2r_human",
@@ -2947,7 +5116,12 @@
   "family": "Glucagon receptor family",
   "ligand_type": "Peptide receptors",
   "class": "B1",
-  "mean_plddt": 73.44
+  "mean_plddt": 73.44,
+  "also": [
+   "Glucagon-like peptide 2 receptor",
+   "GLP-2-R",
+   "GLP-2R"
+  ]
  },
  {
   "entry": "sctr_human",
@@ -2957,7 +5131,11 @@
   "family": "Glucagon receptor family",
   "ligand_type": "Peptide receptors",
   "class": "B1",
-  "mean_plddt": 76.56
+  "mean_plddt": 76.56,
+  "also": [
+   "SCT-R",
+   "SECR"
+  ]
  },
  {
   "entry": "pth1r_human",
@@ -2967,7 +5145,15 @@
   "family": "Parathyroid hormone receptors",
   "ligand_type": "Peptide receptors",
   "class": "B1",
-  "mean_plddt": 70.94
+  "mean_plddt": 70.94,
+  "also": [
+   "Parathyroid hormone/parathyroid hormone-related peptide receptor",
+   "PTH/PTHrP type I receptor",
+   "PTH/PTHr receptor",
+   "Parathyroid hormone 1 receptor",
+   "PTHR",
+   "PTHR1"
+  ]
  },
  {
   "entry": "pth2r_human",
@@ -2977,7 +5163,11 @@
   "family": "Parathyroid hormone receptors",
   "ligand_type": "Peptide receptors",
   "class": "B1",
-  "mean_plddt": 71.62
+  "mean_plddt": 71.62,
+  "also": [
+   "Parathyroid hormone 2 receptor",
+   "PTHR2"
+  ]
  },
  {
   "entry": "pacr_human",
@@ -2987,7 +5177,14 @@
   "family": "VIP and PACAP receptors",
   "ligand_type": "Peptide receptors",
   "class": "B1",
-  "mean_plddt": 75.5
+  "mean_plddt": 75.5,
+  "also": [
+   "Pituitary adenylate cyclase-activating polypeptide type I receptor",
+   "PAC1R",
+   "PACAP type I receptor",
+   "PACAP-R-1",
+   "PACAP-R1"
+  ]
  },
  {
   "entry": "vipr1_human",
@@ -2997,7 +5194,16 @@
   "family": "VIP and PACAP receptors",
   "ligand_type": "Peptide receptors",
   "class": "B1",
-  "mean_plddt": 76.0
+  "mean_plddt": 76.0,
+  "also": [
+   "Vasoactive intestinal polypeptide receptor 1",
+   "VIP-R-1",
+   "Pituitary adenylate cyclase-activating polypeptide type II receptor",
+   "PACAP type II receptor",
+   "PACAP-R-2",
+   "PACAP-R2",
+   "VPAC1R"
+  ]
  },
  {
   "entry": "vipr2_human",
@@ -3007,7 +5213,18 @@
   "family": "VIP and PACAP receptors",
   "ligand_type": "Peptide receptors",
   "class": "B1",
-  "mean_plddt": 74.31
+  "mean_plddt": 74.31,
+  "also": [
+   "Vasoactive intestinal polypeptide receptor 2",
+   "VIP-R-2",
+   "Helodermin-preferring VIP receptor",
+   "Pituitary adenylate cyclase-activating polypeptide type III receptor",
+   "PACAP type III receptor",
+   "PACAP-R-3",
+   "PACAP-R3",
+   "VPAC2R",
+   "VIP2R"
+  ]
  },
  {
   "entry": "agra1_human",
@@ -3017,7 +5234,13 @@
   "family": "ADGRA",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 63.53
+  "mean_plddt": 63.53,
+  "also": [
+   "Adhesion G protein-coupled receptor A1",
+   "G protein-coupled receptor 123",
+   "GPR123",
+   "KIAA1828"
+  ]
  },
  {
   "entry": "agra2_human",
@@ -3027,7 +5250,15 @@
   "family": "ADGRA",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 69.12
+  "mean_plddt": 69.12,
+  "also": [
+   "Adhesion G protein-coupled receptor A2",
+   "G protein-coupled receptor 124",
+   "Tumor endothelial marker 5",
+   "GPR124",
+   "KIAA1531",
+   "TEM5"
+  ]
  },
  {
   "entry": "agra3_human",
@@ -3037,7 +5268,12 @@
   "family": "ADGRA",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 69.56
+  "mean_plddt": 69.56,
+  "also": [
+   "Adhesion G protein-coupled receptor A3",
+   "G protein-coupled receptor 125",
+   "GPR125"
+  ]
  },
  {
   "entry": "agrb1_human",
@@ -3047,7 +5283,12 @@
   "family": "ADGRB",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 62.25
+  "mean_plddt": 62.25,
+  "also": [
+   "Adhesion G protein-coupled receptor B1",
+   "Brain-specific angiogenesis inhibitor 1",
+   "BAI1"
+  ]
  },
  {
   "entry": "agrb2_human",
@@ -3057,7 +5298,12 @@
   "family": "ADGRB",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 61.38
+  "mean_plddt": 61.38,
+  "also": [
+   "Adhesion G protein-coupled receptor B2",
+   "Brain-specific angiogenesis inhibitor 2",
+   "BAI2"
+  ]
  },
  {
   "entry": "agrb3_human",
@@ -3067,7 +5313,13 @@
   "family": "ADGRB",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 63.75
+  "mean_plddt": 63.75,
+  "also": [
+   "Adhesion G protein-coupled receptor B3",
+   "Brain-specific angiogenesis inhibitor 3",
+   "BAI3",
+   "KIAA0550"
+  ]
  },
  {
   "entry": "agrd1_human",
@@ -3077,7 +5329,14 @@
   "family": "ADGRD",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 71.94
+  "mean_plddt": 71.94,
+  "also": [
+   "Adhesion G protein-coupled receptor D1",
+   "G protein-coupled receptor 133",
+   "G protein-coupled receptor PGR25",
+   "GPR133",
+   "PGR25"
+  ]
  },
  {
   "entry": "agrd2_human",
@@ -3087,7 +5346,14 @@
   "family": "ADGRD",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 72.75
+  "mean_plddt": 72.75,
+  "also": [
+   "Adhesion G protein-coupled receptor D2",
+   "G protein-coupled receptor 144",
+   "G protein-coupled receptor PGR24",
+   "GPR144",
+   "PGR24"
+  ]
  },
  {
   "entry": "agre1_human",
@@ -3097,7 +5363,15 @@
   "family": "ADGRE",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 76.69
+  "mean_plddt": 76.69,
+  "also": [
+   "Adhesion G protein-coupled receptor E1",
+   "EGF-like module receptor 1",
+   "EGF-like module-containing mucin-like hormone receptor-like 1",
+   "EMR1 hormone receptor",
+   "EMR1",
+   "TM7LN3"
+  ]
  },
  {
   "entry": "agre2_human",
@@ -3107,7 +5381,14 @@
   "family": "ADGRE",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 79.31
+  "mean_plddt": 79.31,
+  "also": [
+   "Adhesion G protein-coupled receptor E2",
+   "EGF-like module receptor 2",
+   "EGF-like module-containing mucin-like hormone receptor-like 2",
+   "CD312",
+   "EMR2"
+  ]
  },
  {
   "entry": "agre3_human",
@@ -3117,7 +5398,13 @@
   "family": "ADGRE",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 80.56
+  "mean_plddt": 80.56,
+  "also": [
+   "Adhesion G protein-coupled receptor E3",
+   "EGF-like module receptor 3",
+   "EGF-like module-containing mucin-like hormone receptor-like 3",
+   "EMR3"
+  ]
  },
  {
   "entry": "agre4_human",
@@ -3127,7 +5414,18 @@
   "family": "ADGRE",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 75.81
+  "mean_plddt": 75.81,
+  "also": [
+   "Putative adhesion G protein-coupled receptor E4P",
+   "EGF-like module receptor 4",
+   "EGF-like module-containing mucin-like hormone receptor-like 4",
+   "G protein-coupled receptor 127",
+   "G protein-coupled receptor PGR16",
+   "EMR4",
+   "EMR4P",
+   "GPR127",
+   "PGR16"
+  ]
  },
  {
   "entry": "agre5_human",
@@ -3137,7 +5435,12 @@
   "family": "ADGRE",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 78.12
+  "mean_plddt": 78.12,
+  "also": [
+   "Adhesion G protein-coupled receptor E5",
+   "Leukocyte antigen CD97",
+   "CD97"
+  ]
  },
  {
   "entry": "agrf1_human",
@@ -3147,7 +5450,14 @@
   "family": "ADGRF",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 77.06
+  "mean_plddt": 77.06,
+  "also": [
+   "Adhesion G protein-coupled receptor F1",
+   "G protein-coupled receptor 110",
+   "G protein-coupled receptor KPG_012",
+   "GPR110",
+   "PGR19"
+  ]
  },
  {
   "entry": "agrf2_human",
@@ -3157,7 +5467,16 @@
   "family": "ADGRF",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 71.5
+  "mean_plddt": 71.5,
+  "also": [
+   "Putative adhesion G protein-coupled receptor F2P",
+   "Adhesion G protein-coupled receptor F2",
+   "G protein-coupled receptor 111",
+   "G protein-coupled receptor PGR20",
+   "ADGRF2P",
+   "GPR111",
+   "PGR20"
+  ]
  },
  {
   "entry": "agrf3_human",
@@ -3167,7 +5486,14 @@
   "family": "ADGRF",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 73.69
+  "mean_plddt": 73.69,
+  "also": [
+   "Adhesion G protein-coupled receptor F3",
+   "G protein-coupled receptor 113",
+   "G protein-coupled receptor PGR23",
+   "GPR113",
+   "PGR23"
+  ]
  },
  {
   "entry": "agrf4_human",
@@ -3177,7 +5503,14 @@
   "family": "ADGRF",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 78.56
+  "mean_plddt": 78.56,
+  "also": [
+   "Adhesion G protein-coupled receptor F4",
+   "G protein-coupled receptor 115",
+   "G protein-coupled receptor PGR18",
+   "GPR115",
+   "PGR18"
+  ]
  },
  {
   "entry": "agrf5_human",
@@ -3187,7 +5520,13 @@
   "family": "ADGRF",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 74.5
+  "mean_plddt": 74.5,
+  "also": [
+   "Adhesion G protein-coupled receptor F5",
+   "G protein-coupled receptor 116",
+   "GPR116",
+   "KIAA0758"
+  ]
  },
  {
   "entry": "agrg1_human",
@@ -3197,7 +5536,14 @@
   "family": "ADGRG",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 77.88
+  "mean_plddt": 77.88,
+  "also": [
+   "Adhesion G protein-coupled receptor G1",
+   "G protein-coupled receptor 56",
+   "GPR56",
+   "TM7LN4",
+   "TM7XN1"
+  ]
  },
  {
   "entry": "agrg2_human",
@@ -3207,7 +5553,16 @@
   "family": "ADGRG",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 62.06
+  "mean_plddt": 62.06,
+  "also": [
+   "Adhesion G protein-coupled receptor G2",
+   "G protein-coupled receptor 64",
+   "Human epididymis-specific protein 6",
+   "He6",
+   "GPR64",
+   "HE6",
+   "TM7LN2"
+  ]
  },
  {
   "entry": "agrg3_human",
@@ -3217,7 +5572,13 @@
   "family": "ADGRG",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 80.12
+  "mean_plddt": 80.12,
+  "also": [
+   "Adhesion G protein-coupled receptor G3",
+   "G protein-coupled receptor 97",
+   "GPR97",
+   "PGR26"
+  ]
  },
  {
   "entry": "agrg5_human",
@@ -3227,7 +5588,14 @@
   "family": "ADGRG",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 82.38
+  "mean_plddt": 82.38,
+  "also": [
+   "Adhesion G protein-coupled receptor G5",
+   "G protein-coupled receptor 114",
+   "G protein-coupled receptor PGR27",
+   "GPR114",
+   "PGR27"
+  ]
  },
  {
   "entry": "agrg6_human",
@@ -3237,7 +5605,16 @@
   "family": "ADGRG",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 73.75
+  "mean_plddt": 73.75,
+  "also": [
+   "Adhesion G protein-coupled receptor G6",
+   "Developmentally regulated G protein-coupled receptor",
+   "G protein-coupled receptor 126",
+   "Vascular inducible G protein-coupled receptor",
+   "DREG",
+   "GPR126",
+   "VIGR"
+  ]
  },
  {
   "entry": "agrg7_human",
@@ -3247,7 +5624,12 @@
   "family": "ADGRG",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 80.44
+  "mean_plddt": 80.44,
+  "also": [
+   "Adhesion G protein-coupled receptor G7",
+   "G protein-coupled receptor 128",
+   "GPR128"
+  ]
  },
  {
   "entry": "agrl1_human",
@@ -3257,7 +5639,17 @@
   "family": "ADGRL",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 69.62
+  "mean_plddt": 69.62,
+  "also": [
+   "Adhesion G protein-coupled receptor L1",
+   "Calcium-independent alpha-latrotoxin receptor 1",
+   "CIRL-1",
+   "Latrophilin-1",
+   "Lectomedin-2",
+   "KIAA0821",
+   "LEC2",
+   "LPHN1"
+  ]
  },
  {
   "entry": "agrl2_human",
@@ -3267,7 +5659,19 @@
   "family": "ADGRL",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 69.0
+  "mean_plddt": 69.0,
+  "also": [
+   "Adhesion G protein-coupled receptor L2",
+   "Calcium-independent alpha-latrotoxin receptor 2",
+   "CIRL-2",
+   "Latrophilin homolog 1",
+   "Latrophilin-2",
+   "Lectomedin-1",
+   "KIAA0786",
+   "LEC1",
+   "LPHH1",
+   "LPHN2"
+  ]
  },
  {
   "entry": "agrl3_human",
@@ -3277,7 +5681,17 @@
   "family": "ADGRL",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 69.38
+  "mean_plddt": 69.38,
+  "also": [
+   "Adhesion G protein-coupled receptor L3",
+   "Calcium-independent alpha-latrotoxin receptor 3",
+   "CIRL-3",
+   "Latrophilin-3",
+   "Lectomedin-3",
+   "KIAA0768",
+   "LEC3",
+   "LPHN3"
+  ]
  },
  {
   "entry": "agrl4_human",
@@ -3287,7 +5701,15 @@
   "family": "ADGRL",
   "ligand_type": "Adhesion receptors",
   "class": "B2",
-  "mean_plddt": 81.0
+  "mean_plddt": 81.0,
+  "also": [
+   "Adhesion G protein-coupled receptor L4",
+   "EGF, latrophilin and seven transmembrane domain-containing protein 1",
+   "EGF-TM7-latrophilin-related protein",
+   "ETL protein",
+   "ELTD1",
+   "ETL"
+  ]
  },
  {
   "entry": "gabr1_human",
@@ -3297,7 +5719,16 @@
   "family": "GABAB receptors",
   "ligand_type": "Amino acid receptors",
   "class": "C",
-  "mean_plddt": 84.19
+  "mean_plddt": 84.19,
+  "also": [
+   "Gamma-aminobutyric acid type B receptor subunit 1",
+   "GABA-B receptor 1",
+   "GABA-B-R1",
+   "GABA-BR1",
+   "GABABR1",
+   "Gb1",
+   "GPRC3A"
+  ]
  },
  {
   "entry": "gabr2_human",
@@ -3307,7 +5738,19 @@
   "family": "GABAB receptors",
   "ligand_type": "Amino acid receptors",
   "class": "C",
-  "mean_plddt": 77.75
+  "mean_plddt": 77.75,
+  "also": [
+   "Gamma-aminobutyric acid type B receptor subunit 2",
+   "GABA-B receptor 2",
+   "GABA-B-R2",
+   "GABA-BR2",
+   "GABABR2",
+   "Gb2",
+   "G protein-coupled receptor 51",
+   "HG20",
+   "GPR51",
+   "GPRC3B"
+  ]
  },
  {
   "entry": "grm1_human",
@@ -3317,7 +5760,13 @@
   "family": "Metabotropic glutamate receptors",
   "ligand_type": "Amino acid receptors",
   "class": "C",
-  "mean_plddt": 70.94
+  "mean_plddt": 70.94,
+  "also": [
+   "Metabotropic glutamate receptor 1",
+   "mGluR1",
+   "GPRC1A",
+   "MGLUR1"
+  ]
  },
  {
   "entry": "grm2_human",
@@ -3327,7 +5776,13 @@
   "family": "Metabotropic glutamate receptors",
   "ligand_type": "Amino acid receptors",
   "class": "C",
-  "mean_plddt": 85.69
+  "mean_plddt": 85.69,
+  "also": [
+   "Metabotropic glutamate receptor 2",
+   "mGluR2",
+   "GPRC1B",
+   "MGLUR2"
+  ]
  },
  {
   "entry": "grm3_human",
@@ -3337,7 +5792,13 @@
   "family": "Metabotropic glutamate receptors",
   "ligand_type": "Amino acid receptors",
   "class": "C",
-  "mean_plddt": 85.31
+  "mean_plddt": 85.31,
+  "also": [
+   "Metabotropic glutamate receptor 3",
+   "mGluR3",
+   "GPRC1C",
+   "MGLUR3"
+  ]
  },
  {
   "entry": "grm4_human",
@@ -3347,7 +5808,13 @@
   "family": "Metabotropic glutamate receptors",
   "ligand_type": "Amino acid receptors",
   "class": "C",
-  "mean_plddt": 83.69
+  "mean_plddt": 83.69,
+  "also": [
+   "Metabotropic glutamate receptor 4",
+   "mGluR4",
+   "GPRC1D",
+   "MGLUR4"
+  ]
  },
  {
   "entry": "grm5_human",
@@ -3357,7 +5824,13 @@
   "family": "Metabotropic glutamate receptors",
   "ligand_type": "Amino acid receptors",
   "class": "C",
-  "mean_plddt": 71.06
+  "mean_plddt": 71.06,
+  "also": [
+   "Metabotropic glutamate receptor 5",
+   "mGluR5",
+   "GPRC1E",
+   "MGLUR5"
+  ]
  },
  {
   "entry": "grm6_human",
@@ -3367,7 +5840,13 @@
   "family": "Metabotropic glutamate receptors",
   "ligand_type": "Amino acid receptors",
   "class": "C",
-  "mean_plddt": 85.62
+  "mean_plddt": 85.62,
+  "also": [
+   "Metabotropic glutamate receptor 6",
+   "mGluR6",
+   "GPRC1F",
+   "MGLUR6"
+  ]
  },
  {
   "entry": "grm7_human",
@@ -3377,7 +5856,13 @@
   "family": "Metabotropic glutamate receptors",
   "ligand_type": "Amino acid receptors",
   "class": "C",
-  "mean_plddt": 84.38
+  "mean_plddt": 84.38,
+  "also": [
+   "Metabotropic glutamate receptor 7",
+   "mGluR7",
+   "GPRC1G",
+   "MGLUR7"
+  ]
  },
  {
   "entry": "grm8_human",
@@ -3387,7 +5872,13 @@
   "family": "Metabotropic glutamate receptors",
   "ligand_type": "Amino acid receptors",
   "class": "C",
-  "mean_plddt": 84.06
+  "mean_plddt": 84.06,
+  "also": [
+   "Metabotropic glutamate receptor 8",
+   "mGluR8",
+   "GPRC1H",
+   "MGLUR8"
+  ]
  },
  {
   "entry": "mglyr_human",
@@ -3397,7 +5888,12 @@
   "family": "Metabotropic glycine receptors",
   "ligand_type": "Amino acid receptors",
   "class": "C",
-  "mean_plddt": 58.03
+  "mean_plddt": 58.03,
+  "also": [
+   "Metabotropic glycine receptor",
+   "G protein-coupled receptor 158",
+   "KIAA1136"
+  ]
  },
  {
   "entry": "casr_human",
@@ -3407,7 +5903,16 @@
   "family": "Calcium-sensing receptors",
   "ligand_type": "Ion receptors",
   "class": "C",
-  "mean_plddt": 75.69
+  "mean_plddt": 75.69,
+  "also": [
+   "Extracellular calcium-sensing receptor",
+   "CaR",
+   "hCasR",
+   "Parathyroid cell calcium-sensing receptor 1",
+   "PCaR1",
+   "GPRC2A",
+   "PCAR1"
+  ]
  },
  {
   "entry": "gp156_human",
@@ -3417,7 +5922,14 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "C",
-  "mean_plddt": 55.47
+  "mean_plddt": 55.47,
+  "also": [
+   "Probable G protein-coupled receptor 156",
+   "G protein-coupled receptor PGR28",
+   "GABAB-related G protein-coupled receptor",
+   "GABABL",
+   "PGR28"
+  ]
  },
  {
   "entry": "gp179_human",
@@ -3427,7 +5939,14 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "C",
-  "mean_plddt": 42.78
+  "mean_plddt": 42.78,
+  "also": [
+   "Probable G protein-coupled receptor 179",
+   "Probable G protein-coupled receptor 158-like 1",
+   "GPR158-like",
+   "GPR158L",
+   "GPR158L1"
+  ]
  },
  {
   "entry": "rai3_human",
@@ -3437,7 +5956,18 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "C",
-  "mean_plddt": 77.94
+  "mean_plddt": 77.94,
+  "also": [
+   "Retinoic acid-induced protein 3",
+   "G protein-coupled receptor family C group 5 member A",
+   "Phorbol ester induced gene 1",
+   "PEIG-1",
+   "Retinoic acid-induced gene 1 protein",
+   "RAIG-1",
+   "GPCR5A",
+   "RAI3",
+   "RAIG1"
+  ]
  },
  {
   "entry": "gpc5b_human",
@@ -3447,7 +5977,14 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "C",
-  "mean_plddt": 74.38
+  "mean_plddt": 74.38,
+  "also": [
+   "G protein-coupled receptor family C group 5 member B",
+   "A-69G12.1",
+   "Retinoic acid-induced gene 2 protein",
+   "RAIG-2",
+   "RAIG2"
+  ]
  },
  {
   "entry": "gpc5c_human",
@@ -3457,7 +5994,13 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "C",
-  "mean_plddt": 70.81
+  "mean_plddt": 70.81,
+  "also": [
+   "G protein-coupled receptor family C group 5 member C",
+   "Retinoic acid-induced gene 3 protein",
+   "RAIG-3",
+   "RAIG3"
+  ]
  },
  {
   "entry": "gpc5d_human",
@@ -3467,7 +6010,10 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "C",
-  "mean_plddt": 76.06
+  "mean_plddt": 76.06,
+  "also": [
+   "G protein-coupled receptor family C group 5 member D"
+  ]
  },
  {
   "entry": "gpc6a_human",
@@ -3477,7 +6023,13 @@
   "family": "Orphan receptors",
   "ligand_type": "Orphan receptors",
   "class": "C",
-  "mean_plddt": 84.06
+  "mean_plddt": 84.06,
+  "also": [
+   "G protein-coupled receptor family C group 6 member A",
+   "hGPRC6A",
+   "G protein-coupled receptor GPCR33",
+   "hGPCR33"
+  ]
  },
  {
   "entry": "ts1r1_human",
@@ -3487,7 +6039,14 @@
   "family": "Taste 1 receptors",
   "ligand_type": "Tastant receptors",
   "class": "C",
-  "mean_plddt": 88.38
+  "mean_plddt": 88.38,
+  "also": [
+   "Taste receptor type 1 member 1",
+   "G protein-coupled receptor 70",
+   "GPR70",
+   "T1R1",
+   "TR1"
+  ]
  },
  {
   "entry": "ts1r2_human",
@@ -3497,7 +6056,15 @@
   "family": "Taste 1 receptors",
   "ligand_type": "Tastant receptors",
   "class": "C",
-  "mean_plddt": 86.0
+  "mean_plddt": 86.0,
+  "also": [
+   "Taste receptor type 1 member 2",
+   "G protein-coupled receptor 71",
+   "Sweet taste receptor T1R2",
+   "GPR71",
+   "T1R2",
+   "TR2"
+  ]
  },
  {
   "entry": "ts1r3_human",
@@ -3507,7 +6074,13 @@
   "family": "Taste 1 receptors",
   "ligand_type": "Tastant receptors",
   "class": "C",
-  "mean_plddt": 87.06
+  "mean_plddt": 87.06,
+  "also": [
+   "Taste receptor type 1 member 3",
+   "Sweet taste receptor T1R3",
+   "T1R3",
+   "TR3"
+  ]
  },
  {
   "entry": "smo_human",
@@ -3517,7 +6090,12 @@
   "family": "Oxysterol receptors",
   "ligand_type": "Protein receptors",
   "class": "F",
-  "mean_plddt": 72.75
+  "mean_plddt": 72.75,
+  "also": [
+   "Protein smoothened",
+   "Protein Gx",
+   "SMOH"
+  ]
  },
  {
   "entry": "fzd1_human",
@@ -3527,7 +6105,13 @@
   "family": "WNT receptors",
   "ligand_type": "Protein receptors",
   "class": "F",
-  "mean_plddt": 78.19
+  "mean_plddt": 78.19,
+  "also": [
+   "Frizzled-1",
+   "Fz-1",
+   "hFz1",
+   "FzE1"
+  ]
  },
  {
   "entry": "fzd10_human",
@@ -3537,7 +6121,14 @@
   "family": "WNT receptors",
   "ligand_type": "Protein receptors",
   "class": "F",
-  "mean_plddt": 80.62
+  "mean_plddt": 80.62,
+  "also": [
+   "Frizzled-10",
+   "Fz-10",
+   "hFz10",
+   "FzE7",
+   "CD350"
+  ]
  },
  {
   "entry": "fzd2_human",
@@ -3547,7 +6138,13 @@
   "family": "WNT receptors",
   "ligand_type": "Protein receptors",
   "class": "F",
-  "mean_plddt": 83.44
+  "mean_plddt": 83.44,
+  "also": [
+   "Frizzled-2",
+   "Fz-2",
+   "hFz2",
+   "FzE2"
+  ]
  },
  {
   "entry": "fzd3_human",
@@ -3557,7 +6154,12 @@
   "family": "WNT receptors",
   "ligand_type": "Protein receptors",
   "class": "F",
-  "mean_plddt": 75.5
+  "mean_plddt": 75.5,
+  "also": [
+   "Frizzled-3",
+   "Fz-3",
+   "hFz3"
+  ]
  },
  {
   "entry": "fzd4_human",
@@ -3567,7 +6169,14 @@
   "family": "WNT receptors",
   "ligand_type": "Protein receptors",
   "class": "F",
-  "mean_plddt": 84.31
+  "mean_plddt": 84.31,
+  "also": [
+   "Frizzled-4",
+   "Fz-4",
+   "hFz4",
+   "FzE4",
+   "CD344"
+  ]
  },
  {
   "entry": "fzd5_human",
@@ -3577,7 +6186,14 @@
   "family": "WNT receptors",
   "ligand_type": "Protein receptors",
   "class": "F",
-  "mean_plddt": 81.62
+  "mean_plddt": 81.62,
+  "also": [
+   "Frizzled-5",
+   "Fz-5",
+   "hFz5",
+   "FzE5",
+   "C2orf31"
+  ]
  },
  {
   "entry": "fzd6_human",
@@ -3587,7 +6203,12 @@
   "family": "WNT receptors",
   "ligand_type": "Protein receptors",
   "class": "F",
-  "mean_plddt": 72.38
+  "mean_plddt": 72.38,
+  "also": [
+   "Frizzled-6",
+   "Fz-6",
+   "hFz6"
+  ]
  },
  {
   "entry": "fzd7_human",
@@ -3597,7 +6218,13 @@
   "family": "WNT receptors",
   "ligand_type": "Protein receptors",
   "class": "F",
-  "mean_plddt": 83.19
+  "mean_plddt": 83.19,
+  "also": [
+   "Frizzled-7",
+   "Fz-7",
+   "hFz7",
+   "FzE3"
+  ]
  },
  {
   "entry": "fzd8_human",
@@ -3607,7 +6234,12 @@
   "family": "WNT receptors",
   "ligand_type": "Protein receptors",
   "class": "F",
-  "mean_plddt": 74.5
+  "mean_plddt": 74.5,
+  "also": [
+   "Frizzled-8",
+   "Fz-8",
+   "hFz8"
+  ]
  },
  {
   "entry": "fzd9_human",
@@ -3617,7 +6249,15 @@
   "family": "WNT receptors",
   "ligand_type": "Protein receptors",
   "class": "F",
-  "mean_plddt": 80.94
+  "mean_plddt": 80.94,
+  "also": [
+   "Frizzled-9",
+   "Fz-9",
+   "hFz9",
+   "FzE6",
+   "CD349",
+   "FZD3"
+  ]
  },
  {
   "entry": "ta2r1_human",
@@ -3627,7 +6267,13 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 80.06
+  "mean_plddt": 80.06,
+  "also": [
+   "Taste receptor type 2 member 1",
+   "T2R1",
+   "Taste receptor family B member 7",
+   "TRB7"
+  ]
  },
  {
   "entry": "t2r10_human",
@@ -3637,7 +6283,13 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 87.19
+  "mean_plddt": 87.19,
+  "also": [
+   "Taste receptor type 2 member 10",
+   "T2R10",
+   "Taste receptor family B member 2",
+   "TRB2"
+  ]
  },
  {
   "entry": "t2r13_human",
@@ -3647,7 +6299,13 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 88.12
+  "mean_plddt": 88.12,
+  "also": [
+   "Taste receptor type 2 member 13",
+   "T2R13",
+   "Taste receptor family B member 3",
+   "TRB3"
+  ]
  },
  {
   "entry": "t2r14_human",
@@ -3657,7 +6315,13 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 81.75
+  "mean_plddt": 81.75,
+  "also": [
+   "Taste receptor type 2 member 14",
+   "T2R14",
+   "Taste receptor family B member 1",
+   "TRB1"
+  ]
  },
  {
   "entry": "t2r16_human",
@@ -3667,7 +6331,11 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 82.5
+  "mean_plddt": 82.5,
+  "also": [
+   "Taste receptor type 2 member 16",
+   "T2R16"
+  ]
  },
  {
   "entry": "t2r19_human",
@@ -3677,7 +6345,15 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 84.94
+  "mean_plddt": 84.94,
+  "also": [
+   "Taste receptor type 2 member 19",
+   "Taste receptor type 2 member 23",
+   "Taste receptor type 2 member 48",
+   "T2R48",
+   "TAS2R23",
+   "TAS2R48"
+  ]
  },
  {
   "entry": "t2r20_human",
@@ -3687,7 +6363,15 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 87.12
+  "mean_plddt": 87.12,
+  "also": [
+   "Taste receptor type 2 member 20",
+   "Taste receptor type 2 member 49",
+   "T2R49",
+   "Taste receptor type 2 member 56",
+   "T2R56",
+   "TAS2R49"
+  ]
  },
  {
   "entry": "ta2r3_human",
@@ -3697,7 +6381,11 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 87.0
+  "mean_plddt": 87.0,
+  "also": [
+   "Taste receptor type 2 member 3",
+   "T2R3"
+  ]
  },
  {
   "entry": "t2r30_human",
@@ -3707,7 +6395,14 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 85.38
+  "mean_plddt": 85.38,
+  "also": [
+   "Taste receptor type 2 member 30",
+   "T2R30",
+   "Taste receptor type 2 member 47",
+   "T2R47",
+   "TAS2R47"
+  ]
  },
  {
   "entry": "t2r31_human",
@@ -3717,7 +6412,16 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 87.62
+  "mean_plddt": 87.62,
+  "also": [
+   "Taste receptor type 2 member 31",
+   "T2R31",
+   "Taste receptor type 2 member 44",
+   "T2R44",
+   "Taste receptor type 2 member 53",
+   "T2R53",
+   "TAS2R44"
+  ]
  },
  {
   "entry": "t2r38_human",
@@ -3727,7 +6431,15 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 82.25
+  "mean_plddt": 82.25,
+  "also": [
+   "Taste receptor type 2 member 38",
+   "T2R38",
+   "PTC bitter taste receptor",
+   "Taste receptor type 2 member 61",
+   "T2R61",
+   "PTC"
+  ]
  },
  {
   "entry": "t2r39_human",
@@ -3737,7 +6449,13 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 81.25
+  "mean_plddt": 81.25,
+  "also": [
+   "Taste receptor type 2 member 39",
+   "T2R39",
+   "Taste receptor type 2 member 57",
+   "T2R57"
+  ]
  },
  {
   "entry": "ta2r4_human",
@@ -3747,7 +6465,11 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 84.81
+  "mean_plddt": 84.81,
+  "also": [
+   "Taste receptor type 2 member 4",
+   "T2R4"
+  ]
  },
  {
   "entry": "t2r40_human",
@@ -3757,7 +6479,15 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 81.06
+  "mean_plddt": 81.06,
+  "also": [
+   "Taste receptor type 2 member 40",
+   "T2R40",
+   "G protein-coupled receptor 60",
+   "Taste receptor type 2 member 58",
+   "T2R58",
+   "GPR60"
+  ]
  },
  {
   "entry": "t2r41_human",
@@ -3767,7 +6497,13 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 85.25
+  "mean_plddt": 85.25,
+  "also": [
+   "Taste receptor type 2 member 41",
+   "T2R41",
+   "Taste receptor type 2 member 59",
+   "T2R59"
+  ]
  },
  {
   "entry": "t2r42_human",
@@ -3777,7 +6513,14 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 80.56
+  "mean_plddt": 80.56,
+  "also": [
+   "Taste receptor type 2 member 42",
+   "T2R42",
+   "Taste receptor type 2 member 55",
+   "T2R55",
+   "TAS2R55"
+  ]
  },
  {
   "entry": "t2r43_human",
@@ -3787,7 +6530,13 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 86.75
+  "mean_plddt": 86.75,
+  "also": [
+   "Taste receptor type 2 member 43",
+   "T2R43",
+   "Taste receptor type 2 member 52",
+   "T2R52"
+  ]
  },
  {
   "entry": "t2r45_human",
@@ -3797,7 +6546,13 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 86.5
+  "mean_plddt": 86.5,
+  "also": [
+   "Taste receptor type 2 member 45",
+   "T2R45",
+   "G protein-coupled receptor 59",
+   "GPR59"
+  ]
  },
  {
   "entry": "t2r46_human",
@@ -3807,7 +6562,13 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 86.06
+  "mean_plddt": 86.06,
+  "also": [
+   "Taste receptor type 2 member 46",
+   "T2R46",
+   "Taste receptor type 2 member 54",
+   "T2R54"
+  ]
  },
  {
   "entry": "ta2r5_human",
@@ -3817,7 +6578,11 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 80.12
+  "mean_plddt": 80.12,
+  "also": [
+   "Taste receptor type 2 member 5",
+   "T2R5"
+  ]
  },
  {
   "entry": "t2r50_human",
@@ -3827,7 +6592,13 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 85.06
+  "mean_plddt": 85.06,
+  "also": [
+   "Taste receptor type 2 member 50",
+   "T2R50",
+   "Taste receptor type 2 member 51",
+   "T2R51"
+  ]
  },
  {
   "entry": "t2r60_human",
@@ -3837,7 +6608,13 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 77.88
+  "mean_plddt": 77.88,
+  "also": [
+   "Taste receptor type 2 member 60",
+   "T2R60",
+   "Taste receptor type 2 member 56",
+   "T2R56"
+  ]
  },
  {
   "entry": "ta2r7_human",
@@ -3847,7 +6624,13 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 84.81
+  "mean_plddt": 84.81,
+  "also": [
+   "Taste receptor type 2 member 7",
+   "T2R7",
+   "Taste receptor family B member 4",
+   "TRB4"
+  ]
  },
  {
   "entry": "ta2r8_human",
@@ -3857,7 +6640,13 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 81.81
+  "mean_plddt": 81.81,
+  "also": [
+   "Taste receptor type 2 member 8",
+   "T2R8",
+   "Taste receptor family B member 5",
+   "TRB5"
+  ]
  },
  {
   "entry": "ta2r9_human",
@@ -3867,6 +6656,12 @@
   "family": "Taste 2 receptors",
   "ligand_type": "Tastant receptors",
   "class": "T2",
-  "mean_plddt": 82.81
+  "mean_plddt": 82.81,
+  "also": [
+   "Taste receptor type 2 member 9",
+   "T2R9",
+   "Taste receptor family B member 6",
+   "TRB6"
+  ]
  }
 ]

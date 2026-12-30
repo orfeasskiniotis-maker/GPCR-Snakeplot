@@ -30,13 +30,19 @@ export async function createViewer3D(el, { onPick }) {
 
   // Turn the model so it matches the snake plot: membrane horizontal,
   // extracellular side up, TM1 on the left. The vectors come from the pipeline.
-  function orient(durationMs = 0) {
+  // whole: fit everything that is shown, otherwise the helix bundle. The camera is set through Mol*'s own reset,
+  // because Mol* still resets it to the whole model a moment after a load, which would undo a direct change.
+  function orient({ durationMs = 0, whole = false } = {}) {
     const v = model?.view;
     if (!v) return plugin.managers.camera.reset();
-    const camera = plugin.canvas3d.camera;
-    const distance = 95;  // Å from the bundle centre, enough to fit the TM bundle
-    const position = v.target.map((t, i) => t + v.toward_camera[i] * distance);
-    camera.setState({ ...camera.getSnapshot(), target: v.target, position, up: v.up }, durationMs);
+    plugin.canvas3d.requestCameraReset({ durationMs, snapshot: (scene, camera) => {
+      const { center, radius } = scene.boundingSphereVisible;
+      if (whole) return camera.getFocus(center, radius, v.up, v.toward_camera.map(x => -x));
+      const { width, height } = camera.viewport, slope = Math.tan(camera.state.fov / 2);
+      const distance = Math.max(BUNDLE.height / 2 / slope, BUNDLE.width / 2 / slope / (width / height || 1));
+      return { target: v.target, position: v.target.map((t, i) => t + v.toward_camera[i] * distance), up: v.up,
+        radius: radius + Math.hypot(...v.target.map((t, i) => t - center[i])) };   // so that nothing is cut off
+    } });
   }
 
   // Mol* can draw the residue in focus and its neighbours itself, but only with their backbone and in the
@@ -89,7 +95,7 @@ export async function createViewer3D(el, { onPick }) {
     models = list;
     painted = [];
     own = list.map((m, i) => ribbon(i).map(c => c.representations[0]?.cell.transform.params.colorTheme)[0]);
-    if (camera) plugin.canvas3d.camera.setState(camera, 0); else orient();
+    if (camera) plugin.canvas3d.requestCameraReset({ snapshot: camera, durationMs: 0 }); else orient();
   }
   const current = () => plugin.managers.structure.hierarchy.current.structures;
 
@@ -274,6 +280,8 @@ export async function createViewer3D(el, { onPick }) {
       if (c) plugin.managers.structure.hierarchy.toggleVisibility([c], on ? 'show' : 'hide');
     },
     resize() { viewer.handleResize(); },
+    // Turn back to the opening view, of the helix bundle or of the whole model.
+    look: ({ whole = false } = {}) => models.length && orient({ whole, durationMs: 400 }),
     // Everything that is marked in 3D, replacing what was marked before:
     //   atoms   [{ index, seq, color }] side chains as sticks coloured by atom, with carbons in `color` (0xRRGGBB)
     //   tint    [{ index, seq }]        painted in Mol*'s selection colour (motifs)
@@ -309,6 +317,7 @@ export async function createViewer3D(el, { onPick }) {
   };
 }
 
+const BUNDLE = { width: 62, height: 78 };   // Å, what the opening view shows
 const MAX_MODELS = 5;   // four compared
 // Mol*'s colouring by atom (oxygen red, nitrogen blue, sulphur yellow) with this carbon colour.
 const atomColors = carbon => ({ color: 'element-symbol', colorParams: { carbonColor: { name: 'uniform', params: { value: carbon } } } });
