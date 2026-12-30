@@ -21,11 +21,10 @@
 // Every bead carries d.rs: its residue in the receptor and in each partner, in
 // that order (null where there is none). onHover and onClick receive that list and the event.
 import { layoutPlot, boxWidth } from './layout.js';
-import { shapePath } from './loops.js';
+import { shapePath, BEAD as R } from './loops.js';
 import { inMotif } from './motifs.js';
 import { fillFor, isDark, plddtColor } from './colors.js';
 
-const R = 8.5;   // bead radius (px)
 const PAD = 24;  // margin around the drawing
 
 // frame: optional {x0, x1, y0, y1} the drawing must cover. Passing the same
@@ -187,15 +186,24 @@ export function createSnakePlot(svgEl, receptor, template, {
       .attr('style', d => (textColor(d) ? `fill:${textColor(d)}` : null));
     const halves = beads.filter(split);
     halves.append('line').attr('class', 'split').attr('y1', -R + 1.5).attr('y2', R - 1.5);
-    halves.append('text').attr('class', 'half').attr('x', -3.4).attr('fill', colors[0]).text(d => d.r.aa);
-    halves.append('text').attr('class', 'half').attr('x', 3.4).attr('fill', colors[1]).text(d => d.rs[1].aa);
+    halves.append('text').attr('class', 'half').attr('x', -4.8).attr('fill', colors[0]).text(d => d.r.aa);
+    halves.append('text').attr('class', 'half').attr('x', 4.8).attr('fill', colors[1]).text(d => d.rs[1].aa);
 
     beads.each(function (d) { ring(this, d.rs, radius(d)); });
 
     // Mark the x50 reference residue of each helix with its generic number.
+    // It goes inside the helix, where the other beads are higher or lower. Helix 8 lies flat: its label goes above or below.
     items.filter(d => /^[1-8]x50$/.test(d.r.generic)).forEach(d => {
-      svg.append('text').attr('class', 'x50-label')
-        .attr('x', d.x - R - 3).attr('y', d.y + 3).attr('text-anchor', 'end').text(d.r.generic);
+      const label = svg.append('text').attr('class', 'x50-label').text(d.r.generic);
+      if (d.r.segment === 'H8') {
+        const y8 = d3.mean(own.filter(b => b.r.segment === 'H8'), b => b.y);
+        label.attr('x', d.x).attr('y', d.y < y8 ? d.y - R - 4 : d.y + R + 11).attr('text-anchor', 'middle');
+        return;
+      }
+      let side = d.x < template.helices[d.r.generic[0]].X ? 1 : -1;
+      const taken = own.some(b => Math.abs(b.y - d.y) < R + 5 && (b.x - d.x) * side > 0 && (b.x - d.x) * side < 2 * R + 26);
+      if (taken) side = -side;   // the extra residue of a bulge is there
+      label.attr('x', d.x + side * (R + 3)).attr('y', d.y + 3).attr('text-anchor', side > 0 ? 'start' : 'end');
     });
 
     beads
@@ -231,7 +239,7 @@ export function createSnakePlot(svgEl, receptor, template, {
     const g = layer.selectAll('g.shape').data(shapes.filter(d => d.type !== 'C' || !d.open)).join('g')
       .attr('class', d => `shape shape-${d.type}${d.open ? '' : ' symbol'}`);
     g.filter(d => d.type !== 'C').append('path').attr('class', 'shape-body').attr('d', shapePath)
-      .style('stroke-width', d => (d.type === 'H' ? (d.open ? 11 : 4) * d.s : null))
+      .style('stroke-width', d => (d.type === 'H' ? (d.open ? 15 : 4) * d.s : null))
       .each(function (d) {
         const mean = d3.mean(d.element.residues, r => r.plddt);
         const color = overlay ? groupColors[d.k] : !d.open && state.color === 'plddt' && mean != null ? plddtColor(mean) : null;
@@ -419,7 +427,7 @@ const span = residues => `residues ${residues[0].seq}–${residues[residues.leng
 export function bounds(points, half, frame = null) {
   const xs = points.map(d => d.x), ys = points.map(d => d.y);
   const b = {
-    x0: Math.min(...xs) - PAD - 40, x1: Math.max(...xs) + PAD,
+    x0: Math.min(...xs) - PAD - 16, x1: Math.max(...xs) + PAD,
     y0: Math.min(...ys, -half) - PAD - 26, y1: Math.max(...ys, half) + PAD,
   };
   if (frame) {

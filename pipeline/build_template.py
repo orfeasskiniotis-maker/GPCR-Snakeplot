@@ -39,8 +39,11 @@ alphafold (fallback when a class has too few structures)
 Usage:
     python build_template.py adrb2_human A                 # experimental, falls back to AlphaFold
     python build_template.py t2r46_human T2 --alphafold    # AlphaFold only
+    python build_template.py --redraw                      # after changing the drawing constants: new
+                                                           # slots for every class, same measurements
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -53,11 +56,14 @@ from generic_numbers import parse
 OUT = Path(__file__).parent.parent / "site" / "data" / "templates"
 
 # Drawing constants (SVG pixels). y = 0 is the membrane centre, up is outside.
-PX_PER_A = 12.0        # vertical scale: 1.5 A rise per residue -> 18 px
+BEAD = 12.0            # radius of a residue's circle; the same as BEAD in site/js/loops.js
+TOUCH = 2 * BEAD + 1.2 # closest that two residues of a helix may be: the circles with their outline just touch
+PX_PER_A = 16.8        # vertical scale: 1.5 A rise per residue -> 25.2 px, so that neighbours touch
 RISE_A = 1.5           # alpha-helix rise per residue
 TURN_DEG = 100.0       # alpha-helix turn per residue
 HELIX_R = 20.0         # drawn helix radius
 COLUMN = 82.0          # distance between helix columns
+H8_MIN_STEP = 14.0     # helix 8: at least this far along the membrane per residue
 MEMBRANE_HALF_A = 15.0 # half the hydrophobic thickness when there is no OPM value (~30 A)
 MIN_STRUCTURES = 4     # fewer usable experimental structures than this -> AlphaFold
 
@@ -136,7 +142,44 @@ def alphafold_params(entry_name):
     return helix_params(tm, ca, normal, centre), f"AlphaFold model of {accession}"
 
 
+def bulge_place(helices, h, p, place):
+    """Where to draw the extra residue of a bulge after position p, so that it covers no other residue.
+
+    It has almost the same height and angle as residue p. So it goes to the nearest free spot
+    beside the chain, as close as possible to the middle between p and p + 1.
+    """
+    a, b = place(h, p), place(h, p + 1)
+    middle = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    others = [place(h, q) for q in range(p - 4, p + 6)]
+    spots = [(helices[h]["X"] + dx, middle[1] + dy) for dx in range(-32, 33) for dy in range(-30, 31)]
+    free = [s for s in spots if all(math.dist(s, o) >= TOUCH for o in others)]
+    return min(free, key=lambda s: math.dist(s, middle))
+
+
+def helix8_steps(positions, theta):
+    """Distance along the membrane of each helix 8 residue from the first one.
+
+    Helix 8 lies on its side, and a helix seen from the side is wide enough that neighbours can
+    partly sit above each other. Each residue goes as far left as it can without covering another.
+    """
+    placed = []
+    for p in positions:
+        y = HELIX_R * math.sin(math.radians(theta(p)))
+        x = placed[-1][0] + H8_MIN_STEP if placed else 0.0
+        for px, py in placed[-4:]:
+            if abs(y - py) < TOUCH:
+                x = max(x, px + math.sqrt(TOUCH ** 2 - (y - py) ** 2))
+        placed.append((x, y))
+    return dict(zip(positions, placed))
+
+
 def make_slots(helices, membrane_half_a):
+    def place(h, p):
+        prm = helices[h]
+        theta = math.radians(prm["phi"] + TURN_DEG * prm["dir"] * (p - 50))
+        z = prm["Z50_A"] + RISE_A * prm["dir"] * (p - 50)
+        return prm["X"] + HELIX_R * math.sin(theta), -z * PX_PER_A
+
     # Slots for every position x5-x95 (GPCRdb helices can run that far), plus a bulge slot after each one
     # (x55 -> bulge 551 at 55.1), so any receptor's bulges have a place.
     slots = {}
@@ -144,22 +187,25 @@ def make_slots(helices, membrane_half_a):
         # (bulges only after two-digit positions: "x51" must stay position 51, not 5.1)
         for p in list(range(5, 96)) + [q + 0.1 for q in range(10, 95)]:
             theta = prm["phi"] + TURN_DEG * prm["dir"] * (p - 50)
-            z = prm["Z50_A"] + RISE_A * prm["dir"] * (p - 50)
+            x, y = place(h, p) if p == int(p) else bulge_place(helices, h, int(p), place)
             key = f"{h}x{int(p)}" if p == int(p) else f"{h}x{int(p)}{round((p % 1) * 10)}"
             slots[key] = {
-                "x": round(prm["X"] + HELIX_R * np.sin(np.radians(theta)), 1),
-                "y": round(-z * PX_PER_A, 1),
+                "x": round(x, 1),
+                "y": round(y, 1),
                 "helix": h,
                 "front": bool(np.cos(np.radians(theta)) > 0),
             }
 
     # Helix 8 lies flat along the inner membrane surface, to the right of TM7.
     h8_y = (membrane_half_a + 4) * PX_PER_A
-    for p in range(40, 86):   # Class B1 helix 8 runs to about 8x72
+    positions = range(40, 86)   # Class B1 helix 8 runs to about 8x72
+    steps = helix8_steps(positions, lambda p: TURN_DEG * (p - 47))
+    for p in positions:
         theta = TURN_DEG * (p - 47)
+        x, y = steps[p]
         slots[f"8x{p}"] = {
-            "x": round(helices[7]["X"] + 60 + (p - 47) * RISE_A * PX_PER_A, 1),
-            "y": round(h8_y + 0.5 * HELIX_R * np.sin(np.radians(theta)), 1),
+            "x": round(helices[7]["X"] + 60 + x - steps[47][0], 1),
+            "y": round(h8_y + y, 1),
             "helix": 8,
             "front": bool(np.cos(np.radians(theta)) > 0),
         }
@@ -211,7 +257,24 @@ def build(entry_name, gpcr_class, force_alphafold=False):
         print(f"  TM{h}: Z50 {prm['Z50_A']:+.1f} A, phase {prm['phi']:+.0f} deg, dir {prm['dir']:+d}{spread}")
 
 
+def redraw():
+    """Give every template new slots, from the measurements it already holds."""
+    for path in sorted(OUT.glob("class*.json")):
+        template = json.loads(path.read_text())
+        helices = {int(h): prm for h, prm in template["helices"].items()}
+        for h, prm in helices.items():
+            prm["X"] = (h - 1) * COLUMN
+        half_a = template["membrane_half_A"]
+        template.update(px_per_A=PX_PER_A, membrane_half_px=round(half_a * PX_PER_A, 1), helices=helices,
+                        slots=make_slots(helices, half_a))
+        path.write_text(json.dumps(template, indent=1))
+        print(f"redrew {path}")
+
+
 if __name__ == "__main__":
+    if "--redraw" in sys.argv:
+        redraw()
+        sys.exit()
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     build(args[0] if args else "adrb2_human", args[1] if len(args) > 1 else "A",
           force_alphafold="--alphafold" in sys.argv)
