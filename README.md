@@ -1,4 +1,4 @@
-# GPCR Snake Plot Portal (prototype)
+# GPCR3D (prototype)
 
 387 human non-olfactory GPCRs: Class A 286 (NPY6R, a pseudogene without a
 TM7, is skipped), B1 15, B2 28, C 22, F 11, T2 25. Five adhesion receptors
