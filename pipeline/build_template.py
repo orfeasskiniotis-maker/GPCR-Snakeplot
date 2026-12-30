@@ -127,18 +127,29 @@ def helix_params(tm, ca, normal, centre):
     return out
 
 
+def membrane_frame(residues, ca):
+    """Estimate the membrane from an AlphaFold model.
+
+    Returns (tm, axes, x50, normal, centre, bundle): the TM residues, each helix's centre and direction,
+    its x50 C-alpha, the membrane normal pointing out of the cell, the membrane centre (the mean of the
+    x50 C-alphas) and the bundle centre (the mean of the helix centres).
+    """
+    tm = tm_residues(residues, ca)
+    axes = {h: helix_axis(np.array([ca[s] for _, s in v])) for h, v in tm.items()}
+    # TM1 runs inwards, TM2 outwards, ... so flip every other axis and average.
+    normal = sum((-1) ** h * axes[h][1] for h in axes)
+    normal /= np.linalg.norm(normal)
+    x50 = {h: ca[next(s for p, s in v if p == 50)] for h, v in tm.items()}
+    return tm, axes, x50, normal, np.mean(list(x50.values()), axis=0), np.mean([c for c, _ in axes.values()], axis=0)
+
+
 def alphafold_params(entry_name):
     """Helix parameters measured on one AlphaFold model (membrane estimated from the model)."""
     residues = sources.gpcrdb_residues(entry_name)
     accession = sources.gpcrdb_protein(entry_name)["accession"]
     model_path, _ = sources.alphafold_model(accession)
     ca = ca_coords(model_path)
-    tm = tm_residues(residues, ca)
-    axes = {h: helix_axis(np.array([ca[s] for _, s in v])) for h, v in tm.items()}
-    # TM1 runs inwards, TM2 outwards, ... so flip every other axis and average.
-    normal = sum((-1) ** h * axes[h][1] for h in axes)
-    normal /= np.linalg.norm(normal)
-    centre = np.mean([ca[next(s for p, s in v if p == 50)] for v in tm.values()], axis=0)
+    tm, _, _, normal, centre, _ = membrane_frame(residues, ca)
     return helix_params(tm, ca, normal, centre), f"AlphaFold model of {accession}"
 
 

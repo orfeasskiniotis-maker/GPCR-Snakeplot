@@ -134,7 +134,7 @@ function tipRow(r, rec, color) {
   const dot = color ? `<span class="dot" style="background:${color}"></span>` : '';
   const name = escapeHtml(short(rec));
   if (!r) return `<div class="row">${dot}<span class="muted">${name}: no residue here</span></div>`;
-  const facts = [compareMode() ? name : '', r.segment, r.domain?.label, rec.upload ? '' : `pLDDT ${r.plddt ?? '–'}`,
+  const facts = [compareMode() ? name : '', r.segment, r.domain?.label, rec.upload ? '' : r.plddt == null ? 'not in the AlphaFold model' : `pLDDT ${r.plddt}`,
     r.missing ? 'not resolved in this structure' : '', r.mutation ? `${r.mutation}, differs from the human sequence` : '',
     r.fileNumber ? `${escapeHtml(r.fileNumber)} in your file` : ''].filter(Boolean);
   return `<div class="row">${dot}<b>${r.aa}${r.seq}</b> <span class="muted">${r.display || 'no generic number'}</span></div>
@@ -163,6 +163,9 @@ function placeTip(event) {
   if (y + box.height > innerHeight - 8) y = event.clientY - box.height - pad;
   tip.style.left = `${x}px`; tip.style.top = `${y}px`;
 }
+
+// On a touch screen no mouse leaves the residue, so the tooltip would stay where it was.
+addEventListener('scroll', () => { tip.hidden = true; }, { passive: true, capture: true });
 
 // -------------------------------------------------------------- selection
 const selectionLabel = document.getElementById('selection-label');
@@ -499,6 +502,7 @@ function renderTemplateNote() {
       `for an average, so it is measured on one AlphaFold model (${template.reference}).`;
     el.title = '';
   }
+  recs.filter(rec => rec.note).forEach(rec => { el.textContent += ` ${gene(rec)}: ${rec.note}`; });
 }
 
 // The domains of the parts that are open, or all when colouring by domain.
@@ -545,7 +549,7 @@ function renderLegend() {
   if (recs.some(rec => rec.upload?.differences.length)) entries.push('<span><span class="mutation-key">◆</span> Differs from the human sequence</span>');
   activeMotifs().forEach(m => entries.push(m.bonds ? `<span><svg class="key" viewBox="0 0 22 12"><path class="key-disulfide" d="M1 6H21"/></svg>${bondNames()}</span>`
     : `<span><span class="ring" style="border-color:${m.color}"></span>${m.name} (${m.generic.join(', ')})</span>`));
-  view.custom.forEach(g => entries.push(`<span>${sw(g.color)}${escapeHtml(groupName(g))}</span>`));
+  view.custom.forEach(g => entries.push(`${sw(g.color)}${escapeHtml(groupName(g))}</span>`));
   entries.push('<span>Faded = faces the lipids, solid = faces the helix bundle</span>');
   el.innerHTML = entries.join('');
 }
@@ -664,10 +668,11 @@ hlForm.addEventListener('submit', e => {
   const bad = tokens.filter(t => t.kind === 'bad').map(t => t.raw);
   const good = tokens.filter(t => t.kind !== 'bad');
   if (!good.length) { hlStatus.textContent = `Not understood: ${bad.join(', ')}`; return; }
-  const { seqs, missing } = resolveSelection(good, A, true);
+  const { seqs, missing, differ } = resolveSelection(good, A, true);
   const notes = [];
   if (bad.length) notes.push(`not understood: ${bad.join(', ')}`);
   if (missing.length) notes.push(`not in ${short(A)}: ${missing.join(', ')}`);
+  if (differ.length) notes.push(`in ${short(A)}, ${differ.join(', ')}`);
   hlStatus.textContent = `${count(seqs.size)} highlighted` + (notes.length ? ` (${notes.join('; ')})` : '');
   hlInput.value = '';
   addGroup(good);
@@ -725,11 +730,14 @@ function currentSvg() {
 async function runExport(btn, job) {
   const label = btn.textContent;
   btn.disabled = true; btn.textContent = '…';
+  hlStatus.textContent = '';
+  // Say what went wrong next to the Highlight box, where it is seen.
+  const failed = why => { btn.textContent = '!'; hlStatus.textContent = why; };
   try {
     const result = await job();
-    btn.textContent = result === 'saved' ? '✓' : result === 'declined' ? label : '!';
-    if (result !== 'saved' && result !== 'declined') btn.title = String(result);
-  } catch (e) { btn.textContent = '!'; btn.title = e.message; }
+    if (result === 'saved' || result === 'declined') btn.textContent = result === 'saved' ? '✓' : label;
+    else failed(String(result));
+  } catch (e) { failed(`Export failed: ${e.message}`); }
   setTimeout(() => { btn.textContent = label; btn.disabled = false; }, 1200);
 }
 document.getElementById('export-svg').addEventListener('click', e =>
@@ -747,8 +755,8 @@ document.getElementById('export-list').addEventListener('click', e => runExport(
     add(g.text, g.color, rec, r => seqs.has(r.seq));
   }));
   activeMotifs().forEach(m => recs.forEach(rec => add(m.name, m.color, rec, r => inMotif(m, rec, r))));
-  if (rows.length === 1) return 'nothing to list: add a highlight or turn on a motif first';
-  return saveFile(exportName('csv').replace('_snakeplot', '_selection'), toCsv(rows));
+  if (rows.length === 1) return 'Nothing to list yet: add a highlight or turn on a motif first';
+  return saveFile(exportName('csv').replace('_snakeplot', '_selection'), `\uFEFF${toCsv(rows)}`);   // the mark at the start makes Excel read ⁺ and β correctly
 }));
 motifGroup.addEventListener('click', e => {
   const btn = e.target.closest('button');
@@ -802,6 +810,7 @@ async function show(keys) {
   if (!compareMode() && view.color === 'compare') view.color = 'segment';
   updatePlddtButton();
   setOn(document.querySelector('.group[data-control="color"]'), view.color);
+  hlStatus.textContent = '';   // it was about the GPCR shown before
   tabs.show(keys);
   const fromList = document.documentElement.dataset.view !== 'receptor';
   document.documentElement.dataset.view = 'receptor';
@@ -823,19 +832,26 @@ function showIndex() {
   document.getElementById('search').focus();
 }
 
+let routeNotice = false;   // is the notice on screen about the address?
+const tell = text => { notice(text); routeNotice = true; };
 async function route() {
-  const hash = location.hash.slice(1);
+  const hash = location.hash.slice(1).toLowerCase();
+  if (routeNotice) { notice(''); routeNotice = false; }   // it was about the page before this one
   if (hash === 'all') return showIndex();
   // Names that do not exist, repeats and other classes are dropped.
   // An uploaded structure that is no longer here is replaced by the AlphaFold model.
-  const wanted = hash.split('+').filter(k => byEntry.has(entryOf(k)));
+  const asked = hash.split('+').filter(Boolean), wanted = asked.filter(k => byEntry.has(entryOf(k)));
   const names = [...new Set(wanted.map(k => (tabs.exists(k) ? k : entryOf(k))))];
   if (wanted.some(k => !tabs.exists(k))) {
-    history.replaceState(null, '', `#${names.join('+')}`);
-    notice('An uploaded structure is no longer open. Uploads are forgotten when the page is closed or refreshed, unless "Remember" is ticked.');
+    tell('An uploaded structure is no longer open. Uploads are forgotten when the page is closed or refreshed, unless "Remember" is ticked.');
   }
   const classOf = k => byEntry.get(entryOf(k)).class;
   const keys = names.filter(k => classOf(k) === classOf(names[0])).slice(0, MAX_COMPARE);
+  const unknown = asked.filter(k => !wanted.includes(k)).map(entryOf), left = names.filter(k => !keys.includes(k)).map(k => byEntry.get(entryOf(k)).gene);
+  if (unknown.length) tell(`There is no GPCR called ${unknown.join(' or ')} here. Use "+ Add GPCR" to find one.`);
+  else if (left.length) tell(`${left.join(', ')} left out: only up to ${MAX_COMPARE} GPCRs of the same class can be compared.`);
+  // The address then says what is really shown.
+  if (hash && routeNotice) history.replaceState(null, '', `#${(keys.length ? keys : [tabs.firstKey]).join('+')}`);
   try { await show(keys.length ? keys : [tabs.firstKey]); }
   catch (e) {
     console.error(e);

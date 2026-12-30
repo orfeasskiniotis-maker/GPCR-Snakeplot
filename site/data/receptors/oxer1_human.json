@@ -6,6 +6,7 @@
  "class": "Class A (Rhodopsin)",
  "class_template": "A",
  "family": "Leukotriene receptors",
+ "note": "the AlphaFold model lacks residues 1 to 39, which only the GPCRdb sequence has.",
  "model": {
   "file": "data/models/AF-Q8TDS5-F1.cif",
   "id": "AF-Q8TDS5-F1",
@@ -13,23 +14,23 @@
   "mean_plddt": 81.69,
   "view": {
    "target": [
-    -4.52,
-    0.19,
-    -3.12
+    -4.4,
+    0.71,
+    -2.67
    ],
    "up": [
-    0.5317,
-    -0.0734,
-    -0.8437
+    0.6909,
+    0.0076,
+    -0.7229
    ],
    "toward_camera": [
-    0.0086,
-    -0.9957,
-    0.092
+    0.7177,
+    -0.1275,
+    0.6846
    ]
   },
   "superposed_on": "adrb2_human",
-  "rmsd_A": 19.53
+  "rmsd_A": 2.82
  },
  "ss": "----------------------------------------------------------------------------------------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-----HHHHHHHHHHHHHHHHH--HHHHHHHHH-------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH----HHHH--HHHHHHHHHHHHHHHHHHH-HHHH------------------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHHHHH--------------------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH---",
  "disulfides": [
@@ -50,7 +51,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 34.4
+   "plddt": null
   },
   {
    "seq": 2,
@@ -58,7 +59,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 36.4
+   "plddt": null
   },
   {
    "seq": 3,
@@ -66,7 +67,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 37.4
+   "plddt": null
   },
   {
    "seq": 4,
@@ -74,7 +75,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 43.2
+   "plddt": null
   },
   {
    "seq": 5,
@@ -82,7 +83,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 34.2
+   "plddt": null
   },
   {
    "seq": 6,
@@ -90,7 +91,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 42.0
+   "plddt": null
   },
   {
    "seq": 7,
@@ -98,7 +99,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 34.3
+   "plddt": null
   },
   {
    "seq": 8,
@@ -106,7 +107,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 32.2
+   "plddt": null
   },
   {
    "seq": 9,
@@ -114,7 +115,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 40.1
+   "plddt": null
   },
   {
    "seq": 10,
@@ -122,7 +123,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 34.8
+   "plddt": null
   },
   {
    "seq": 11,
@@ -130,7 +131,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 44.2
+   "plddt": null
   },
   {
    "seq": 12,
@@ -138,7 +139,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 36.7
+   "plddt": null
   },
   {
    "seq": 13,
@@ -146,7 +147,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 30.4
+   "plddt": null
   },
   {
    "seq": 14,
@@ -154,7 +155,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 37.2
+   "plddt": null
   },
   {
    "seq": 15,
@@ -162,7 +163,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 38.5
+   "plddt": null
   },
   {
    "seq": 16,
@@ -170,7 +171,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 33.7
+   "plddt": null
   },
   {
    "seq": 17,
@@ -178,7 +179,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 44.4
+   "plddt": null
   },
   {
    "seq": 18,
@@ -186,7 +187,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 37.2
+   "plddt": null
   },
   {
    "seq": 19,
@@ -194,7 +195,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 38.1
+   "plddt": null
   },
   {
    "seq": 20,
@@ -202,7 +203,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 42.2
+   "plddt": null
   },
   {
    "seq": 21,
@@ -210,7 +211,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 38.3
+   "plddt": null
   },
   {
    "seq": 22,
@@ -218,7 +219,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 31.6
+   "plddt": null
   },
   {
    "seq": 23,
@@ -226,7 +227,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 35.4
+   "plddt": null
   },
   {
    "seq": 24,
@@ -234,7 +235,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 42.0
+   "plddt": null
   },
   {
    "seq": 25,
@@ -242,7 +243,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 31.6
+   "plddt": null
   },
   {
    "seq": 26,
@@ -250,7 +251,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 36.5
+   "plddt": null
   },
   {
    "seq": 27,
@@ -258,7 +259,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 34.8
+   "plddt": null
   },
   {
    "seq": 28,
@@ -266,7 +267,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 39.7
+   "plddt": null
   },
   {
    "seq": 29,
@@ -274,7 +275,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 34.7
+   "plddt": null
   },
   {
    "seq": 30,
@@ -282,7 +283,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 39.4
+   "plddt": null
   },
   {
    "seq": 31,
@@ -290,7 +291,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 32.7
+   "plddt": null
   },
   {
    "seq": 32,
@@ -298,7 +299,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 42.0
+   "plddt": null
   },
   {
    "seq": 33,
@@ -306,7 +307,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 33.9
+   "plddt": null
   },
   {
    "seq": 34,
@@ -314,7 +315,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 32.4
+   "plddt": null
   },
   {
    "seq": 35,
@@ -322,7 +323,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 31.4
+   "plddt": null
   },
   {
    "seq": 36,
@@ -330,7 +331,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 36.7
+   "plddt": null
   },
   {
    "seq": 37,
@@ -338,7 +339,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 33.8
+   "plddt": null
   },
   {
    "seq": 38,
@@ -346,7 +347,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 32.4
+   "plddt": null
   },
   {
    "seq": 39,
@@ -354,7 +355,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 38.7
+   "plddt": null
   },
   {
    "seq": 40,
@@ -362,7 +363,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 43.8
+   "plddt": 34.4
   },
   {
    "seq": 41,
@@ -370,7 +371,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 50.2
+   "plddt": 36.4
   },
   {
    "seq": 42,
@@ -378,7 +379,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 59.8
+   "plddt": 37.4
   },
   {
    "seq": 43,
@@ -386,7 +387,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 69.9
+   "plddt": 43.2
   },
   {
    "seq": 44,
@@ -394,7 +395,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 75.0
+   "plddt": 34.2
   },
   {
    "seq": 45,
@@ -402,7 +403,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 76.6
+   "plddt": 42.0
   },
   {
    "seq": 46,
@@ -410,7 +411,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 73.9
+   "plddt": 34.3
   },
   {
    "seq": 47,
@@ -418,7 +419,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 73.9
+   "plddt": 32.2
   },
   {
    "seq": 48,
@@ -426,7 +427,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 70.7
+   "plddt": 40.1
   },
   {
    "seq": 49,
@@ -434,7 +435,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 76.3
+   "plddt": 34.8
   },
   {
    "seq": 50,
@@ -442,7 +443,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 79.8
+   "plddt": 44.2
   },
   {
    "seq": 51,
@@ -450,7 +451,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 83.7
+   "plddt": 36.7
   },
   {
    "seq": 52,
@@ -458,7 +459,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 85.2
+   "plddt": 30.4
   },
   {
    "seq": 53,
@@ -466,7 +467,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 86.0
+   "plddt": 37.2
   },
   {
    "seq": 54,
@@ -474,7 +475,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 88.4
+   "plddt": 38.5
   },
   {
    "seq": 55,
@@ -482,7 +483,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 90.4
+   "plddt": 33.7
   },
   {
    "seq": 56,
@@ -490,7 +491,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 91.8
+   "plddt": 44.4
   },
   {
    "seq": 57,
@@ -498,7 +499,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 93.9
+   "plddt": 37.2
   },
   {
    "seq": 58,
@@ -506,7 +507,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 95.5
+   "plddt": 38.1
   },
   {
    "seq": 59,
@@ -514,7 +515,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 95.1
+   "plddt": 42.2
   },
   {
    "seq": 60,
@@ -522,7 +523,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 95.7
+   "plddt": 38.3
   },
   {
    "seq": 61,
@@ -530,7 +531,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 97.2
+   "plddt": 31.6
   },
   {
    "seq": 62,
@@ -538,7 +539,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 97.1
+   "plddt": 35.4
   },
   {
    "seq": 63,
@@ -546,7 +547,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 97.0
+   "plddt": 42.0
   },
   {
    "seq": 64,
@@ -554,7 +555,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 97.8
+   "plddt": 31.6
   },
   {
    "seq": 65,
@@ -562,7 +563,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 98.1
+   "plddt": 36.5
   },
   {
    "seq": 66,
@@ -570,7 +571,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 97.6
+   "plddt": 34.8
   },
   {
    "seq": 67,
@@ -578,7 +579,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 97.5
+   "plddt": 39.7
   },
   {
    "seq": 68,
@@ -586,7 +587,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 97.9
+   "plddt": 34.7
   },
   {
    "seq": 69,
@@ -594,7 +595,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 97.1
+   "plddt": 39.4
   },
   {
    "seq": 70,
@@ -602,7 +603,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 96.0
+   "plddt": 32.7
   },
   {
    "seq": 71,
@@ -610,7 +611,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 97.4
+   "plddt": 42.0
   },
   {
    "seq": 72,
@@ -618,7 +619,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 97.4
+   "plddt": 33.9
   },
   {
    "seq": 73,
@@ -626,7 +627,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 95.6
+   "plddt": 32.4
   },
   {
    "seq": 74,
@@ -634,7 +635,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 96.2
+   "plddt": 31.4
   },
   {
    "seq": 75,
@@ -642,7 +643,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 96.3
+   "plddt": 36.7
   },
   {
    "seq": 76,
@@ -650,7 +651,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 95.6
+   "plddt": 33.8
   },
   {
    "seq": 77,
@@ -658,7 +659,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 94.2
+   "plddt": 32.4
   },
   {
    "seq": 78,
@@ -666,7 +667,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 94.4
+   "plddt": 38.7
   },
   {
    "seq": 79,
@@ -674,7 +675,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 92.2
+   "plddt": 43.8
   },
   {
    "seq": 80,
@@ -682,7 +683,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 90.7
+   "plddt": 50.2
   },
   {
    "seq": 81,
@@ -690,7 +691,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 88.2
+   "plddt": 59.8
   },
   {
    "seq": 82,
@@ -698,7 +699,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 86.1
+   "plddt": 69.9
   },
   {
    "seq": 83,
@@ -706,7 +707,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 84.6
+   "plddt": 75.0
   },
   {
    "seq": 84,
@@ -714,7 +715,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 88.4
+   "plddt": 76.6
   },
   {
    "seq": 85,
@@ -722,7 +723,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 91.6
+   "plddt": 73.9
   },
   {
    "seq": 86,
@@ -730,7 +731,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 91.2
+   "plddt": 73.9
   },
   {
    "seq": 87,
@@ -738,7 +739,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 92.8
+   "plddt": 70.7
   },
   {
    "seq": 88,
@@ -746,7 +747,7 @@
    "segment": "N-term",
    "generic": null,
    "display": null,
-   "plddt": 92.5
+   "plddt": 76.3
   },
   {
    "seq": 89,
@@ -754,7 +755,7 @@
    "segment": "TM1",
    "generic": "1x29",
    "display": "1.29x29",
-   "plddt": 93.8
+   "plddt": 79.8
   },
   {
    "seq": 90,
@@ -762,7 +763,7 @@
    "segment": "TM1",
    "generic": "1x30",
    "display": "1.30x30",
-   "plddt": 96.4
+   "plddt": 83.7
   },
   {
    "seq": 91,
@@ -770,7 +771,7 @@
    "segment": "TM1",
    "generic": "1x31",
    "display": "1.31x31",
-   "plddt": 95.9
+   "plddt": 85.2
   },
   {
    "seq": 92,
@@ -778,7 +779,7 @@
    "segment": "TM1",
    "generic": "1x32",
    "display": "1.32x32",
-   "plddt": 96.1
+   "plddt": 86.0
   },
   {
    "seq": 93,
@@ -786,7 +787,7 @@
    "segment": "TM1",
    "generic": "1x33",
    "display": "1.33x33",
-   "plddt": 96.6
+   "plddt": 88.4
   },
   {
    "seq": 94,
@@ -794,7 +795,7 @@
    "segment": "TM1",
    "generic": "1x34",
    "display": "1.34x34",
-   "plddt": 98.0
+   "plddt": 90.4
   },
   {
    "seq": 95,
@@ -802,7 +803,7 @@
    "segment": "TM1",
    "generic": "1x35",
    "display": "1.35x35",
-   "plddt": 96.4
+   "plddt": 91.8
   },
   {
    "seq": 96,
@@ -810,7 +811,7 @@
    "segment": "TM1",
    "generic": "1x36",
    "display": "1.36x36",
-   "plddt": 97.7
+   "plddt": 93.9
   },
   {
    "seq": 97,
@@ -818,7 +819,7 @@
    "segment": "TM1",
    "generic": "1x37",
    "display": "1.37x37",
-   "plddt": 97.9
+   "plddt": 95.5
   },
   {
    "seq": 98,
@@ -826,7 +827,7 @@
    "segment": "TM1",
    "generic": "1x38",
    "display": "1.38x38",
-   "plddt": 97.6
+   "plddt": 95.1
   },
   {
    "seq": 99,
@@ -834,7 +835,7 @@
    "segment": "TM1",
    "generic": "1x39",
    "display": "1.39x39",
-   "plddt": 97.6
+   "plddt": 95.7
   },
   {
    "seq": 100,
@@ -842,7 +843,7 @@
    "segment": "TM1",
    "generic": "1x40",
    "display": "1.40x40",
-   "plddt": 97.7
+   "plddt": 97.2
   },
   {
    "seq": 101,
@@ -850,7 +851,7 @@
    "segment": "TM1",
    "generic": "1x41",
    "display": "1.41x41",
-   "plddt": 96.1
+   "plddt": 97.1
   },
   {
    "seq": 102,
@@ -874,7 +875,7 @@
    "segment": "TM1",
    "generic": "1x44",
    "display": "1.44x44",
-   "plddt": 96.6
+   "plddt": 98.1
   },
   {
    "seq": 105,
@@ -882,7 +883,7 @@
    "segment": "TM1",
    "generic": "1x45",
    "display": "1.45x45",
-   "plddt": 96.3
+   "plddt": 97.6
   },
   {
    "seq": 106,
@@ -890,7 +891,7 @@
    "segment": "TM1",
    "generic": "1x46",
    "display": "1.46x46",
-   "plddt": 96.2
+   "plddt": 97.5
   },
   {
    "seq": 107,
@@ -898,7 +899,7 @@
    "segment": "TM1",
    "generic": "1x47",
    "display": "1.47x47",
-   "plddt": 97.2
+   "plddt": 97.9
   },
   {
    "seq": 108,
@@ -906,7 +907,7 @@
    "segment": "TM1",
    "generic": "1x48",
    "display": "1.48x48",
-   "plddt": 96.2
+   "plddt": 97.1
   },
   {
    "seq": 109,
@@ -914,7 +915,7 @@
    "segment": "TM1",
    "generic": "1x49",
    "display": "1.49x49",
-   "plddt": 94.4
+   "plddt": 96.0
   },
   {
    "seq": 110,
@@ -922,7 +923,7 @@
    "segment": "TM1",
    "generic": "1x50",
    "display": "1.50x50",
-   "plddt": 95.8
+   "plddt": 97.4
   },
   {
    "seq": 111,
@@ -930,7 +931,7 @@
    "segment": "TM1",
    "generic": "1x51",
    "display": "1.51x51",
-   "plddt": 95.8
+   "plddt": 97.4
   },
   {
    "seq": 112,
@@ -938,7 +939,7 @@
    "segment": "TM1",
    "generic": "1x52",
    "display": "1.52x52",
-   "plddt": 93.6
+   "plddt": 95.6
   },
   {
    "seq": 113,
@@ -946,7 +947,7 @@
    "segment": "TM1",
    "generic": "1x53",
    "display": "1.53x53",
-   "plddt": 92.4
+   "plddt": 96.2
   },
   {
    "seq": 114,
@@ -954,7 +955,7 @@
    "segment": "TM1",
    "generic": "1x54",
    "display": "1.54x54",
-   "plddt": 93.6
+   "plddt": 96.3
   },
   {
    "seq": 115,
@@ -962,7 +963,7 @@
    "segment": "TM1",
    "generic": "1x55",
    "display": "1.55x55",
-   "plddt": 91.9
+   "plddt": 95.6
   },
   {
    "seq": 116,
@@ -970,7 +971,7 @@
    "segment": "TM1",
    "generic": "1x56",
    "display": "1.56x56",
-   "plddt": 88.4
+   "plddt": 94.2
   },
   {
    "seq": 117,
@@ -978,7 +979,7 @@
    "segment": "TM1",
    "generic": "1x57",
    "display": "1.57x57",
-   "plddt": 87.6
+   "plddt": 94.4
   },
   {
    "seq": 118,
@@ -986,7 +987,7 @@
    "segment": "TM1",
    "generic": "1x58",
    "display": "1.58x58",
-   "plddt": 90.2
+   "plddt": 92.2
   },
   {
    "seq": 119,
@@ -994,7 +995,7 @@
    "segment": "TM1",
    "generic": "1x59",
    "display": "1.59x59",
-   "plddt": 93.2
+   "plddt": 90.7
   },
   {
    "seq": 120,
@@ -1002,7 +1003,7 @@
    "segment": "TM1",
    "generic": "1x60",
    "display": "1.60x60",
-   "plddt": 94.5
+   "plddt": 88.2
   },
   {
    "seq": 121,
@@ -1010,7 +1011,7 @@
    "segment": "ICL1",
    "generic": "12x48",
    "display": "12.48x48",
-   "plddt": 94.2
+   "plddt": 86.1
   },
   {
    "seq": 122,
@@ -1018,7 +1019,7 @@
    "segment": "ICL1",
    "generic": "12x49",
    "display": "12.49x49",
-   "plddt": 92.9
+   "plddt": 84.6
   },
   {
    "seq": 123,
@@ -1026,7 +1027,7 @@
    "segment": "ICL1",
    "generic": "12x50",
    "display": "12.50x50",
-   "plddt": 92.0
+   "plddt": 88.4
   },
   {
    "seq": 124,
@@ -1034,7 +1035,7 @@
    "segment": "ICL1",
    "generic": "12x51",
    "display": "12.51x51",
-   "plddt": 93.2
+   "plddt": 91.6
   },
   {
    "seq": 125,
@@ -1042,7 +1043,7 @@
    "segment": "TM2",
    "generic": "2x37",
    "display": "2.37x37",
-   "plddt": 94.8
+   "plddt": 91.2
   },
   {
    "seq": 126,
@@ -1050,7 +1051,7 @@
    "segment": "TM2",
    "generic": "2x38",
    "display": "2.38x38",
-   "plddt": 94.3
+   "plddt": 92.8
   },
   {
    "seq": 127,
@@ -1058,7 +1059,7 @@
    "segment": "TM2",
    "generic": "2x39",
    "display": "2.39x39",
-   "plddt": 93.3
+   "plddt": 92.5
   },
   {
    "seq": 128,
@@ -1066,7 +1067,7 @@
    "segment": "TM2",
    "generic": "2x40",
    "display": "2.40x40",
-   "plddt": 95.4
+   "plddt": 93.8
   },
   {
    "seq": 129,
@@ -1074,7 +1075,7 @@
    "segment": "TM2",
    "generic": "2x41",
    "display": "2.41x41",
-   "plddt": 95.2
+   "plddt": 96.4
   },
   {
    "seq": 130,
@@ -1082,7 +1083,7 @@
    "segment": "TM2",
    "generic": "2x42",
    "display": "2.42x42",
-   "plddt": 92.2
+   "plddt": 95.9
   },
   {
    "seq": 131,
@@ -1090,7 +1091,7 @@
    "segment": "TM2",
    "generic": "2x43",
    "display": "2.43x43",
-   "plddt": 93.8
+   "plddt": 96.1
   },
   {
    "seq": 132,
@@ -1098,7 +1099,7 @@
    "segment": "TM2",
    "generic": "2x44",
    "display": "2.44x44",
-   "plddt": 96.1
+   "plddt": 96.6
   },
   {
    "seq": 133,
@@ -1106,7 +1107,7 @@
    "segment": "TM2",
    "generic": "2x45",
    "display": "2.45x45",
-   "plddt": 93.4
+   "plddt": 98.0
   },
   {
    "seq": 134,
@@ -1114,7 +1115,7 @@
    "segment": "TM2",
    "generic": "2x46",
    "display": "2.46x46",
-   "plddt": 91.6
+   "plddt": 96.4
   },
   {
    "seq": 135,
@@ -1122,7 +1123,7 @@
    "segment": "TM2",
    "generic": "2x47",
    "display": "2.47x47",
-   "plddt": 94.8
+   "plddt": 97.7
   },
   {
    "seq": 136,
@@ -1130,7 +1131,7 @@
    "segment": "TM2",
    "generic": "2x48",
    "display": "2.48x48",
-   "plddt": 95.0
+   "plddt": 97.9
   },
   {
    "seq": 137,
@@ -1138,7 +1139,7 @@
    "segment": "TM2",
    "generic": "2x49",
    "display": "2.49x49",
-   "plddt": 91.9
+   "plddt": 97.6
   },
   {
    "seq": 138,
@@ -1146,7 +1147,7 @@
    "segment": "TM2",
    "generic": "2x50",
    "display": "2.50x50",
-   "plddt": 92.6
+   "plddt": 97.6
   },
   {
    "seq": 139,
@@ -1154,7 +1155,7 @@
    "segment": "TM2",
    "generic": "2x51",
    "display": "2.51x51",
-   "plddt": 95.8
+   "plddt": 97.7
   },
   {
    "seq": 140,
@@ -1162,7 +1163,7 @@
    "segment": "TM2",
    "generic": "2x52",
    "display": "2.52x52",
-   "plddt": 93.1
+   "plddt": 96.1
   },
   {
    "seq": 141,
@@ -1170,7 +1171,7 @@
    "segment": "TM2",
    "generic": "2x53",
    "display": "2.53x53",
-   "plddt": 90.5
+   "plddt": 97.0
   },
   {
    "seq": 142,
@@ -1178,7 +1179,7 @@
    "segment": "TM2",
    "generic": "2x54",
    "display": "2.54x54",
-   "plddt": 93.8
+   "plddt": 97.8
   },
   {
    "seq": 143,
@@ -1186,7 +1187,7 @@
    "segment": "TM2",
    "generic": "2x55",
    "display": "2.55x55",
-   "plddt": 95.2
+   "plddt": 96.6
   },
   {
    "seq": 144,
@@ -1194,7 +1195,7 @@
    "segment": "TM2",
    "generic": "2x56",
    "display": "2.56x56",
-   "plddt": 91.8
+   "plddt": 96.3
   },
   {
    "seq": 145,
@@ -1202,7 +1203,7 @@
    "segment": "TM2",
    "generic": "2x57",
    "display": "2.57x57",
-   "plddt": 92.1
+   "plddt": 96.2
   },
   {
    "seq": 146,
@@ -1210,7 +1211,7 @@
    "segment": "TM2",
    "generic": "2x58",
    "display": "2.58x58",
-   "plddt": 94.3
+   "plddt": 97.2
   },
   {
    "seq": 147,
@@ -1218,7 +1219,7 @@
    "segment": "TM2",
    "generic": "2x59",
    "display": "2.59x59",
-   "plddt": 93.2
+   "plddt": 96.2
   },
   {
    "seq": 148,
@@ -1226,7 +1227,7 @@
    "segment": "TM2",
    "generic": "2x60",
    "display": "2.60x60",
-   "plddt": 92.2
+   "plddt": 94.4
   },
   {
    "seq": 149,
@@ -1234,7 +1235,7 @@
    "segment": "TM2",
    "generic": "2x61",
    "display": "2.61x61",
-   "plddt": 92.6
+   "plddt": 95.8
   },
   {
    "seq": 150,
@@ -1242,7 +1243,7 @@
    "segment": "TM2",
    "generic": "2x62",
    "display": "2.62x62",
-   "plddt": 92.7
+   "plddt": 95.8
   },
   {
    "seq": 151,
@@ -1250,7 +1251,7 @@
    "segment": "TM2",
    "generic": "2x63",
    "display": "2.63x63",
-   "plddt": 92.1
+   "plddt": 93.6
   },
   {
    "seq": 152,
@@ -1258,7 +1259,7 @@
    "segment": "TM2",
    "generic": "2x64",
    "display": "2.64x64",
-   "plddt": 93.1
+   "plddt": 92.4
   },
   {
    "seq": 153,
@@ -1266,7 +1267,7 @@
    "segment": "TM2",
    "generic": "2x65",
    "display": "2.65x65",
-   "plddt": 93.8
+   "plddt": 93.6
   },
   {
    "seq": 154,
@@ -1274,7 +1275,7 @@
    "segment": "TM2",
    "generic": "2x66",
    "display": "2.66x66",
-   "plddt": 92.0
+   "plddt": 91.9
   },
   {
    "seq": 155,
@@ -1282,7 +1283,7 @@
    "segment": "ECL1",
    "generic": null,
    "display": null,
-   "plddt": 91.9
+   "plddt": 88.4
   },
   {
    "seq": 156,
@@ -1290,7 +1291,7 @@
    "segment": "ECL1",
    "generic": null,
    "display": null,
-   "plddt": 92.4
+   "plddt": 87.6
   },
   {
    "seq": 157,
@@ -1298,7 +1299,7 @@
    "segment": "ECL1",
    "generic": "23x49",
    "display": "23.49x49",
-   "plddt": 89.8
+   "plddt": 90.2
   },
   {
    "seq": 158,
@@ -1306,7 +1307,7 @@
    "segment": "ECL1",
    "generic": "23x50",
    "display": "23.50x50",
-   "plddt": 87.1
+   "plddt": 93.2
   },
   {
    "seq": 159,
@@ -1314,7 +1315,7 @@
    "segment": "ECL1",
    "generic": "23x51",
    "display": "23.51x51",
-   "plddt": 86.8
+   "plddt": 94.5
   },
   {
    "seq": 160,
@@ -1322,7 +1323,7 @@
    "segment": "ECL1",
    "generic": "23x52",
    "display": "23.52x52",
-   "plddt": 86.4
+   "plddt": 94.2
   },
   {
    "seq": 161,
@@ -1330,7 +1331,7 @@
    "segment": "TM3",
    "generic": "3x21",
    "display": "3.21x21",
-   "plddt": 86.9
+   "plddt": 92.9
   },
   {
    "seq": 162,
@@ -1338,7 +1339,7 @@
    "segment": "TM3",
    "generic": "3x22",
    "display": "3.22x22",
-   "plddt": 87.3
+   "plddt": 92.0
   },
   {
    "seq": 163,
@@ -1346,7 +1347,7 @@
    "segment": "TM3",
    "generic": "3x23",
    "display": "3.23x23",
-   "plddt": 85.4
+   "plddt": 93.2
   },
   {
    "seq": 164,
@@ -1354,7 +1355,7 @@
    "segment": "TM3",
    "generic": "3x24",
    "display": "3.24x24",
-   "plddt": 86.1
+   "plddt": 94.8
   },
   {
    "seq": 165,
@@ -1362,7 +1363,7 @@
    "segment": "TM3",
    "generic": "3x25",
    "display": "3.25x25",
-   "plddt": 87.9
+   "plddt": 94.3
   },
   {
    "seq": 166,
@@ -1370,7 +1371,7 @@
    "segment": "TM3",
    "generic": "3x26",
    "display": "3.26x26",
-   "plddt": 92.1
+   "plddt": 93.3
   },
   {
    "seq": 167,
@@ -1378,7 +1379,7 @@
    "segment": "TM3",
    "generic": "3x27",
    "display": "3.27x27",
-   "plddt": 94.4
+   "plddt": 95.4
   },
   {
    "seq": 168,
@@ -1386,7 +1387,7 @@
    "segment": "TM3",
    "generic": "3x28",
    "display": "3.28x28",
-   "plddt": 95.9
+   "plddt": 95.2
   },
   {
    "seq": 169,
@@ -1394,7 +1395,7 @@
    "segment": "TM3",
    "generic": "3x29",
    "display": "3.29x29",
-   "plddt": 95.7
+   "plddt": 92.2
   },
   {
    "seq": 170,
@@ -1402,7 +1403,7 @@
    "segment": "TM3",
    "generic": "3x30",
    "display": "3.30x30",
-   "plddt": 95.9
+   "plddt": 93.8
   },
   {
    "seq": 171,
@@ -1410,7 +1411,7 @@
    "segment": "TM3",
    "generic": "3x31",
    "display": "3.31x31",
-   "plddt": 97.7
+   "plddt": 96.1
   },
   {
    "seq": 172,
@@ -1418,7 +1419,7 @@
    "segment": "TM3",
    "generic": "3x32",
    "display": "3.32x32",
-   "plddt": 98.1
+   "plddt": 93.4
   },
   {
    "seq": 173,
@@ -1426,7 +1427,7 @@
    "segment": "TM3",
    "generic": "3x33",
    "display": "3.33x33",
-   "plddt": 97.2
+   "plddt": 91.6
   },
   {
    "seq": 174,
@@ -1434,7 +1435,7 @@
    "segment": "TM3",
    "generic": "3x34",
    "display": "3.34x34",
-   "plddt": 98.3
+   "plddt": 94.8
   },
   {
    "seq": 175,
@@ -1442,7 +1443,7 @@
    "segment": "TM3",
    "generic": "3x35",
    "display": "3.35x35",
-   "plddt": 98.4
+   "plddt": 95.0
   },
   {
    "seq": 176,
@@ -1450,7 +1451,7 @@
    "segment": "TM3",
    "generic": "3x36",
    "display": "3.36x36",
-   "plddt": 98.4
+   "plddt": 91.9
   },
   {
    "seq": 177,
@@ -1458,7 +1459,7 @@
    "segment": "TM3",
    "generic": "3x37",
    "display": "3.37x37",
-   "plddt": 98.2
+   "plddt": 92.6
   },
   {
    "seq": 178,
@@ -1466,7 +1467,7 @@
    "segment": "TM3",
    "generic": "3x38",
    "display": "3.38x38",
-   "plddt": 98.5
+   "plddt": 95.8
   },
   {
    "seq": 179,
@@ -1474,7 +1475,7 @@
    "segment": "TM3",
    "generic": "3x39",
    "display": "3.39x39",
-   "plddt": 98.6
+   "plddt": 93.1
   },
   {
    "seq": 180,
@@ -1482,7 +1483,7 @@
    "segment": "TM3",
    "generic": "3x40",
    "display": "3.40x40",
-   "plddt": 97.8
+   "plddt": 90.5
   },
   {
    "seq": 181,
@@ -1490,7 +1491,7 @@
    "segment": "TM3",
    "generic": "3x41",
    "display": "3.41x41",
-   "plddt": 96.6
+   "plddt": 93.8
   },
   {
    "seq": 182,
@@ -1498,7 +1499,7 @@
    "segment": "TM3",
    "generic": "3x42",
    "display": "3.42x42",
-   "plddt": 96.8
+   "plddt": 95.2
   },
   {
    "seq": 183,
@@ -1506,7 +1507,7 @@
    "segment": "TM3",
    "generic": "3x43",
    "display": "3.43x43",
-   "plddt": 95.3
+   "plddt": 91.8
   },
   {
    "seq": 184,
@@ -1514,7 +1515,7 @@
    "segment": "TM3",
    "generic": "3x44",
    "display": "3.44x44",
-   "plddt": 92.2
+   "plddt": 92.1
   },
   {
    "seq": 185,
@@ -1522,7 +1523,7 @@
    "segment": "TM3",
    "generic": "3x45",
    "display": "3.45x45",
-   "plddt": 92.0
+   "plddt": 94.3
   },
   {
    "seq": 186,
@@ -1530,7 +1531,7 @@
    "segment": "TM3",
    "generic": "3x46",
    "display": "3.46x46",
-   "plddt": 92.5
+   "plddt": 93.2
   },
   {
    "seq": 187,
@@ -1538,7 +1539,7 @@
    "segment": "TM3",
    "generic": "3x47",
    "display": "3.47x47",
-   "plddt": 88.8
+   "plddt": 92.2
   },
   {
    "seq": 188,
@@ -1546,7 +1547,7 @@
    "segment": "TM3",
    "generic": "3x48",
    "display": "3.48x48",
-   "plddt": 89.2
+   "plddt": 92.6
   },
   {
    "seq": 189,
@@ -1554,7 +1555,7 @@
    "segment": "TM3",
    "generic": "3x49",
    "display": "3.49x49",
-   "plddt": 91.5
+   "plddt": 92.7
   },
   {
    "seq": 190,
@@ -1562,7 +1563,7 @@
    "segment": "TM3",
    "generic": "3x50",
    "display": "3.50x50",
-   "plddt": 87.6
+   "plddt": 92.1
   },
   {
    "seq": 191,
@@ -1570,7 +1571,7 @@
    "segment": "TM3",
    "generic": "3x51",
    "display": "3.51x51",
-   "plddt": 79.5
+   "plddt": 93.1
   },
   {
    "seq": 192,
@@ -1578,7 +1579,7 @@
    "segment": "TM3",
    "generic": "3x52",
    "display": "3.52x52",
-   "plddt": 73.3
+   "plddt": 93.8
   },
   {
    "seq": 193,
@@ -1586,7 +1587,7 @@
    "segment": "TM3",
    "generic": "3x53",
    "display": "3.53x53",
-   "plddt": 71.6
+   "plddt": 92.0
   },
   {
    "seq": 194,
@@ -1594,7 +1595,7 @@
    "segment": "TM3",
    "generic": "3x54",
    "display": "3.54x54",
-   "plddt": 66.5
+   "plddt": 91.9
   },
   {
    "seq": 195,
@@ -1602,7 +1603,7 @@
    "segment": "TM3",
    "generic": "3x55",
    "display": "3.55x55",
-   "plddt": 72.9
+   "plddt": 92.4
   },
   {
    "seq": 196,
@@ -1610,7 +1611,7 @@
    "segment": "TM3",
    "generic": "3x56",
    "display": "3.56x56",
-   "plddt": 82.6
+   "plddt": 89.8
   },
   {
    "seq": 197,
@@ -1618,7 +1619,7 @@
    "segment": "ICL2",
    "generic": "34x50",
    "display": "34.50x50",
-   "plddt": 83.4
+   "plddt": 87.1
   },
   {
    "seq": 198,
@@ -1626,7 +1627,7 @@
    "segment": "ICL2",
    "generic": "34x51",
    "display": "34.51x51",
-   "plddt": 87.7
+   "plddt": 86.8
   },
   {
    "seq": 199,
@@ -1634,7 +1635,7 @@
    "segment": "ICL2",
    "generic": "34x52",
    "display": "34.52x52",
-   "plddt": 83.2
+   "plddt": 86.4
   },
   {
    "seq": 200,
@@ -1642,7 +1643,7 @@
    "segment": "ICL2",
    "generic": "34x53",
    "display": "34.53x53",
-   "plddt": 73.3
+   "plddt": 86.9
   },
   {
    "seq": 201,
@@ -1650,7 +1651,7 @@
    "segment": "ICL2",
    "generic": "34x54",
    "display": "34.54x54",
-   "plddt": 69.6
+   "plddt": 87.3
   },
   {
    "seq": 202,
@@ -1658,7 +1659,7 @@
    "segment": "ICL2",
    "generic": "34x55",
    "display": "34.55x55",
-   "plddt": 69.4
+   "plddt": 85.4
   },
   {
    "seq": 203,
@@ -1666,7 +1667,7 @@
    "segment": "ICL2",
    "generic": "34x56",
    "display": "34.56x56",
-   "plddt": 64.4
+   "plddt": 86.1
   },
   {
    "seq": 204,
@@ -1674,7 +1675,7 @@
    "segment": "ICL2",
    "generic": "34x57",
    "display": "34.57x57",
-   "plddt": 59.3
+   "plddt": 87.9
   },
   {
    "seq": 205,
@@ -1682,7 +1683,7 @@
    "segment": "TM4",
    "generic": "4x38",
    "display": "4.38x38",
-   "plddt": 66.4
+   "plddt": 92.1
   },
   {
    "seq": 206,
@@ -1690,7 +1691,7 @@
    "segment": "TM4",
    "generic": "4x39",
    "display": "4.39x39",
-   "plddt": 63.9
+   "plddt": 94.4
   },
   {
    "seq": 207,
@@ -1698,7 +1699,7 @@
    "segment": "TM4",
    "generic": "4x40",
    "display": "4.40x40",
-   "plddt": 67.8
+   "plddt": 95.9
   },
   {
    "seq": 208,
@@ -1706,7 +1707,7 @@
    "segment": "TM4",
    "generic": "4x41",
    "display": "4.41x41",
-   "plddt": 72.2
+   "plddt": 95.7
   },
   {
    "seq": 209,
@@ -1714,7 +1715,7 @@
    "segment": "TM4",
    "generic": "4x42",
    "display": "4.42x42",
-   "plddt": 76.1
+   "plddt": 95.9
   },
   {
    "seq": 210,
@@ -1722,7 +1723,7 @@
    "segment": "TM4",
    "generic": "4x43",
    "display": "4.43x43",
-   "plddt": 70.8
+   "plddt": 97.7
   },
   {
    "seq": 211,
@@ -1730,7 +1731,7 @@
    "segment": "TM4",
    "generic": "4x44",
    "display": "4.44x44",
-   "plddt": 71.4
+   "plddt": 98.1
   },
   {
    "seq": 212,
@@ -1738,7 +1739,7 @@
    "segment": "TM4",
    "generic": "4x45",
    "display": "4.45x45",
-   "plddt": 77.7
+   "plddt": 97.2
   },
   {
    "seq": 213,
@@ -1746,7 +1747,7 @@
    "segment": "TM4",
    "generic": "4x46",
    "display": "4.46x46",
-   "plddt": 80.3
+   "plddt": 98.3
   },
   {
    "seq": 214,
@@ -1754,7 +1755,7 @@
    "segment": "TM4",
    "generic": "4x47",
    "display": "4.47x47",
-   "plddt": 78.4
+   "plddt": 98.4
   },
   {
    "seq": 215,
@@ -1762,7 +1763,7 @@
    "segment": "TM4",
    "generic": "4x48",
    "display": "4.48x48",
-   "plddt": 78.9
+   "plddt": 98.4
   },
   {
    "seq": 216,
@@ -1770,7 +1771,7 @@
    "segment": "TM4",
    "generic": "4x49",
    "display": "4.49x49",
-   "plddt": 84.6
+   "plddt": 98.2
   },
   {
    "seq": 217,
@@ -1778,7 +1779,7 @@
    "segment": "TM4",
    "generic": "4x50",
    "display": "4.50x50",
-   "plddt": 84.5
+   "plddt": 98.5
   },
   {
    "seq": 218,
@@ -1786,7 +1787,7 @@
    "segment": "TM4",
    "generic": "4x51",
    "display": "4.51x51",
-   "plddt": 83.4
+   "plddt": 98.6
   },
   {
    "seq": 219,
@@ -1794,7 +1795,7 @@
    "segment": "TM4",
    "generic": "4x52",
    "display": "4.52x52",
-   "plddt": 86.9
+   "plddt": 97.8
   },
   {
    "seq": 220,
@@ -1802,7 +1803,7 @@
    "segment": "TM4",
    "generic": "4x53",
    "display": "4.53x53",
-   "plddt": 88.0
+   "plddt": 96.6
   },
   {
    "seq": 221,
@@ -1810,7 +1811,7 @@
    "segment": "TM4",
    "generic": "4x54",
    "display": "4.54x54",
-   "plddt": 85.0
+   "plddt": 96.8
   },
   {
    "seq": 222,
@@ -1818,7 +1819,7 @@
    "segment": "TM4",
    "generic": "4x55",
    "display": "4.55x55",
-   "plddt": 85.4
+   "plddt": 95.3
   },
   {
    "seq": 223,
@@ -1826,7 +1827,7 @@
    "segment": "TM4",
    "generic": "4x56",
    "display": "4.56x56",
-   "plddt": 89.0
+   "plddt": 92.2
   },
   {
    "seq": 224,
@@ -1834,7 +1835,7 @@
    "segment": "TM4",
    "generic": "4x57",
    "display": "4.57x57",
-   "plddt": 86.9
+   "plddt": 92.0
   },
   {
    "seq": 225,
@@ -1842,7 +1843,7 @@
    "segment": "TM4",
    "generic": "4x58",
    "display": "4.58x58",
-   "plddt": 84.9
+   "plddt": 92.5
   },
   {
    "seq": 226,
@@ -1850,7 +1851,7 @@
    "segment": "TM4",
    "generic": "4x59",
    "display": "4.59x59",
-   "plddt": 88.6
+   "plddt": 88.8
   },
   {
    "seq": 227,
@@ -1858,7 +1859,7 @@
    "segment": "TM4",
    "generic": "4x60",
    "display": "4.60x60",
-   "plddt": 91.2
+   "plddt": 89.2
   },
   {
    "seq": 228,
@@ -1866,7 +1867,7 @@
    "segment": "TM4",
    "generic": "4x61",
    "display": "4.61x61",
-   "plddt": 90.2
+   "plddt": 91.5
   },
   {
    "seq": 229,
@@ -1874,7 +1875,7 @@
    "segment": "TM4",
    "generic": "4x62",
    "display": "4.62x62",
-   "plddt": 89.9
+   "plddt": 87.6
   },
   {
    "seq": 230,
@@ -1882,7 +1883,7 @@
    "segment": "TM4",
    "generic": "4x63",
    "display": "4.63x63",
-   "plddt": 92.4
+   "plddt": 79.5
   },
   {
    "seq": 231,
@@ -1890,7 +1891,7 @@
    "segment": "TM4",
    "generic": "4x64",
    "display": "4.64x64",
-   "plddt": 93.8
+   "plddt": 73.3
   },
   {
    "seq": 232,
@@ -1898,7 +1899,7 @@
    "segment": "ECL2",
    "generic": null,
    "display": null,
-   "plddt": 93.7
+   "plddt": 71.6
   },
   {
    "seq": 233,
@@ -1906,7 +1907,7 @@
    "segment": "ECL2",
    "generic": null,
    "display": null,
-   "plddt": 93.9
+   "plddt": 66.5
   },
   {
    "seq": 234,
@@ -1914,7 +1915,7 @@
    "segment": "ECL2",
    "generic": null,
    "display": null,
-   "plddt": 96.1
+   "plddt": 72.9
   },
   {
    "seq": 235,
@@ -1922,7 +1923,7 @@
    "segment": "ECL2",
    "generic": null,
    "display": null,
-   "plddt": 95.2
+   "plddt": 82.6
   },
   {
    "seq": 236,
@@ -1930,7 +1931,7 @@
    "segment": "ECL2",
    "generic": null,
    "display": null,
-   "plddt": 93.9
+   "plddt": 83.4
   },
   {
    "seq": 237,
@@ -1938,7 +1939,7 @@
    "segment": "ECL2",
    "generic": "45x50",
    "display": "45.50x50",
-   "plddt": 95.1
+   "plddt": 87.7
   },
   {
    "seq": 238,
@@ -1946,7 +1947,7 @@
    "segment": "ECL2",
    "generic": "45x51",
    "display": "45.51x51",
-   "plddt": 96.1
+   "plddt": 83.2
   },
   {
    "seq": 239,
@@ -1954,7 +1955,7 @@
    "segment": "ECL2",
    "generic": "45x52",
    "display": "45.52x52",
-   "plddt": 93.1
+   "plddt": 73.3
   },
   {
    "seq": 240,
@@ -1962,7 +1963,7 @@
    "segment": "ECL2",
    "generic": null,
    "display": null,
-   "plddt": 92.4
+   "plddt": 69.6
   },
   {
    "seq": 241,
@@ -1970,7 +1971,7 @@
    "segment": "ECL2",
    "generic": null,
    "display": null,
-   "plddt": 94.8
+   "plddt": 69.4
   },
   {
    "seq": 242,
@@ -1978,7 +1979,7 @@
    "segment": "ECL2",
    "generic": null,
    "display": null,
-   "plddt": 93.8
+   "plddt": 64.4
   },
   {
    "seq": 243,
@@ -1986,7 +1987,7 @@
    "segment": "ECL2",
    "generic": null,
    "display": null,
-   "plddt": 91.6
+   "plddt": 59.3
   },
   {
    "seq": 244,
@@ -1994,7 +1995,7 @@
    "segment": "ECL2",
    "generic": null,
    "display": null,
-   "plddt": 90.2
+   "plddt": 66.4
   },
   {
    "seq": 245,
@@ -2002,7 +2003,7 @@
    "segment": "TM5",
    "generic": "5x32",
    "display": "5.31x32",
-   "plddt": 88.8
+   "plddt": 63.9
   },
   {
    "seq": 246,
@@ -2010,7 +2011,7 @@
    "segment": "TM5",
    "generic": "5x33",
    "display": "5.32x33",
-   "plddt": 85.4
+   "plddt": 67.8
   },
   {
    "seq": 247,
@@ -2018,7 +2019,7 @@
    "segment": "TM5",
    "generic": "5x34",
    "display": "5.33x34",
-   "plddt": 86.4
+   "plddt": 72.2
   },
   {
    "seq": 248,
@@ -2026,7 +2027,7 @@
    "segment": "TM5",
    "generic": "5x35",
    "display": "5.34x35",
-   "plddt": 87.5
+   "plddt": 76.1
   },
   {
    "seq": 249,
@@ -2034,7 +2035,7 @@
    "segment": "TM5",
    "generic": "5x36",
    "display": "5.35x36",
-   "plddt": 86.4
+   "plddt": 70.8
   },
   {
    "seq": 250,
@@ -2042,7 +2043,7 @@
    "segment": "TM5",
    "generic": "5x37",
    "display": "5.36x37",
-   "plddt": 86.4
+   "plddt": 71.4
   },
   {
    "seq": 251,
@@ -2050,7 +2051,7 @@
    "segment": "TM5",
    "generic": "5x38",
    "display": "5.37x38",
-   "plddt": 89.4
+   "plddt": 77.7
   },
   {
    "seq": 252,
@@ -2058,7 +2059,7 @@
    "segment": "TM5",
    "generic": "5x39",
    "display": "5.38x39",
-   "plddt": 90.5
+   "plddt": 80.3
   },
   {
    "seq": 253,
@@ -2066,7 +2067,7 @@
    "segment": "TM5",
    "generic": "5x40",
    "display": "5.39x40",
-   "plddt": 89.6
+   "plddt": 78.4
   },
   {
    "seq": 254,
@@ -2074,7 +2075,7 @@
    "segment": "TM5",
    "generic": "5x41",
    "display": "5.40x41",
-   "plddt": 90.7
+   "plddt": 78.9
   },
   {
    "seq": 255,
@@ -2082,7 +2083,7 @@
    "segment": "TM5",
    "generic": "5x42",
    "display": "5.41x42",
-   "plddt": 93.5
+   "plddt": 84.6
   },
   {
    "seq": 256,
@@ -2090,7 +2091,7 @@
    "segment": "TM5",
    "generic": "5x43",
    "display": "5.42x43",
-   "plddt": 92.1
+   "plddt": 84.5
   },
   {
    "seq": 257,
@@ -2098,7 +2099,7 @@
    "segment": "TM5",
    "generic": "5x44",
    "display": "5.43x44",
-   "plddt": 92.0
+   "plddt": 83.4
   },
   {
    "seq": 258,
@@ -2106,7 +2107,7 @@
    "segment": "TM5",
    "generic": "5x45",
    "display": "5.44x45",
-   "plddt": 93.2
+   "plddt": 86.9
   },
   {
    "seq": 259,
@@ -2114,7 +2115,7 @@
    "segment": "TM5",
    "generic": "5x46",
    "display": "5.45x46",
-   "plddt": 92.4
+   "plddt": 88.0
   },
   {
    "seq": 260,
@@ -2122,7 +2123,7 @@
    "segment": "TM5",
    "generic": "5x461",
    "display": "5.46x461",
-   "plddt": 91.1
+   "plddt": 85.0
   },
   {
    "seq": 261,
@@ -2130,7 +2131,7 @@
    "segment": "TM5",
    "generic": "5x47",
    "display": "5.47x47",
-   "plddt": 90.1
+   "plddt": 85.4
   },
   {
    "seq": 262,
@@ -2138,7 +2139,7 @@
    "segment": "TM5",
    "generic": "5x48",
    "display": "5.48x48",
-   "plddt": 91.6
+   "plddt": 89.0
   },
   {
    "seq": 263,
@@ -2146,7 +2147,7 @@
    "segment": "TM5",
    "generic": "5x49",
    "display": "5.49x49",
-   "plddt": 90.4
+   "plddt": 86.9
   },
   {
    "seq": 264,
@@ -2154,7 +2155,7 @@
    "segment": "TM5",
    "generic": "5x50",
    "display": "5.50x50",
-   "plddt": 89.5
+   "plddt": 84.9
   },
   {
    "seq": 265,
@@ -2162,7 +2163,7 @@
    "segment": "TM5",
    "generic": "5x51",
    "display": "5.51x51",
-   "plddt": 86.0
+   "plddt": 88.6
   },
   {
    "seq": 266,
@@ -2170,7 +2171,7 @@
    "segment": "TM5",
    "generic": "5x52",
    "display": "5.52x52",
-   "plddt": 89.1
+   "plddt": 91.2
   },
   {
    "seq": 267,
@@ -2178,7 +2179,7 @@
    "segment": "TM5",
    "generic": "5x53",
    "display": "5.53x53",
-   "plddt": 90.6
+   "plddt": 90.2
   },
   {
    "seq": 268,
@@ -2186,7 +2187,7 @@
    "segment": "TM5",
    "generic": "5x54",
    "display": "5.54x54",
-   "plddt": 91.9
+   "plddt": 89.9
   },
   {
    "seq": 269,
@@ -2194,7 +2195,7 @@
    "segment": "TM5",
    "generic": "5x55",
    "display": "5.55x55",
-   "plddt": 90.8
+   "plddt": 92.4
   },
   {
    "seq": 270,
@@ -2202,7 +2203,7 @@
    "segment": "TM5",
    "generic": "5x56",
    "display": "5.56x56",
-   "plddt": 91.6
+   "plddt": 93.8
   },
   {
    "seq": 271,
@@ -2210,7 +2211,7 @@
    "segment": "TM5",
    "generic": "5x57",
    "display": "5.57x57",
-   "plddt": 93.8
+   "plddt": 93.7
   },
   {
    "seq": 272,
@@ -2218,7 +2219,7 @@
    "segment": "TM5",
    "generic": "5x58",
    "display": "5.58x58",
-   "plddt": 91.2
+   "plddt": 93.9
   },
   {
    "seq": 273,
@@ -2226,7 +2227,7 @@
    "segment": "TM5",
    "generic": "5x59",
    "display": "5.59x59",
-   "plddt": 90.1
+   "plddt": 96.1
   },
   {
    "seq": 274,
@@ -2234,7 +2235,7 @@
    "segment": "TM5",
    "generic": "5x60",
    "display": "5.60x60",
-   "plddt": 93.1
+   "plddt": 95.2
   },
   {
    "seq": 275,
@@ -2242,7 +2243,7 @@
    "segment": "TM5",
    "generic": "5x61",
    "display": "5.61x61",
-   "plddt": 92.8
+   "plddt": 93.9
   },
   {
    "seq": 276,
@@ -2250,7 +2251,7 @@
    "segment": "TM5",
    "generic": "5x62",
    "display": "5.62x62",
-   "plddt": 89.6
+   "plddt": 95.1
   },
   {
    "seq": 277,
@@ -2258,7 +2259,7 @@
    "segment": "TM5",
    "generic": "5x63",
    "display": "5.63x63",
-   "plddt": 89.4
+   "plddt": 96.1
   },
   {
    "seq": 278,
@@ -2266,7 +2267,7 @@
    "segment": "TM5",
    "generic": "5x64",
    "display": "5.64x64",
-   "plddt": 92.1
+   "plddt": 93.1
   },
   {
    "seq": 279,
@@ -2274,7 +2275,7 @@
    "segment": "TM5",
    "generic": "5x65",
    "display": "5.65x65",
-   "plddt": 89.3
+   "plddt": 92.4
   },
   {
    "seq": 280,
@@ -2282,7 +2283,7 @@
    "segment": "TM5",
    "generic": "5x66",
    "display": "5.66x66",
-   "plddt": 85.4
+   "plddt": 94.8
   },
   {
    "seq": 281,
@@ -2290,7 +2291,7 @@
    "segment": "TM5",
    "generic": "5x67",
    "display": "5.67x67",
-   "plddt": 89.7
+   "plddt": 93.8
   },
   {
    "seq": 282,
@@ -2298,7 +2299,7 @@
    "segment": "ICL3",
    "generic": null,
    "display": null,
-   "plddt": 90.1
+   "plddt": 91.6
   },
   {
    "seq": 283,
@@ -2306,7 +2307,7 @@
    "segment": "ICL3",
    "generic": null,
    "display": null,
-   "plddt": 86.1
+   "plddt": 90.2
   },
   {
    "seq": 284,
@@ -2314,7 +2315,7 @@
    "segment": "ICL3",
    "generic": null,
    "display": null,
-   "plddt": 85.9
+   "plddt": 88.8
   },
   {
    "seq": 285,
@@ -2322,7 +2323,7 @@
    "segment": "ICL3",
    "generic": null,
    "display": null,
-   "plddt": 90.6
+   "plddt": 85.4
   },
   {
    "seq": 286,
@@ -2330,7 +2331,7 @@
    "segment": "TM6",
    "generic": "6x26",
    "display": "6.26x26",
-   "plddt": 87.1
+   "plddt": 86.4
   },
   {
    "seq": 287,
@@ -2338,7 +2339,7 @@
    "segment": "TM6",
    "generic": "6x27",
    "display": "6.27x27",
-   "plddt": 90.6
+   "plddt": 87.5
   },
   {
    "seq": 288,
@@ -2346,7 +2347,7 @@
    "segment": "TM6",
    "generic": "6x28",
    "display": "6.28x28",
-   "plddt": 88.8
+   "plddt": 86.4
   },
   {
    "seq": 289,
@@ -2354,7 +2355,7 @@
    "segment": "TM6",
    "generic": "6x29",
    "display": "6.29x29",
-   "plddt": 90.6
+   "plddt": 86.4
   },
   {
    "seq": 290,
@@ -2362,7 +2363,7 @@
    "segment": "TM6",
    "generic": "6x30",
    "display": "6.30x30",
-   "plddt": 92.1
+   "plddt": 89.4
   },
   {
    "seq": 291,
@@ -2370,7 +2371,7 @@
    "segment": "TM6",
    "generic": "6x31",
    "display": "6.31x31",
-   "plddt": 90.1
+   "plddt": 90.5
   },
   {
    "seq": 292,
@@ -2378,7 +2379,7 @@
    "segment": "TM6",
    "generic": "6x32",
    "display": "6.32x32",
-   "plddt": 89.3
+   "plddt": 89.6
   },
   {
    "seq": 293,
@@ -2386,7 +2387,7 @@
    "segment": "TM6",
    "generic": "6x33",
    "display": "6.33x33",
-   "plddt": 91.1
+   "plddt": 90.7
   },
   {
    "seq": 294,
@@ -2394,7 +2395,7 @@
    "segment": "TM6",
    "generic": "6x34",
    "display": "6.34x34",
-   "plddt": 92.1
+   "plddt": 93.5
   },
   {
    "seq": 295,
@@ -2402,7 +2403,7 @@
    "segment": "TM6",
    "generic": "6x35",
    "display": "6.35x35",
-   "plddt": 88.6
+   "plddt": 92.1
   },
   {
    "seq": 296,
@@ -2410,7 +2411,7 @@
    "segment": "TM6",
    "generic": "6x36",
    "display": "6.36x36",
-   "plddt": 89.2
+   "plddt": 92.0
   },
   {
    "seq": 297,
@@ -2418,7 +2419,7 @@
    "segment": "TM6",
    "generic": "6x37",
    "display": "6.37x37",
-   "plddt": 92.2
+   "plddt": 93.2
   },
   {
    "seq": 298,
@@ -2426,7 +2427,7 @@
    "segment": "TM6",
    "generic": "6x38",
    "display": "6.38x38",
-   "plddt": 90.5
+   "plddt": 92.4
   },
   {
    "seq": 299,
@@ -2434,7 +2435,7 @@
    "segment": "TM6",
    "generic": "6x39",
    "display": "6.39x39",
-   "plddt": 87.6
+   "plddt": 91.1
   },
   {
    "seq": 300,
@@ -2442,7 +2443,7 @@
    "segment": "TM6",
    "generic": "6x40",
    "display": "6.40x40",
-   "plddt": 90.2
+   "plddt": 90.1
   },
   {
    "seq": 301,
@@ -2450,7 +2451,7 @@
    "segment": "TM6",
    "generic": "6x41",
    "display": "6.41x41",
-   "plddt": 92.3
+   "plddt": 91.6
   },
   {
    "seq": 302,
@@ -2458,7 +2459,7 @@
    "segment": "TM6",
    "generic": "6x42",
    "display": "6.42x42",
-   "plddt": 88.5
+   "plddt": 90.4
   },
   {
    "seq": 303,
@@ -2466,7 +2467,7 @@
    "segment": "TM6",
    "generic": "6x43",
    "display": "6.43x43",
-   "plddt": 91.0
+   "plddt": 89.5
   },
   {
    "seq": 304,
@@ -2474,7 +2475,7 @@
    "segment": "TM6",
    "generic": "6x44",
    "display": "6.44x44",
-   "plddt": 92.4
+   "plddt": 86.0
   },
   {
    "seq": 305,
@@ -2482,7 +2483,7 @@
    "segment": "TM6",
    "generic": "6x45",
    "display": "6.45x45",
-   "plddt": 91.8
+   "plddt": 89.1
   },
   {
    "seq": 306,
@@ -2490,7 +2491,7 @@
    "segment": "TM6",
    "generic": "6x46",
    "display": "6.46x46",
-   "plddt": 92.7
+   "plddt": 90.6
   },
   {
    "seq": 307,
@@ -2498,7 +2499,7 @@
    "segment": "TM6",
    "generic": "6x47",
    "display": "6.47x47",
-   "plddt": 93.3
+   "plddt": 91.9
   },
   {
    "seq": 308,
@@ -2506,7 +2507,7 @@
    "segment": "TM6",
    "generic": "6x48",
    "display": "6.48x48",
-   "plddt": 92.9
+   "plddt": 90.8
   },
   {
    "seq": 309,
@@ -2514,7 +2515,7 @@
    "segment": "TM6",
    "generic": "6x49",
    "display": "6.49x49",
-   "plddt": 94.6
+   "plddt": 91.6
   },
   {
    "seq": 310,
@@ -2522,7 +2523,7 @@
    "segment": "TM6",
    "generic": "6x50",
    "display": "6.50x50",
-   "plddt": 95.4
+   "plddt": 93.8
   },
   {
    "seq": 311,
@@ -2530,7 +2531,7 @@
    "segment": "TM6",
    "generic": "6x51",
    "display": "6.51x51",
-   "plddt": 94.7
+   "plddt": 91.2
   },
   {
    "seq": 312,
@@ -2538,7 +2539,7 @@
    "segment": "TM6",
    "generic": "6x52",
    "display": "6.52x52",
-   "plddt": 94.5
+   "plddt": 90.1
   },
   {
    "seq": 313,
@@ -2546,7 +2547,7 @@
    "segment": "TM6",
    "generic": "6x53",
    "display": "6.53x53",
-   "plddt": 93.2
+   "plddt": 93.1
   },
   {
    "seq": 314,
@@ -2554,7 +2555,7 @@
    "segment": "TM6",
    "generic": "6x54",
    "display": "6.54x54",
-   "plddt": 91.2
+   "plddt": 92.8
   },
   {
    "seq": 315,
@@ -2562,7 +2563,7 @@
    "segment": "TM6",
    "generic": "6x55",
    "display": "6.55x55",
-   "plddt": 91.3
+   "plddt": 89.6
   },
   {
    "seq": 316,
@@ -2570,7 +2571,7 @@
    "segment": "TM6",
    "generic": "6x56",
    "display": "6.56x56",
-   "plddt": 91.8
+   "plddt": 89.4
   },
   {
    "seq": 317,
@@ -2578,7 +2579,7 @@
    "segment": "TM6",
    "generic": "6x57",
    "display": "6.57x57",
-   "plddt": 89.9
+   "plddt": 92.1
   },
   {
    "seq": 318,
@@ -2586,7 +2587,7 @@
    "segment": "TM6",
    "generic": "6x58",
    "display": "6.58x58",
-   "plddt": 86.6
+   "plddt": 89.3
   },
   {
    "seq": 319,
@@ -2594,7 +2595,7 @@
    "segment": "TM6",
    "generic": "6x59",
    "display": "6.59x59",
-   "plddt": 86.4
+   "plddt": 85.4
   },
   {
    "seq": 320,
@@ -2602,7 +2603,7 @@
    "segment": "TM6",
    "generic": "6x60",
    "display": "6.60x60",
-   "plddt": 85.7
+   "plddt": 89.7
   },
   {
    "seq": 321,
@@ -2610,7 +2611,7 @@
    "segment": "TM6",
    "generic": "6x61",
    "display": "6.61x61",
-   "plddt": 81.9
+   "plddt": 90.1
   },
   {
    "seq": 322,
@@ -2618,7 +2619,7 @@
    "segment": "ECL3",
    "generic": null,
    "display": null,
-   "plddt": 83.9
+   "plddt": 86.1
   },
   {
    "seq": 323,
@@ -2626,7 +2627,7 @@
    "segment": "ECL3",
    "generic": null,
    "display": null,
-   "plddt": 86.5
+   "plddt": 85.9
   },
   {
    "seq": 324,
@@ -2634,7 +2635,7 @@
    "segment": "ECL3",
    "generic": null,
    "display": null,
-   "plddt": 87.5
+   "plddt": 90.6
   },
   {
    "seq": 325,
@@ -2642,7 +2643,7 @@
    "segment": "ECL3",
    "generic": null,
    "display": null,
-   "plddt": 86.0
+   "plddt": 87.1
   },
   {
    "seq": 326,
@@ -2650,7 +2651,7 @@
    "segment": "ECL3",
    "generic": null,
    "display": null,
-   "plddt": 87.1
+   "plddt": 90.6
   },
   {
    "seq": 327,
@@ -2658,7 +2659,7 @@
    "segment": "ECL3",
    "generic": null,
    "display": null,
-   "plddt": 86.2
+   "plddt": 88.8
   },
   {
    "seq": 328,
@@ -2666,7 +2667,7 @@
    "segment": "ECL3",
    "generic": null,
    "display": null,
-   "plddt": 87.4
+   "plddt": 90.6
   },
   {
    "seq": 329,
@@ -2674,7 +2675,7 @@
    "segment": "ECL3",
    "generic": null,
    "display": null,
-   "plddt": 86.4
+   "plddt": 92.1
   },
   {
    "seq": 330,
@@ -2682,7 +2683,7 @@
    "segment": "TM7",
    "generic": "7x27",
    "display": "7.28x27",
-   "plddt": 86.5
+   "plddt": 90.1
   },
   {
    "seq": 331,
@@ -2690,7 +2691,7 @@
    "segment": "TM7",
    "generic": "7x28",
    "display": "7.29x28",
-   "plddt": 87.1
+   "plddt": 89.3
   },
   {
    "seq": 332,
@@ -2698,7 +2699,7 @@
    "segment": "TM7",
    "generic": "7x29",
    "display": "7.30x29",
-   "plddt": 83.9
+   "plddt": 91.1
   },
   {
    "seq": 333,
@@ -2706,7 +2707,7 @@
    "segment": "TM7",
    "generic": "7x30",
    "display": "7.31x30",
-   "plddt": 83.9
+   "plddt": 92.1
   },
   {
    "seq": 334,
@@ -2714,7 +2715,7 @@
    "segment": "TM7",
    "generic": "7x31",
    "display": "7.32x31",
-   "plddt": 73.9
+   "plddt": 88.6
   },
   {
    "seq": 335,
@@ -2722,7 +2723,7 @@
    "segment": "TM7",
    "generic": "7x32",
    "display": "7.33x32",
-   "plddt": 55.4
+   "plddt": 89.2
   },
   {
    "seq": 336,
@@ -2730,7 +2731,7 @@
    "segment": "TM7",
    "generic": "7x33",
    "display": "7.34x33",
-   "plddt": 53.7
+   "plddt": 92.2
   },
   {
    "seq": 337,
@@ -2738,7 +2739,7 @@
    "segment": "TM7",
    "generic": "7x34",
    "display": "7.35x34",
-   "plddt": 48.7
+   "plddt": 90.5
   },
   {
    "seq": 338,
@@ -2746,7 +2747,7 @@
    "segment": "TM7",
    "generic": "7x35",
    "display": "7.36x35",
-   "plddt": 52.5
+   "plddt": 87.6
   },
   {
    "seq": 339,
@@ -2754,7 +2755,7 @@
    "segment": "TM7",
    "generic": "7x36",
    "display": "7.37x36",
-   "plddt": 51.9
+   "plddt": 90.2
   },
   {
    "seq": 340,
@@ -2762,7 +2763,7 @@
    "segment": "TM7",
    "generic": "7x37",
    "display": "7.38x37",
-   "plddt": 52.4
+   "plddt": 92.3
   },
   {
    "seq": 341,
@@ -2770,7 +2771,7 @@
    "segment": "TM7",
    "generic": "7x38",
    "display": "7.39x38",
-   "plddt": 55.8
+   "plddt": 88.5
   },
   {
    "seq": 342,
@@ -2778,7 +2779,7 @@
    "segment": "TM7",
    "generic": "7x39",
    "display": "7.40x39",
-   "plddt": 54.9
+   "plddt": 91.0
   },
   {
    "seq": 343,
@@ -2786,7 +2787,7 @@
    "segment": "TM7",
    "generic": "7x40",
    "display": "7.41x40",
-   "plddt": 56.7
+   "plddt": 92.4
   },
   {
    "seq": 344,
@@ -2794,7 +2795,7 @@
    "segment": "TM7",
    "generic": "7x41",
    "display": "7.42x41",
-   "plddt": 55.3
+   "plddt": 91.8
   },
   {
    "seq": 345,
@@ -2802,7 +2803,7 @@
    "segment": "TM7",
    "generic": "7x42",
    "display": "7.43x42",
-   "plddt": 58.2
+   "plddt": 92.7
   },
   {
    "seq": 346,
@@ -2810,7 +2811,7 @@
    "segment": "TM7",
    "generic": "7x43",
    "display": "7.44x43",
-   "plddt": 53.8
+   "plddt": 93.3
   },
   {
    "seq": 347,
@@ -2818,7 +2819,7 @@
    "segment": "TM7",
    "generic": "7x45",
    "display": "7.45x45",
-   "plddt": 56.6
+   "plddt": 92.9
   },
   {
    "seq": 348,
@@ -2826,7 +2827,7 @@
    "segment": "TM7",
    "generic": "7x46",
    "display": "7.46x46",
-   "plddt": 61.2
+   "plddt": 94.6
   },
   {
    "seq": 349,
@@ -2834,7 +2835,7 @@
    "segment": "TM7",
    "generic": "7x47",
    "display": "7.47x47",
-   "plddt": 62.8
+   "plddt": 95.4
   },
   {
    "seq": 350,
@@ -2842,7 +2843,7 @@
    "segment": "TM7",
    "generic": "7x48",
    "display": "7.48x48",
-   "plddt": 65.7
+   "plddt": 94.7
   },
   {
    "seq": 351,
@@ -2850,7 +2851,7 @@
    "segment": "TM7",
    "generic": "7x49",
    "display": "7.49x49",
-   "plddt": 71.0
+   "plddt": 94.5
   },
   {
    "seq": 352,
@@ -2858,7 +2859,7 @@
    "segment": "TM7",
    "generic": "7x50",
    "display": "7.50x50",
-   "plddt": 73.4
+   "plddt": 93.2
   },
   {
    "seq": 353,
@@ -2866,7 +2867,7 @@
    "segment": "TM7",
    "generic": "7x51",
    "display": "7.51x51",
-   "plddt": 70.6
+   "plddt": 91.2
   },
   {
    "seq": 354,
@@ -2874,7 +2875,7 @@
    "segment": "TM7",
    "generic": "7x52",
    "display": "7.52x52",
-   "plddt": 76.9
+   "plddt": 91.3
   },
   {
    "seq": 355,
@@ -2882,7 +2883,7 @@
    "segment": "TM7",
    "generic": "7x53",
    "display": "7.53x53",
-   "plddt": 77.7
+   "plddt": 91.8
   },
   {
    "seq": 356,
@@ -2890,7 +2891,7 @@
    "segment": "TM7",
    "generic": "7x54",
    "display": "7.54x54",
-   "plddt": 81.4
+   "plddt": 89.9
   },
   {
    "seq": 357,
@@ -2898,7 +2899,7 @@
    "segment": "TM7",
    "generic": "7x55",
    "display": "7.55x55",
-   "plddt": 79.9
+   "plddt": 86.6
   },
   {
    "seq": 358,
@@ -2906,7 +2907,7 @@
    "segment": "TM7",
    "generic": "7x56",
    "display": "7.56x56",
-   "plddt": 81.6
+   "plddt": 86.4
   },
   {
    "seq": 359,
@@ -2914,7 +2915,7 @@
    "segment": "H8",
    "generic": "8x47",
    "display": "8.47x47",
-   "plddt": 83.4
+   "plddt": 85.7
   },
   {
    "seq": 360,
@@ -2922,7 +2923,7 @@
    "segment": "H8",
    "generic": "8x48",
    "display": "8.48x48",
-   "plddt": 85.7
+   "plddt": 81.9
   },
   {
    "seq": 361,
@@ -2930,7 +2931,7 @@
    "segment": "H8",
    "generic": "8x49",
    "display": "8.49x49",
-   "plddt": 86.8
+   "plddt": 83.9
   },
   {
    "seq": 362,
@@ -2938,7 +2939,7 @@
    "segment": "H8",
    "generic": "8x50",
    "display": "8.50x50",
-   "plddt": 86.9
+   "plddt": 86.5
   },
   {
    "seq": 363,
@@ -2946,7 +2947,7 @@
    "segment": "H8",
    "generic": "8x51",
    "display": "8.51x51",
-   "plddt": 89.6
+   "plddt": 87.5
   },
   {
    "seq": 364,
@@ -2954,7 +2955,7 @@
    "segment": "H8",
    "generic": "8x52",
    "display": "8.52x52",
-   "plddt": 86.8
+   "plddt": 86.0
   },
   {
    "seq": 365,
@@ -2962,7 +2963,7 @@
    "segment": "H8",
    "generic": "8x53",
    "display": "8.53x53",
-   "plddt": 88.9
+   "plddt": 87.1
   },
   {
    "seq": 366,
@@ -2970,7 +2971,7 @@
    "segment": "H8",
    "generic": "8x54",
    "display": "8.54x54",
-   "plddt": 88.0
+   "plddt": 86.2
   },
   {
    "seq": 367,
@@ -2978,7 +2979,7 @@
    "segment": "H8",
    "generic": "8x55",
    "display": "8.55x55",
-   "plddt": 88.0
+   "plddt": 87.4
   },
   {
    "seq": 368,
@@ -2986,7 +2987,7 @@
    "segment": "H8",
    "generic": "8x56",
    "display": "8.56x56",
-   "plddt": 87.4
+   "plddt": 86.4
   },
   {
    "seq": 369,
@@ -2994,7 +2995,7 @@
    "segment": "H8",
    "generic": "8x57",
    "display": "8.57x57",
-   "plddt": 87.2
+   "plddt": 86.5
   },
   {
    "seq": 370,
@@ -3002,7 +3003,7 @@
    "segment": "H8",
    "generic": "8x58",
    "display": "8.58x58",
-   "plddt": 85.0
+   "plddt": 87.1
   },
   {
    "seq": 371,
@@ -3010,7 +3011,7 @@
    "segment": "H8",
    "generic": "8x59",
    "display": "8.59x59",
-   "plddt": 82.2
+   "plddt": 83.9
   },
   {
    "seq": 372,
@@ -3018,7 +3019,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": 80.3
+   "plddt": 83.9
   },
   {
    "seq": 373,
@@ -3026,7 +3027,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": 82.8
+   "plddt": 73.9
   },
   {
    "seq": 374,
@@ -3034,7 +3035,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": 78.8
+   "plddt": 55.4
   },
   {
    "seq": 375,
@@ -3042,7 +3043,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": 74.4
+   "plddt": 53.7
   },
   {
    "seq": 376,
@@ -3050,7 +3051,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": 73.9
+   "plddt": 48.7
   },
   {
    "seq": 377,
@@ -3058,7 +3059,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": 74.9
+   "plddt": 52.5
   },
   {
    "seq": 378,
@@ -3066,7 +3067,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": 73.9
+   "plddt": 51.9
   },
   {
    "seq": 379,
@@ -3074,7 +3075,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": 69.4
+   "plddt": 52.4
   },
   {
    "seq": 380,
@@ -3082,7 +3083,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": 66.4
+   "plddt": 55.8
   },
   {
    "seq": 381,
@@ -3090,7 +3091,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": 67.1
+   "plddt": 54.9
   },
   {
    "seq": 382,
@@ -3098,7 +3099,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": 62.7
+   "plddt": 56.7
   },
   {
    "seq": 383,
@@ -3106,7 +3107,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": 55.9
+   "plddt": 55.3
   },
   {
    "seq": 384,
@@ -3114,7 +3115,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": 52.9
+   "plddt": 58.2
   },
   {
    "seq": 385,
@@ -3122,7 +3123,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 53.8
   },
   {
    "seq": 386,
@@ -3130,7 +3131,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 56.6
   },
   {
    "seq": 387,
@@ -3138,7 +3139,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 61.2
   },
   {
    "seq": 388,
@@ -3146,7 +3147,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 62.8
   },
   {
    "seq": 389,
@@ -3154,7 +3155,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 65.7
   },
   {
    "seq": 390,
@@ -3162,7 +3163,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 71.0
   },
   {
    "seq": 391,
@@ -3170,7 +3171,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 73.4
   },
   {
    "seq": 392,
@@ -3178,7 +3179,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 70.6
   },
   {
    "seq": 393,
@@ -3186,7 +3187,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 76.9
   },
   {
    "seq": 394,
@@ -3194,7 +3195,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 77.7
   },
   {
    "seq": 395,
@@ -3202,7 +3203,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 81.4
   },
   {
    "seq": 396,
@@ -3210,7 +3211,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 79.9
   },
   {
    "seq": 397,
@@ -3218,7 +3219,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 81.6
   },
   {
    "seq": 398,
@@ -3226,7 +3227,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 83.4
   },
   {
    "seq": 399,
@@ -3234,7 +3235,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 85.7
   },
   {
    "seq": 400,
@@ -3242,7 +3243,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 86.8
   },
   {
    "seq": 401,
@@ -3250,7 +3251,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 86.9
   },
   {
    "seq": 402,
@@ -3258,7 +3259,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 89.6
   },
   {
    "seq": 403,
@@ -3266,7 +3267,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 86.8
   },
   {
    "seq": 404,
@@ -3274,7 +3275,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 88.9
   },
   {
    "seq": 405,
@@ -3282,7 +3283,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 88.0
   },
   {
    "seq": 406,
@@ -3290,7 +3291,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 88.0
   },
   {
    "seq": 407,
@@ -3298,7 +3299,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 87.4
   },
   {
    "seq": 408,
@@ -3306,7 +3307,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 87.2
   },
   {
    "seq": 409,
@@ -3314,7 +3315,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 85.0
   },
   {
    "seq": 410,
@@ -3322,7 +3323,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 82.2
   },
   {
    "seq": 411,
@@ -3330,7 +3331,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 80.3
   },
   {
    "seq": 412,
@@ -3338,7 +3339,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 82.8
   },
   {
    "seq": 413,
@@ -3346,7 +3347,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 78.8
   },
   {
    "seq": 414,
@@ -3354,7 +3355,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 74.4
   },
   {
    "seq": 415,
@@ -3362,7 +3363,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 73.9
   },
   {
    "seq": 416,
@@ -3370,7 +3371,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 74.9
   },
   {
    "seq": 417,
@@ -3378,7 +3379,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 73.9
   },
   {
    "seq": 418,
@@ -3386,7 +3387,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 69.4
   },
   {
    "seq": 419,
@@ -3394,7 +3395,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 66.4
   },
   {
    "seq": 420,
@@ -3402,7 +3403,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 67.1
   },
   {
    "seq": 421,
@@ -3410,7 +3411,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 62.7
   },
   {
    "seq": 422,
@@ -3418,7 +3419,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 55.9
   },
   {
    "seq": 423,
@@ -3426,7 +3427,7 @@
    "segment": "C-term",
    "generic": null,
    "display": null,
-   "plddt": null
+   "plddt": 52.9
   }
  ]
 }

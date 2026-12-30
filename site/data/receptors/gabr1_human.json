@@ -5,7 +5,7 @@
  "accession": "Q9UBS5",
  "class": "Class C (Glutamate)",
  "class_template": "C",
- "family": "GABA<sub>B</sub> receptors",
+ "family": "GABAB receptors",
  "model": {
   "file": "data/models/AF-Q9UBS5-F1.cif",
   "id": "AF-Q9UBS5-F1",

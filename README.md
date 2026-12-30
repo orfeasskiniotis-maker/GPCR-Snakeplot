@@ -65,7 +65,7 @@ once. Each preset is a list of generic numbers in site/js/motifs.js.
 
 Colour modes: segment, pLDDT, hydrophobicity (Kyte-Doolittle), charge,
 residue type, and compare. **Highlight**: type residues (113, D113, 110-120),
-generic numbers (3x50, 3.50, 6x48-6x52) or segments (TM3, ECL2), pick a
+generic numbers (3x50, 3.50, 6x48-6x52) or segments (TM3, H8, ECL2), pick a
 colour and add it as a group; groups also show in 3D and survive switching
 receptor (generic numbers and segments carry over, residue numbers apply to
 the receptor they were typed on). With the box empty, **Add** highlights the residues you clicked: a click
@@ -91,6 +91,7 @@ pipeline/                Python: download data and write static JSON
   experimental.py        Averages helix heights/phases over OPM-oriented structures
   secondary.py           Helices, strands and disulfide bonds of each AlphaFold model
   domains.py             Folded domains in the termini, from UniProt, TED and AlphaFold's PAE
+  corrections.py         Fixes for the few receptors where the downloaded data is wrong
   build_receptor.py      One receptor's residues, pLDDT, model file and 3D camera
   superpose.py           Moves each model onto the class reference (Kabsch on TM C-alphas)
   batch_build.py         Every receptor of a class + site/data/index.json
@@ -163,6 +164,16 @@ of four adhesion receptors is taken from a close relative by alignment. The tool
 - Leucine-rich repeats are joined into one domain.
 - Five regions are folded but no source names them: they are called "Domain".
 - Short loops have no domains of their own. A single helix in a terminus is not counted, except the coiled coils in UniProt.
+
+## Corrected data
+
+pipeline/corrections.py holds the few places where the site differs from its sources on purpose; the page says so under the plot:
+
+- GPR85 and GPR173: GPCRdb puts TM5 about 40 residues too late, in the loop after it. It is taken over from GPR27, a close relative.
+- OXER1: AlphaFold DB has a sequence without the first 39 residues of the GPCRdb one, so the model is renumbered.
+
+A model with an RMSD above 6 Å to its class reference is placed again without the helices that do not fit, if most residues do (GPR148).
+The AlphaFold model of GPR160 does not fit in any way (12 Å), so its place in a 3D comparison means little.
 
 ## Uploaded structures stay private
 

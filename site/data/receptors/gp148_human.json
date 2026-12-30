@@ -13,23 +13,23 @@
   "mean_plddt": 72.75,
   "view": {
    "target": [
-    -7.83,
-    0.39,
-    -0.99
+    -2.74,
+    0.13,
+    -3.21
    ],
    "up": [
-    0.7548,
-    -0.197,
-    -0.6257
+    0.7111,
+    -0.07,
+    -0.6996
    ],
    "toward_camera": [
-    0.656,
-    0.2289,
-    0.7193
+    0.6692,
+    0.3727,
+    0.6429
    ]
   },
   "superposed_on": "adrb2_human",
-  "rmsd_A": 10.96
+  "rmsd_A": 1.78
  },
  "ss": "---------------HHHHH-------------------------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHH-HHHHHHHHHHHHHHHHHHHHHHHHHHHH------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH-HHHHHHH--HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH------------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH--------HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH----HHHHHHHHHHHHHHH-HHHHHHHHHHHHHH-HHHHHHHHHH-------------",
  "disulfides": [],

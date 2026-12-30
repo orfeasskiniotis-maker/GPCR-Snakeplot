@@ -21,22 +21,20 @@ S_S_MAX = 2.5   # A; a disulfide bond is about 2.05 A long
 
 
 def secondary(model_path, length):
-    """(ss, disulfides) of a single-chain AlphaFold model numbered 1, 2, 3...
+    """(ss, disulfides) of a single-chain AlphaFold model with the residue numbers of GPCRdb.
 
-    length: residues in the GPCRdb sequence. One model (OXER1) is of a form that starts 39
-    residues later, so its numbers are shifted to the GPCRdb ones here.
+    length: residues in the GPCRdb sequence. (One model, OXER1, starts at residue 40 of it.)
     """
     block = gemmi.cif.read(str(model_path)).sole_block()
     chain = gemmi.make_structure_from_block(block)[0][0]
-    shift = length - len(chain)
     ss = ["-"] * length
     for kind, first, last in block.find("_struct_conf.", ["conf_type_id", "beg_label_seq_id", "end_label_seq_id"]):
         letter = "H" if kind.startswith("HELX_RH") else "E" if kind.startswith("STRN") else None
         if letter:
             for i in range(int(first), int(last) + 1):
-                ss[i - 1 + shift] = letter
+                ss[i - 1] = letter
 
-    sulphurs = [(r.seqid.num + shift, r["SG"][0].pos) for r in chain if r.name == "CYS"]
+    sulphurs = [(r.seqid.num, r["SG"][0].pos) for r in chain if r.name == "CYS"]
     disulfides = [[a, b] for i, (a, p) in enumerate(sulphurs) for b, q in sulphurs[i + 1:] if p.dist(q) < S_S_MAX]
     return "".join(ss), disulfides
 
