@@ -15,12 +15,14 @@ const LONG_FLEXIBLE = 150;       // ...unless all of it is flexible, where an ou
 export const isLong = elements => d3.sum(elements, e => e.residues.length) > (elements.length > 1 ? LONG : LONG_FLEXIBLE);
 const SURE = 70;                 // mean pLDDT below which AlphaFold's helix or strand is drawn as flexible
 const MIN = { H: 4, E: 2 };      // shorter ones are drawn as flexible too
-const STEP = { H: 16, E: 19, C: 18 };          // px along a column for each residue
-const WIDTH = { H: 48, E: 32, C: 27 };         // px across
+export const BEAD = 12;          // radius of a residue's circle (px). The template has room for this size: see BEAD in build_template.py
+const STEP = { H: 25.2, E: 26, C: 25.2 };      // px along a column for each residue: neighbours just touch
+export const WIDTH = { H: 68, E: 44, C: 34 };  // px across
 const SMALL = { H: n => Math.max(18, n * 4.5), E: n => Math.max(22, n * 6), C: n => Math.min(60, Math.max(10, n * 3)) };   // symbols
 const SMALL_WIDTH = { H: 26, E: 26, C: 28 };
 const GAP = 5;                   // px between columns
-const TALL = 270;                // px; start another column rather than get taller than this
+const TALL = 270;                // px; start another column rather than get taller than this...
+const TALL_OPEN = 380;           // ...or this, if it shows residues
 const TURN = 100 * Math.PI / 180;   // an alpha helix turns 100 degrees per residue
 const HAIRPIN = 6;               // two strands with at most this many residues between them
 
@@ -87,7 +89,7 @@ export function foldPart(elements, { ends, backwards, isOpen, maxWidth }) {
       }
       shape.v1 = v;
       if (u.open) {
-        const shift = type === 'H' ? coil(u.i) * 15 : type === 'E' ? 0 : 4 * Math.sin(centre / 17);
+        const shift = type === 'H' ? coil(u.i) * COIL : type === 'E' ? 0 : 4 * Math.sin(centre / 17);
         beads.push({ r: u.r, x: mid + shift, v: centre });
         line[line.length - 1].push({ x: mid + shift, v: centre });
       } else if (type === 'C') {
@@ -172,6 +174,7 @@ function foldLinker(elements) {
     shapes: [{ type: 'C', element: elements.length > 1 ? { ...elements[0], residues: elements.flatMap(e => e.residues), all: elements } : elements[0],
       open: false, first: 0, x: width / 2, half: width / 2, v0: 0, v1: height }] };
 }
+const COIL = 21;       // radius of a coil drawn with residues
 const coil = i => Math.cos(i * TURN);
 
 // Cut the units into columns of about the same height, without cutting through a helix or strand,
@@ -181,7 +184,7 @@ const coil = i => Math.cos(i * TURN);
 function split(units, elements, ends, maxWidth) {
   const n = units.length, total = d3.sum(units, u => u.h);
   // Longer parts may be taller, so that they do not get too wide.
-  const tall = Math.max(TALL, Math.sqrt(total * 45), 1.25 * total / Math.max(1, Math.floor(maxWidth / (WIDTH.C + GAP))));
+  const tall = Math.max(units.some(u => u.open) ? TALL_OPEN : TALL, Math.sqrt(total * 45), 1.25 * total / Math.max(1, Math.floor(maxWidth / (WIDTH.C + GAP))));
   const at = [0];
   units.forEach((u, i) => at.push(at[i] + u.h));
 
@@ -233,7 +236,7 @@ function split(units, elements, ends, maxWidth) {
 export function shapePath(shape) {
   const { type, open, v0, v1, px: x, py: y, s } = shape, dir = Math.sign(v1 - v0);
   if (type === 'H') {
-    const n = Math.abs(v1 - v0) / (open ? STEP.H : 4.5), width = open ? 15 : 7, points = [];
+    const n = Math.abs(v1 - v0) / (open ? STEP.H : 4.5), width = open ? COIL : 7, points = [];
     for (let t = -0.5; t <= n - 0.5 + 1e-6; t += 0.125) {
       points.push(`${(x + shape.flip * width * s * coil(t + shape.first)).toFixed(1)},${y(v0 + dir * (t + 0.5) * Math.abs(v1 - v0) / n).toFixed(1)}`);
     }
@@ -241,6 +244,6 @@ export function shapePath(shape) {
   }
   // An arrow that points along the chain, from the N-terminal to the C-terminal end.
   const [a, b] = shape.backwards ? [v1, v0] : [v0, v1], d = Math.sign(b - a);
-  const body = (open ? 10.5 : 5) * s, head = (open ? 16 : 10) * s, neck = b - d * Math.min(open ? 24 : 10, Math.abs(b - a) * 0.6);
+  const body = (open ? 14.5 : 5) * s, head = (open ? 22 : 10) * s, neck = b - d * Math.min(open ? 33 : 10, Math.abs(b - a) * 0.6);
   return `M${x - body},${y(a)}L${x - body},${y(neck)}L${x - head},${y(neck)}L${x},${y(b)}L${x + head},${y(neck)}L${x + body},${y(neck)}L${x + body},${y(a)}Z`;
 }

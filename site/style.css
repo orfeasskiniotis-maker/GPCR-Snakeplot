@@ -135,7 +135,7 @@ body:not(.mode-single) .caption { display: block; }
 body.mode-side .layout { grid-template-columns: 1fr; }
 body.mode-side #viewer3d { min-height: 480px; }
 .ghost circle:not(.motif-ring) { fill: var(--panel); stroke-width: 1.2; stroke-dasharray: 2.5 1.5; }
-.ghost text { font-size: 8.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.ghost text { font-size: 12px; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .ghost { cursor: pointer; }
 .ghost.selected circle:not(.motif-ring) { stroke: var(--accent); stroke-width: 3; stroke-dasharray: none; }
 .loop-chain { opacity: .75; }
@@ -143,7 +143,7 @@ body.mode-side #viewer3d { min-height: 480px; }
 .bead.minor.selected circle { stroke: var(--accent) !important; }
 .ghost.minor circle:not(.motif-ring) { stroke-width: 1.6; stroke-dasharray: none; }
 .legend .tab-dot { margin-right: 4px; }
-.bead text.half { font-size: 7px; font-weight: 700; }
+.bead text.half { font-size: 9.8px; font-weight: 700; }
 .bead line.split { stroke: rgba(0,0,0,.35); stroke-width: .8; }
 .plots svg { width: 100%; height: auto; display: block; }
 
@@ -157,10 +157,10 @@ body.mode-side #viewer3d { min-height: 480px; }
 .bead circle { stroke-width: 1.1; }
 .bead.back { opacity: .62; }
 .bead text {
-  font-size: 8.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central;
+  font-size: 12px; font-weight: 600; text-anchor: middle; dominant-baseline: central;
   pointer-events: none; fill: var(--text);
 }
-.bead.small-text text { font-size: 6.2px; }
+.bead.small-text text { font-size: 8.8px; }
 .bead.hover circle { stroke-width: 2.2; }
 .bead.selected { opacity: 1; }
 .bead.selected circle { stroke: var(--accent); stroke-width: 3; }
@@ -202,7 +202,7 @@ body.mode-side #viewer3d { min-height: 480px; }
 .disulfide, .key-disulfide { fill: none; stroke: var(--disulfide); stroke-width: 2.4; }
 .legend .key { width: 22px; height: 12px; margin-right: 5px; vertical-align: -2px; }
 .legend .key-helix { stroke-width: 2.4; }
-.x50-label { fill: var(--muted); font-size: 9px; font-weight: 600; }
+.x50-label { fill: var(--muted); font-size: 9.5px; font-weight: 650; pointer-events: none; }
 
 .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); padding: 4px 4px 0; }
 .legend .swatch { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.25); }

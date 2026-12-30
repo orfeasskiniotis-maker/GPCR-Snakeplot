@@ -60,7 +60,8 @@ async function loadReceptor(entry) {
   return receptorCache.get(entry);
 }
 async function loadTemplate(cls) {
-  templates[cls] ??= await getJSON(`data/templates/class${cls}.json`);
+  // The number is raised when the slots move, so that no browser combines an old, saved template with new scripts.
+  templates[cls] ??= await getJSON(`data/templates/class${cls}.json?v=2`);
   return templates[cls];
 }
 

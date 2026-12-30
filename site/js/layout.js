@@ -5,11 +5,11 @@
 // no fixed slots. Each is a small box with its name until it is opened, and then a drawing of its
 // shape (loops.js). Every part has its own strip of the plot, above or below the helices it
 // joins, so that parts can be opened together without getting in each other's way.
-import { elementsOf, foldPart, foldRegions, isLong } from './loops.js';
+import { elementsOf, foldPart, foldRegions, isLong, BEAD, WIDTH } from './loops.js';
 
 export const PARTS = ['N-term', 'ICL1', 'ECL1', 'ICL2', 'ECL2', 'ICL3', 'ECL3', 'C-term'];
-const CLEAR = 36;         // px between the helices and an opened part
-const LABEL_CLEAR = 44;   // and between the helices and a closed box
+const CLEAR = 40;         // px between the helices and an opened part
+const LABEL_CLEAR = 48;   // and between the helices and a closed box
 const BETWEEN = 12;       // px between the same part of two receptors in an overlay
 const DOT_SCALE = 0.45;   // size of opened parts when 3 or 4 GPCRs are overlaid
 
@@ -66,8 +66,8 @@ export function whereIs(rec, template, seq) {
 export function layoutPlot(recs, template, opened) {
   const all = recs.map(rec => partsOf(rec, template));
   const layouts = all.map(p => ({ helix: p.helix.map(b => ({ ...b, s: 1 })),
-    loops: p.plain.flatMap(between) }));
-  const beads = all.flatMap(p => p.helix);
+    loops: p.plain.flatMap(part => between(part, p.helix)) }));
+  const beads = layouts.flatMap(l => [...l.helix, ...l.loops]);
   const X = i => template.helices[i].X;
   const pitch = X(2) - X(1);
   const many = recs.length > 2;
@@ -80,14 +80,14 @@ export function layoutPlot(recs, template, opened) {
     if (!members.length) continue;
     const { side, before, after } = members[0].part;
     // The outermost helix bead between x = a and x = b.
-    const edge = (a, b) => side * Math.max(...beads.filter(d => d.x >= a - 12 && d.x <= b + 12).map(d => side * d.y),
+    const edge = (a, b) => side * Math.max(...beads.filter(d => d.x >= a - BEAD && d.x <= b + BEAD).map(d => side * d.y),
       ...members.flatMap(m => [m.part.before, m.part.after]).filter(Boolean).map(d => side * d.y));
     const isLoop = !!(before && after);
     const centre = isLoop ? (Math.round(before.x / pitch) + Math.round(after.x / pitch)) / 2 * pitch : null;
 
     if (!opened.parts.has(name)) {
       const w = boxWidth(name) / 2;
-      const x = isLoop ? centre : name === 'N-term' ? after.x - 48 : before.x - 30;
+      const x = isLoop ? centre : name === 'N-term' ? after.x - 52 : before.x - 30;
       const y = edge(isLoop ? before.x : x, isLoop ? after.x : x) + side * (isLoop ? LABEL_CLEAR : 48);
       const join = (from, at) => `M${from.x},${from.y}C${from.x},${from.y + side * Math.abs(y - from.y) * 0.75} ${at + Math.sign(at - x) * 12},${y} ${at},${y}`;
       parts.push({ name, open: false, x, y, members, joins: [
@@ -125,7 +125,7 @@ export function layoutPlot(recs, template, opened) {
         return `M${from.x},${from.y}C${from.x},${from.y + side * bend} ${to.x},${to.y - side * bend} ${to.x},${to.y}`;
       });
       const shapes = fold.shapes.map(shape => ({ ...shape, k, s, px: px(shape.x), y0: py(shape.v0), y1: py(shape.v1),
-        half: (shape.half || (shape.open ? 24 : 14)) * s, py, flip: (mirror ? -1 : 1) * (shape.turn || 1), long: part.long }));
+        half: (shape.half || (shape.open ? WIDTH[shape.type] / 2 : 14)) * s, py, flip: (mirror ? -1 : 1) * (shape.turn || 1), long: part.long }));
       const domains = (fold.blocks || []).map(b => ({ ...b, k, s, x: px(b.x), half: b.half * s, strip: b.strip * s, y0: py(b.v0), y1: py(b.v1), side, long: part.long,
         open: b.elements.some(isOpen(part)) }));
       const links = (fold.links || []).map(points => points.map(p => ({ x: px(p.x), y: py(p.v) })));
@@ -144,11 +144,16 @@ export function layoutPlot(recs, template, opened) {
 // Width of the box with a part's name, with room for the "–" when it is open.
 export const boxWidth = (name, open = false) => name.length * 7 + 16 + (open ? 18 : 0);
 
-// The residues between TM7 and helix 8 of a few receptors: evenly spread on a curve.
-function between({ residues, before, after, side }) {
-  const a = before, b = after || { x: before.x + 40, y: before.y }, n = residues.length + 1, dip = side * 14 * n;
-  return residues.map((r, i) => {
-    const t = (i + 1) / n;
-    return { r, x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t + 4 * t * (1 - t) * dip / 2, front: true, s: 1 };
+// The residues between TM7 and helix 8 of a few receptors: spread on a curve, which bends just as
+// far as it takes to keep the residues apart from each other and from the helices.
+function between({ residues, before, after }, helix) {
+  const a = before, b = after || { x: before.x + 40, y: before.y }, n = residues.length + 1;
+  const length = Math.hypot(b.x - a.x, b.y - a.y) || 1, across = { x: -(b.y - a.y) / length, y: (b.x - a.x) / length };
+  const curve = bend => residues.map((r, i) => {
+    const t = (i + 1) / n, off = 4 * t * (1 - t) * bend;
+    return { r, x: a.x + (b.x - a.x) * t + off * across.x, y: a.y + (b.y - a.y) * t + off * across.y, front: true, s: 1 };
   });
+  const closest = beads => Math.min(...beads.flatMap((p, i) => [...helix, ...beads.slice(0, i)].map(q => Math.hypot(p.x - q.x, p.y - q.y))));
+  const curves = d3.range(0, 160, 4).flatMap(bend => [curve(bend), curve(-bend)]);
+  return curves.find(beads => closest(beads) >= 2 * BEAD) || d3.greatest(curves, closest);
 }

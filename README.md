@@ -146,7 +146,9 @@ python batch_build.py B1      # adds B1 to the same index
 
 One receptor: `python build_receptor.py <entry_name>` (then re-run
 batch_build.py, or add it to site/data/index.json by hand). Set GPCR_CACHE to
-keep the download cache somewhere else. A new class needs its own template and an
+keep the download cache somewhere else. To change the size of the residues, change
+BEAD in build_template.py and in site/js/loops.js (with the sizes next to it), run
+`python build_template.py --redraw`, which needs no downloads, and raise the number in loadTemplate (main.js). A new class needs its own template and an
 entry in REFERENCE (build_receptor.py) and CLASS_SLUG (batch_build.py).
 
 ## Domain borders
