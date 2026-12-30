@@ -87,11 +87,12 @@ export function layoutPlot(recs, template, opened) {
 
     if (!opened.parts.has(name)) {
       const w = boxWidth(name) / 2;
-      const x = isLoop ? centre : name === 'N-term' ? after.x - 52 : before.x - 30;
+      const x = isLoop ? centre : name === 'N-term' ? after.x - 52
+        : before.r.segment === 'H8' ? before.x - 30 : X(7) + 52;   // without helix 8, to the right of TM7: TM6 is on the left
       const y = edge(isLoop ? before.x : x, isLoop ? after.x : x) + side * (isLoop ? LABEL_CLEAR : 48);
       const join = (from, at) => `M${from.x},${from.y}C${from.x},${from.y + side * Math.abs(y - from.y) * 0.75} ${at + Math.sign(at - x) * 12},${y} ${at},${y}`;
       parts.push({ name, open: false, x, y, members, joins: [
-        ...(before ? [join(before, isLoop ? x - w : x + w)] : []), ...(after ? [join(after, x + w)] : [])] });
+        ...(before ? [join(before, isLoop || x > before.x ? x - w : x + w)] : []), ...(after ? [join(after, x + w)] : [])] });
       continue;
     }
 

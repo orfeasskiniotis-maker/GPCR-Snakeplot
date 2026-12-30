@@ -247,6 +247,7 @@ body.mode-side #viewer3d { min-height: 480px; }
   #viewer3d { min-height: 420px; }
 }
 @media (max-width: 600px) {
+  .group { flex-wrap: wrap; }
   /* On phones the plot keeps a readable size and scrolls sideways inside its panel. */
   .plot-wrap { overflow-x: auto; }
   .plots svg { min-width: 640px; }

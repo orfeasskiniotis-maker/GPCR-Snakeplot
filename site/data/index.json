@@ -3294,7 +3294,7 @@
   "name": "GABAB1",
   "gene": "GABBR1",
   "accession": "Q9UBS5",
-  "family": "GABA<sub>B</sub> receptors",
+  "family": "GABAB receptors",
   "ligand_type": "Amino acid receptors",
   "class": "C",
   "mean_plddt": 84.19
@@ -3304,7 +3304,7 @@
   "name": "GABAB2",
   "gene": "GABBR2",
   "accession": "O75899",
-  "family": "GABA<sub>B</sub> receptors",
+  "family": "GABAB receptors",
   "ligand_type": "Amino acid receptors",
   "class": "C",
   "mean_plddt": 77.75

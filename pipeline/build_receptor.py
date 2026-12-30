@@ -16,6 +16,7 @@ import gemmi
 import numpy as np
 
 import sources
+from corrections import NOTES, correct_residues, numbered_like
 from generic_numbers import parse
 from build_template import ca_coords, membrane_frame
 from secondary import secondary
@@ -49,8 +50,9 @@ def plain(name):
 
 def build(entry_name):
     protein = sources.gpcrdb_protein(entry_name)
-    residues = sources.gpcrdb_residues(entry_name)
+    residues = correct_residues(entry_name, sources.gpcrdb_residues(entry_name), sources.gpcrdb_residues)
     model_path, af = sources.alphafold_model(protein["accession"])
+    model_path = numbered_like(model_path, "".join(r["amino_acid"] for r in residues))
 
     # pLDDT sits in the B-factor column of AlphaFold models.
     chain = gemmi.read_structure(str(model_path))[0][0]
@@ -96,7 +98,8 @@ def build(entry_name):
         "accession": protein["accession"],
         "class": protein["receptor_class"],
         "class_template": gpcr_class,
-        "family": protein["family"],
+        "family": plain(protein["family"]),
+        **({"note": NOTES[entry_name]} if entry_name in NOTES else {}),   # shown under the plot
         "model": {"file": f"data/models/{model_name}", "id": af["modelEntityId"],
                   "version": af["latestVersion"], "mean_plddt": af["globalMetricValue"], "view": view,
                   "superposed_on": ref_entry, "rmsd_A": round(rmsd, 2)},
