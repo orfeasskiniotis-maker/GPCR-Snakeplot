@@ -29,6 +29,8 @@ REFERENCE = {
     "B2": "agrl3_human",   # latrophilin 3 (ADGRL3)
     "C": "grm5_human",     # mGlu5
     "F": "smo_human",      # Smoothened
+    "O1": "o51e2_human",   # OR51E2, the first olfactory receptor with a structure
+    "O2": "or1a1_human",   # OR1A1, a well-studied one with a confident model
     "T2": "t2r46_human",   # TAS2R46
 }
 
@@ -48,9 +50,20 @@ def plain(name):
     return html.unescape(re.sub(r"<[^>]+>", "", name))
 
 
+def end_helix8(residues):
+    """GPCRdb stops numbering at 8x72, but calls what follows it helix 8 too in 19 olfactory receptors.
+    Residues without a number have no place in the plot, so they count as the C-terminus here."""
+    for r in reversed(residues):
+        if r["protein_segment"] == "H8" and not r["display_generic_number"]:
+            r["protein_segment"] = "C-term"
+        elif r["protein_segment"] != "C-term":
+            break
+
+
 def build(entry_name):
     protein = sources.gpcrdb_protein(entry_name)
     residues = correct_residues(entry_name, sources.gpcrdb_residues(entry_name), sources.gpcrdb_residues)
+    end_helix8(residues)
     model_path, af = sources.alphafold_model(protein["accession"])
     model_path = numbered_like(model_path, "".join(r["amino_acid"] for r in residues))
 
@@ -93,7 +106,8 @@ def build(entry_name):
     ss, disulfides = secondary(aligned, len(out_residues))
     data = {
         "entry_name": entry_name,
-        "name": plain(protein["name"]),
+        # GPCRdb has only the gene name for olfactory receptors, UniProt says "Olfactory receptor 1A1".
+        "name": af["uniprotDescription"] if gpcr_class in ("O1", "O2") else plain(protein["name"]),
         "gene": (protein.get("genes") or [""])[0],
         "accession": protein["accession"],
         "class": protein["receptor_class"],

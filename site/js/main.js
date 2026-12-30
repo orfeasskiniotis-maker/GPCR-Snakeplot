@@ -504,7 +504,8 @@ function renderTemplateNote() {
     el.title = template.structures.map(s => `${s.pdb} ${s.receptor}`).join(', ');
   } else {
     el.textContent = `${A.class} template: approximate. There are too few inactive-state structures ` +
-      `for an average, so it is measured on one AlphaFold model (${template.reference}).`;
+      `for an average, so it is measured on one AlphaFold model (${template.reference}).` +
+      (template.membrane ? ` The height of the membrane is that of PDB ${template.membrane}, placed by OPM.` : '');
     el.title = '';
   }
   recs.filter(rec => rec.note).forEach(rec => { el.textContent += ` ${gene(rec)}: ${rec.note}`; });

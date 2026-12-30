@@ -33,7 +33,8 @@ export function foundBy(r, words) {
 
 export function renderIndex(index, { list, search, summary }) {
   const CLASS_NAMES = { A: 'Class A (Rhodopsin)', B1: 'Class B1 (Secretin)',
-    B2: 'Class B2 (Adhesion)', C: 'Class C (Glutamate)', F: 'Class F (Frizzled)', T2: 'Class T2 (Taste 2)' };
+    B2: 'Class B2 (Adhesion)', C: 'Class C (Glutamate)', F: 'Class F (Frizzled)',
+    O1: 'Class O1 (Olfactory, family 51, 52, 56)', O2: 'Class O2 (Olfactory, the other families)', T2: 'Class T2 (Taste 2)' };
   const families = new Set(index.map(r => r.family)).size;
   const perClass = d3.rollups(index, v => v.length, r => r.class)
     .map(([c, n]) => `${n} Class ${c}`).join(', ');

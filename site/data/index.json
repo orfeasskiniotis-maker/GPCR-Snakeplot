@@ -6260,6 +6260,6491 @@
   ]
  },
  {
+  "entry": "o51a2_human",
+  "name": "Olfactory receptor 51A2",
+  "gene": "OR51A2",
+  "accession": "Q8NGJ7",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 87.5,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51a4_human",
+  "name": "Olfactory receptor 51A4",
+  "gene": "OR51A4",
+  "accession": "Q8NGJ6",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 88.94,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51a7_human",
+  "name": "Olfactory receptor 51A7",
+  "gene": "OR51A7",
+  "accession": "Q8NH64",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 90.12,
+  "also": [
+   "Olfactory receptor OR11-27",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51b2_human",
+  "name": "Olfactory receptor 51B2",
+  "gene": "OR51B2",
+  "accession": "Q9Y5P1",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 89.19,
+  "also": [
+   "Odorant receptor HOR5'beta3",
+   "Olfactory receptor 51B1",
+   "OR51B1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51b4_human",
+  "name": "Olfactory receptor 51B4",
+  "gene": "OR51B4",
+  "accession": "Q9Y5P0",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 88.25,
+  "also": [
+   "Odorant receptor HOR5'beta1",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51b5_human",
+  "name": "Olfactory receptor 51B5",
+  "gene": "OR51B5",
+  "accession": "Q9H339",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 89.56,
+  "also": [
+   "Odorant receptor HOR5'beta5",
+   "Olfactory receptor OR11-37",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51b6_human",
+  "name": "Olfactory receptor 51B6",
+  "gene": "OR51B6",
+  "accession": "Q9H340",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 89.62,
+  "also": [
+   "Odorant receptor HOR5'beta6",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51d1_human",
+  "name": "Olfactory receptor 51D1",
+  "gene": "OR51D1",
+  "accession": "Q8NGF3",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 85.31,
+  "also": [
+   "Olfactory receptor OR11-14",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51e1_human",
+  "name": "Olfactory receptor 51E1",
+  "gene": "OR51E1",
+  "accession": "Q8TCB6",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 88.5,
+  "also": [
+   "D-GPCR",
+   "G protein-coupled receptor 164",
+   "Olfactory receptor 52A3",
+   "Prostate-overexpressed G protein-coupled receptor",
+   "Prostate-specific G protein-coupled receptor 2",
+   "GPR164",
+   "OR51E1P",
+   "OR52A3P",
+   "POGR",
+   "PSGR2",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51e2_human",
+  "name": "Olfactory receptor 51E2",
+  "gene": "OR51E2",
+  "accession": "Q9H255",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 88.88,
+  "also": [
+   "HPRAJ",
+   "Olfactory receptor OR11-16",
+   "Prostate-specific G protein-coupled receptor",
+   "PSGR",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51f1_human",
+  "name": "Olfactory receptor 51F1",
+  "gene": "OR51F1",
+  "accession": "A6NGY5",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 86.56,
+  "also": [
+   "OR51F1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51f2_human",
+  "name": "Olfactory receptor 51F2",
+  "gene": "OR51F2",
+  "accession": "Q8NH61",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 86.12,
+  "also": [
+   "Olfactory receptor OR11-23",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51g1_human",
+  "name": "Olfactory receptor 51G1",
+  "gene": "OR51G1",
+  "accession": "Q8NGK1",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 87.75,
+  "also": [
+   "Olfactory receptor 51G3",
+   "Olfactory receptor OR11-29",
+   "OR51G3P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51g2_human",
+  "name": "Olfactory receptor 51G2",
+  "gene": "OR51G2",
+  "accession": "Q8NGK0",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 87.38,
+  "also": [
+   "Olfactory receptor OR11-28",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51h1_human",
+  "name": "Olfactory receptor 51H1",
+  "gene": "OR51H1",
+  "accession": "Q8NH63",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 84.69,
+  "also": [
+   "Olfactory receptor OR11-25",
+   "OR51H1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51i1_human",
+  "name": "Olfactory receptor 51I1",
+  "gene": "OR51I1",
+  "accession": "Q9H343",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 88.69,
+  "also": [
+   "Odorant receptor HOR5'beta11",
+   "Olfactory receptor OR11-39",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51i2_human",
+  "name": "Olfactory receptor 51I2",
+  "gene": "OR51I2",
+  "accession": "Q9H344",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 90.94,
+  "also": [
+   "Odorant receptor HOR5'beta12",
+   "Olfactory receptor OR11-38",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51j1_human",
+  "name": "Olfactory receptor 51J1",
+  "gene": "OR51J1",
+  "accession": "Q9H342",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 65.06,
+  "also": [
+   "Odorant receptor HOR5'beta8",
+   "Olfactory receptor 51J2",
+   "OR51J1P",
+   "OR51J2",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51l1_human",
+  "name": "Olfactory receptor 51L1",
+  "gene": "OR51L1",
+  "accession": "Q8NGJ5",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 89.75,
+  "also": [
+   "Olfactory receptor OR11-31",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51m1_human",
+  "name": "Olfactory receptor 51M1",
+  "gene": "OR51M1",
+  "accession": "Q9H341",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 86.5,
+  "also": [
+   "Odorant receptor HOR5'beta7",
+   "Olfactory receptor OR11-40",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51q1_human",
+  "name": "Olfactory receptor 51Q1",
+  "gene": "OR51Q1",
+  "accession": "Q8NH59",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 86.0,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51s1_human",
+  "name": "Olfactory receptor 51S1",
+  "gene": "OR51S1",
+  "accession": "Q8NGJ8",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 84.88,
+  "also": [
+   "Olfactory receptor OR11-24",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51t1_human",
+  "name": "Olfactory receptor 51T1",
+  "gene": "OR51T1",
+  "accession": "Q8NGJ9",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 86.5,
+  "also": [
+   "Olfactory receptor OR11-26",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o51v1_human",
+  "name": "Olfactory receptor 51V1",
+  "gene": "OR51V1",
+  "accession": "Q9H2C8",
+  "family": "Olfactory family 51",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 87.5,
+  "also": [
+   "Odorant receptor HOR3'beta1",
+   "Olfactory receptor 51A12",
+   "Olfactory receptor OR11-36",
+   "OR51A12",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52a1_human",
+  "name": "Olfactory receptor 52A1",
+  "gene": "OR52A1",
+  "accession": "Q9UKL2",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 90.12,
+  "also": [
+   "HPFH1OR",
+   "Odorant receptor HOR3'beta4",
+   "Olfactory receptor OR11-319",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52a5_human",
+  "name": "Olfactory receptor 52A5",
+  "gene": "OR52A5",
+  "accession": "Q9H2C5",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 89.5,
+  "also": [
+   "Odorant receptor HOR3'beta5",
+   "Olfactory receptor OR11-33",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52b2_human",
+  "name": "Olfactory receptor 52B2",
+  "gene": "OR52B2",
+  "accession": "Q96RD2",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 86.81,
+  "also": [
+   "Olfactory receptor OR11-70",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52b4_human",
+  "name": "Olfactory receptor 52B4",
+  "gene": "OR52B4",
+  "accession": "Q8NGK2",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 87.5,
+  "also": [
+   "Olfactory receptor OR11-3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52b6_human",
+  "name": "Olfactory receptor 52B6",
+  "gene": "OR52B6",
+  "accession": "Q8NGF0",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 86.88,
+  "also": [
+   "Olfactory receptor OR11-47",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52d1_human",
+  "name": "Olfactory receptor 52D1",
+  "gene": "OR52D1",
+  "accession": "Q9H346",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 88.31,
+  "also": [
+   "Odorant receptor HOR5'beta14",
+   "Olfactory receptor OR11-43",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52e1_human",
+  "name": "Olfactory receptor 52E1",
+  "gene": "OR52E1",
+  "accession": "Q8NGJ3",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 86.56,
+  "also": [
+   "OR52E1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52e2_human",
+  "name": "Olfactory receptor 52E2",
+  "gene": "OR52E2",
+  "accession": "Q8NGJ4",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 86.25,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52e4_human",
+  "name": "Olfactory receptor 52E4",
+  "gene": "OR52E4",
+  "accession": "Q8NGH9",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 89.0,
+  "also": [
+   "Olfactory receptor OR11-55",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52e5_human",
+  "name": "Olfactory receptor 52E5",
+  "gene": "OR52E5",
+  "accession": "Q8NH55",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 83.31,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52e6_human",
+  "name": "Olfactory receptor 52E6",
+  "gene": "OR52E6",
+  "accession": "Q96RD3",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 80.94,
+  "also": [
+   "Olfactory receptor OR11-58",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52e8_human",
+  "name": "Olfactory receptor 52E8",
+  "gene": "OR52E8",
+  "accession": "Q6IFG1",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 88.38,
+  "also": [
+   "Olfactory receptor OR11-54",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52h1_human",
+  "name": "Olfactory receptor 52H1",
+  "gene": "OR52H1",
+  "accession": "Q8NGJ2",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 86.88,
+  "also": [
+   "Olfactory receptor OR11-45",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52i1_human",
+  "name": "Olfactory receptor 52I1",
+  "gene": "OR52I1",
+  "accession": "Q8NGK6",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 85.44,
+  "also": [
+   "Olfactory receptor OR11-13",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52i2_human",
+  "name": "Olfactory receptor 52I2",
+  "gene": "OR52I2",
+  "accession": "Q8NH67",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 83.19,
+  "also": [
+   "Olfactory receptor OR11-12",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52j3_human",
+  "name": "Olfactory receptor 52J3",
+  "gene": "OR52J3",
+  "accession": "Q8NH60",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 88.06,
+  "also": [
+   "Olfactory receptor OR11-32",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52k1_human",
+  "name": "Olfactory receptor 52K1",
+  "gene": "OR52K1",
+  "accession": "Q8NGK4",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 88.31,
+  "also": [
+   "Olfactory receptor OR11-8",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52k2_human",
+  "name": "Olfactory receptor 52K2",
+  "gene": "OR52K2",
+  "accession": "Q8NGK3",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 87.38,
+  "also": [
+   "Olfactory receptor OR11-7",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52l1_human",
+  "name": "Olfactory receptor 52L1",
+  "gene": "OR52L1",
+  "accession": "Q8NGH7",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 85.25,
+  "also": [
+   "Olfactory receptor OR11-50",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52m1_human",
+  "name": "Olfactory receptor 52M1",
+  "gene": "OR52M1",
+  "accession": "Q8NGK5",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 88.38,
+  "also": [
+   "Olfactory receptor OR11-11",
+   "OR52M1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52n1_human",
+  "name": "Olfactory receptor 52N1",
+  "gene": "OR52N1",
+  "accession": "Q8NH53",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 89.19,
+  "also": [
+   "Olfactory receptor OR11-61",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52n2_human",
+  "name": "Olfactory receptor 52N2",
+  "gene": "OR52N2",
+  "accession": "Q8NGI0",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 89.69,
+  "also": [
+   "Olfactory receptor OR11-57",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52n4_human",
+  "name": "Olfactory receptor 52N4",
+  "gene": "OR52N4",
+  "accession": "Q8NGI2",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 89.62,
+  "also": [
+   "Olfactory receptor OR11-64",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52n5_human",
+  "name": "Olfactory receptor 52N5",
+  "gene": "OR52N5",
+  "accession": "Q8NH56",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 85.5,
+  "also": [
+   "Olfactory receptor OR11-62",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52p1_human",
+  "name": "Olfactory receptor 52P1",
+  "gene": "OR52P1",
+  "accession": "Q8NH57",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 87.62,
+  "also": [
+   "OR52P1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52r1_human",
+  "name": "Olfactory receptor 52R1",
+  "gene": "OR52R1",
+  "accession": "Q8NGF1",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 85.31,
+  "also": [
+   "Olfactory receptor OR11-22",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o52w1_human",
+  "name": "Olfactory receptor 52W1",
+  "gene": "OR52W1",
+  "accession": "Q6IF63",
+  "family": "Olfactory family 52",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 87.75,
+  "also": [
+   "Olfactory receptor OR11-71",
+   "OR52W1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o56a1_human",
+  "name": "Olfactory receptor 56A1",
+  "gene": "OR56A1",
+  "accession": "Q8NGH5",
+  "family": "Olfactory family 56",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 84.44,
+  "also": [
+   "Olfactory receptor OR11-75",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o56a3_human",
+  "name": "Olfactory receptor 56A3",
+  "gene": "OR56A3",
+  "accession": "Q8NH54",
+  "family": "Olfactory family 56",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 84.94,
+  "also": [
+   "Olfactory receptor 56A6",
+   "OR56A3P",
+   "OR56A6",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o56a4_human",
+  "name": "Olfactory receptor 56A4",
+  "gene": "OR56A4",
+  "accession": "Q8NGH8",
+  "family": "Olfactory family 56",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 86.44,
+  "also": [
+   "Olfactory receptor OR11-49",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o56a5_human",
+  "name": "Olfactory receptor 56A5",
+  "gene": "OR56A5",
+  "accession": "P0C7T3",
+  "family": "Olfactory family 56",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 87.69,
+  "also": [
+   "OR56A5P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o56b1_human",
+  "name": "Olfactory receptor 56B1",
+  "gene": "OR56B1",
+  "accession": "Q8NGI3",
+  "family": "Olfactory family 56",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 83.5,
+  "also": [
+   "Olfactory receptor OR11-65",
+   "OR56B1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o56b4_human",
+  "name": "Olfactory receptor 56B4",
+  "gene": "OR56B4",
+  "accession": "Q8NH76",
+  "family": "Olfactory family 56",
+  "ligand_type": "Odorant receptors",
+  "class": "O1",
+  "mean_plddt": 80.88,
+  "also": [
+   "Olfactory receptor OR11-67",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1a1_human",
+  "name": "Olfactory receptor 1A1",
+  "gene": "OR1A1",
+  "accession": "Q9P1Q5",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.19,
+  "also": [
+   "Olfactory receptor 17-7",
+   "OR17-7",
+   "Olfactory receptor OR17-11",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1a2_human",
+  "name": "Olfactory receptor 1A2",
+  "gene": "OR1A2",
+  "accession": "Q9Y585",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.5,
+  "also": [
+   "Olfactory receptor 17-6",
+   "OR17-6",
+   "Olfactory receptor OR17-10",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1b1_human",
+  "name": "Olfactory receptor 1B1",
+  "gene": "OR1B1",
+  "accession": "Q8NGR6",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.75,
+  "also": [
+   "Olfactory receptor 9-B",
+   "OR9-B",
+   "Olfactory receptor OR9-26",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1c1_human",
+  "name": "Olfactory receptor 1C1",
+  "gene": "OR1C1",
+  "accession": "Q15619",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.69,
+  "also": [
+   "Olfactory receptor OR1-42",
+   "Olfactory receptor TPCR27",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1d2_human",
+  "name": "Olfactory receptor 1D2",
+  "gene": "OR1D2",
+  "accession": "P34982",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.31,
+  "also": [
+   "Olfactory receptor 17-4",
+   "OR17-4",
+   "Olfactory receptor OR17-6",
+   "Olfactory receptor-like protein HGMP07E",
+   "OLFR1",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1d4_human",
+  "name": "Olfactory receptor 1D4",
+  "gene": "OR1D4",
+  "accession": "P47884",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 81.19,
+  "also": [
+   "Olfactory receptor 17-30",
+   "OR17-30",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1d5_human",
+  "name": "Olfactory receptor 1D5",
+  "gene": "OR1D5",
+  "accession": "P58170",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 81.25,
+  "also": [
+   "Olfactory receptor 17-31",
+   "OR17-31",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1e1_human",
+  "name": "Olfactory receptor 1E1",
+  "gene": "OR1E1",
+  "accession": "P30953",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.5,
+  "also": [
+   "Olfactory receptor 13-66",
+   "OR13-66",
+   "Olfactory receptor 17-2/17-32",
+   "OR17-2",
+   "OR17-32",
+   "Olfactory receptor 1E5",
+   "Olfactory receptor 1E6",
+   "Olfactory receptor 5-85",
+   "OR5-85",
+   "Olfactory receptor OR17-18",
+   "Olfactory receptor-like protein HGMP07I",
+   "OR1E5",
+   "OR1E6",
+   "OR1E9P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1e2_human",
+  "name": "Olfactory receptor 1E2",
+  "gene": "OR1E2",
+  "accession": "P47887",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.88,
+  "also": [
+   "Olfactory receptor 17-93/17-135/17-136",
+   "OR17-135",
+   "OR17-136",
+   "OR17-93",
+   "Olfactory receptor 1E4",
+   "OR1E4",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1e3_human",
+  "name": "Olfactory receptor 1E3",
+  "gene": "OR1E3",
+  "accession": "Q8WZA6",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 76.44,
+  "also": [
+   "Olfactory receptor 17-210",
+   "OR17-210",
+   "Olfactory receptor OR17-7",
+   "OR1E3P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1f1_human",
+  "name": "Olfactory receptor 1F1",
+  "gene": "OR1F1",
+  "accession": "O43749",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.88,
+  "also": [
+   "Olfactory receptor 16-35",
+   "OR16-35",
+   "Olfactory receptor 1F10",
+   "Olfactory receptor 1F4",
+   "Olfactory receptor 1F5",
+   "Olfactory receptor 1F6",
+   "Olfactory receptor 1F7",
+   "Olfactory receptor 1F8",
+   "Olfactory receptor 1F9",
+   "Olfactory receptor OR16-4",
+   "OLFMF",
+   "OR1F10",
+   "OR1F4",
+   "OR1F5",
+   "OR1F6",
+   "OR1F7",
+   "OR1F8",
+   "OR1F9",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1g1_human",
+  "name": "Olfactory receptor 1G1",
+  "gene": "OR1G1",
+  "accession": "P47890",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 84.0,
+  "also": [
+   "Olfactory receptor 17-209",
+   "OR17-209",
+   "Olfactory receptor 1G2",
+   "Olfactory receptor OR17-8",
+   "OR1G2",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1i1_human",
+  "name": "Olfactory receptor 1I1",
+  "gene": "OR1I1",
+  "accession": "O60431",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 83.38,
+  "also": [
+   "Olfactory receptor 19-20",
+   "OR19-20",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1j1_human",
+  "name": "Olfactory receptor 1J1",
+  "gene": "OR1J1",
+  "accession": "Q8NGS3",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.69,
+  "also": [
+   "Olfactory receptor OR9-18",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1j2_human",
+  "name": "Olfactory receptor 1J2",
+  "gene": "OR1J2",
+  "accession": "Q8NGS2",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.19,
+  "also": [
+   "HSA5",
+   "HTPCRX15",
+   "OST044",
+   "Olfactory receptor 1J3",
+   "Olfactory receptor 1J5",
+   "Olfactory receptor OR9-19",
+   "OR1J3",
+   "OR1J5",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1j4_human",
+  "name": "Olfactory receptor 1J4",
+  "gene": "OR1J4",
+  "accession": "Q8NGS1",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.44,
+  "also": [
+   "HTPCRX01",
+   "Olfactory receptor OR9-21",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1k1_human",
+  "name": "Olfactory receptor 1K1",
+  "gene": "OR1K1",
+  "accession": "Q8NGR3",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.44,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1l1_human",
+  "name": "Olfactory receptor 1L1",
+  "gene": "OR1L1",
+  "accession": "Q8NH94",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 81.38,
+  "also": [
+   "Olfactory receptor 1L2",
+   "Olfactory receptor 9-C",
+   "OR9-C",
+   "Olfactory receptor OR9-27",
+   "OR1L2",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1l3_human",
+  "name": "Olfactory receptor 1L3",
+  "gene": "OR1L3",
+  "accession": "Q8NH93",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.75,
+  "also": [
+   "Olfactory receptor 9-D",
+   "OR9-D",
+   "Olfactory receptor OR9-28",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1l4_human",
+  "name": "Olfactory receptor 1L4",
+  "gene": "OR1L4",
+  "accession": "Q8NGR5",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.81,
+  "also": [
+   "OST046",
+   "Olfactory receptor 1L5",
+   "Olfactory receptor 9-E",
+   "OR9-E",
+   "Olfactory receptor OR9-29",
+   "OR1L5",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1l6_human",
+  "name": "Olfactory receptor 1L6",
+  "gene": "OR1L6",
+  "accession": "Q8NGR2",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.62,
+  "also": [
+   "Olfactory receptor 1L7",
+   "Olfactory receptor OR9-30",
+   "OR1L7",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1l8_human",
+  "name": "Olfactory receptor 1L8",
+  "gene": "OR1L8",
+  "accession": "Q8NGR8",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.5,
+  "also": [
+   "Olfactory receptor OR9-24",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1m1_human",
+  "name": "Olfactory receptor 1M1",
+  "gene": "OR1M1",
+  "accession": "Q8NGA1",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.19,
+  "also": [
+   "Olfactory receptor 19-6",
+   "OR19-6",
+   "Olfactory receptor OR19-5",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1n1_human",
+  "name": "Olfactory receptor 1N1",
+  "gene": "OR1N1",
+  "accession": "Q8NGS0",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.0,
+  "also": [
+   "Olfactory receptor 1-26",
+   "OR1-26",
+   "Olfactory receptor 1N3",
+   "Olfactory receptor OR9-22",
+   "OR1N3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1n2_human",
+  "name": "Olfactory receptor 1N2",
+  "gene": "OR1N2",
+  "accession": "Q8NGR9",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.44,
+  "also": [
+   "Olfactory receptor OR9-23",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1p1_human",
+  "name": "Olfactory receptor 1P1",
+  "gene": "OR1P1",
+  "accession": "Q8NH06",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 82.75,
+  "also": [
+   "Olfactory receptor 17-208",
+   "OR17-208",
+   "Olfactory receptor OR17-9",
+   "OR1P1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1q1_human",
+  "name": "Olfactory receptor 1Q1",
+  "gene": "OR1Q1",
+  "accession": "Q15612",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.06,
+  "also": [
+   "OST226",
+   "Olfactory receptor 1Q2",
+   "Olfactory receptor 1Q3",
+   "Olfactory receptor 9-A",
+   "OR9-A",
+   "Olfactory receptor OR9-25",
+   "Olfactory receptor TPCR106",
+   "OR1Q2",
+   "OR1Q3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1s1_human",
+  "name": "Olfactory receptor 1S1",
+  "gene": "OR1S1",
+  "accession": "Q8NH92",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.31,
+  "also": [
+   "Olfactory receptor OR11-232",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or1s2_human",
+  "name": "Olfactory receptor 1S2",
+  "gene": "OR1S2",
+  "accession": "Q8NGQ3",
+  "family": "Olfactory family 1",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.38,
+  "also": [
+   "Olfactory receptor OR11-231",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2a1_human",
+  "name": "Olfactory receptor 2A1/2A42",
+  "gene": "OR2A1",
+  "accession": "Q8NGT9",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.5,
+  "also": [
+   "Olfactory receptor OR7-16",
+   "Olfactory receptor OR7-19",
+   "OR2A42",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2a2_human",
+  "name": "Olfactory receptor 2A2",
+  "gene": "OR2A2",
+  "accession": "Q6IF42",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.12,
+  "also": [
+   "Olfactory receptor 2A17",
+   "Olfactory receptor OR7-11",
+   "OR2A17P",
+   "OR2A2P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2a4_human",
+  "name": "Olfactory receptor 2A4",
+  "gene": "OR2A4",
+  "accession": "O95047",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 79.25,
+  "also": [
+   "Olfactory receptor 2A10",
+   "Olfactory receptor OR6-37",
+   "OR2A10",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2a5_human",
+  "name": "Olfactory receptor 2A5",
+  "gene": "OR2A5",
+  "accession": "Q96R48",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.38,
+  "also": [
+   "Olfactory receptor 2A26",
+   "Olfactory receptor 2A8",
+   "Olfactory receptor 7-138/7-141",
+   "OR7-138",
+   "OR7-141",
+   "OR2A26",
+   "OR2A8",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2a7_human",
+  "name": "Olfactory receptor 2A7",
+  "gene": "OR2A7",
+  "accession": "Q96R45",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 79.25,
+  "also": [
+   "Olfactory receptor OR7-18",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2a12_human",
+  "name": "Olfactory receptor 2A12",
+  "gene": "OR2A12",
+  "accession": "Q8NGT7",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.56,
+  "also": [
+   "Olfactory receptor OR7-10",
+   "OR2A12P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2a14_human",
+  "name": "Olfactory receptor 2A14",
+  "gene": "OR2A14",
+  "accession": "Q96R47",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 83.94,
+  "also": [
+   "OST182",
+   "Olfactory receptor 2A6",
+   "Olfactory receptor OR7-12",
+   "OR2A14P",
+   "OR2A6",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2a25_human",
+  "name": "Olfactory receptor 2A25",
+  "gene": "OR2A25",
+  "accession": "A4D2G3",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 84.88,
+  "also": [
+   "Olfactory receptor 2A27",
+   "OR2A25P",
+   "OR2A27",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2ae1_human",
+  "name": "Olfactory receptor 2AE1",
+  "gene": "OR2AE1",
+  "accession": "Q8NHA4",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.25,
+  "also": [
+   "Olfactory receptor 2AE2",
+   "OR2AE2",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2ag1_human",
+  "name": "Olfactory receptor 2AG1",
+  "gene": "OR2AG1",
+  "accession": "Q9H205",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.56,
+  "also": [
+   "HT3",
+   "Olfactory receptor 2AG3",
+   "Olfactory receptor OR11-79",
+   "OR2AG3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2ag2_human",
+  "name": "Olfactory receptor 2AG2",
+  "gene": "OR2AG2",
+  "accession": "A6NM03",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.81,
+  "also": [
+   "OR2AG2P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2aj1_human",
+  "name": "Olfactory receptor 2AJ1",
+  "gene": "OR2AJ1",
+  "accession": "Q8NGZ0",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.12,
+  "also": [
+   "OR2AJ1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2ak2_human",
+  "name": "Olfactory receptor 2AK2",
+  "gene": "OR2AK2",
+  "accession": "Q8NG84",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.12,
+  "also": [
+   "Olfactory receptor 2AK1",
+   "Olfactory receptor OR1-47",
+   "OR2AK1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2ap1_human",
+  "name": "Olfactory receptor 2AP1",
+  "gene": "OR2AP1",
+  "accession": "Q8NGE2",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.25,
+  "also": [
+   "Olfactory receptor OR12-9",
+   "OR2AP1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2at4_human",
+  "name": "Olfactory receptor 2AT4",
+  "gene": "OR2AT4",
+  "accession": "A6NND4",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.81,
+  "also": [
+   "Olfactory receptor OR11-265",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2b2_human",
+  "name": "Olfactory receptor 2B2",
+  "gene": "OR2B2",
+  "accession": "Q9GZK3",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 79.81,
+  "also": [
+   "Hs6M1-10",
+   "Olfactory receptor 2B9",
+   "Olfactory receptor 6-1",
+   "OR6-1",
+   "OR2B9",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2b3_human",
+  "name": "Putative olfactory receptor 2B3",
+  "gene": "OR2B3",
+  "accession": "O76000",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.06,
+  "also": [
+   "Hs6M1-1",
+   "Olfactory receptor OR6-14",
+   "OR6-4",
+   "Olfactory receptor 6-4",
+   "OR2B3P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2b6_human",
+  "name": "Olfactory receptor 2B6",
+  "gene": "OR2B6",
+  "accession": "P58173",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.06,
+  "also": [
+   "Hs6M1-32",
+   "Olfactory receptor 2B1",
+   "Olfactory receptor 2B5",
+   "Olfactory receptor 5-40",
+   "OR5-40",
+   "Olfactory receptor 6-31",
+   "OR6-31",
+   "Olfactory receptor OR6-4",
+   "OR2B1",
+   "OR2B1P",
+   "OR2B5",
+   "OR2B6P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2bb_human",
+  "name": "Olfactory receptor 2B11",
+  "gene": "OR2B11",
+  "accession": "Q5JQS5",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.5,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2c1_human",
+  "name": "Olfactory receptor 2C1",
+  "gene": "OR2C1",
+  "accession": "O95371",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 82.56,
+  "also": [
+   "OLFmf3",
+   "Olfactory receptor 2C2",
+   "Olfactory receptor OR16-1",
+   "Olfactory receptor OR16-2",
+   "OR2C2P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2c3_human",
+  "name": "Olfactory receptor 2C3",
+  "gene": "OR2C3",
+  "accession": "Q8N628",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.62,
+  "also": [
+   "Olfactory receptor 2C4",
+   "Olfactory receptor 2C5",
+   "Olfactory receptor OR1-30",
+   "OR2C4",
+   "OR2C5P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2d2_human",
+  "name": "Olfactory receptor 2D2",
+  "gene": "OR2D2",
+  "accession": "Q9H210",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.5,
+  "also": [
+   "HB2",
+   "Olfactory receptor 11-610",
+   "OR11-610",
+   "Olfactory receptor 2D1",
+   "Olfactory receptor OR11-88",
+   "OR2D1",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2d3_human",
+  "name": "Olfactory receptor 2D3",
+  "gene": "OR2D3",
+  "accession": "Q8NGH3",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.94,
+  "also": [
+   "Olfactory receptor OR11-89",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2f1_human",
+  "name": "Olfactory receptor 2F1",
+  "gene": "OR2F1",
+  "accession": "Q13607",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.38,
+  "also": [
+   "Olfactory receptor 2F3",
+   "Olfactory receptor 2F4",
+   "Olfactory receptor 2F5",
+   "Olfactory receptor-like protein OLF3",
+   "OLF3",
+   "OR2F3",
+   "OR2F3P",
+   "OR2F4",
+   "OR2F5",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2f2_human",
+  "name": "Olfactory receptor 2F2",
+  "gene": "OR2F2",
+  "accession": "O95006",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.81,
+  "also": [
+   "Olfactory receptor 7-1",
+   "OR7-1",
+   "Olfactory receptor OR7-6",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2g2_human",
+  "name": "Olfactory receptor 2G2",
+  "gene": "OR2G2",
+  "accession": "Q8NGZ5",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 82.38,
+  "also": [
+   "Olfactory receptor OR1-32",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2g3_human",
+  "name": "Olfactory receptor 2G3",
+  "gene": "OR2G3",
+  "accession": "Q8NGZ4",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.75,
+  "also": [
+   "Olfactory receptor OR1-33",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2g6_human",
+  "name": "Olfactory receptor 2G6",
+  "gene": "OR2G6",
+  "accession": "Q5TZ20",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.62,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2h1_human",
+  "name": "Olfactory receptor 2H1",
+  "gene": "OR2H1",
+  "accession": "Q9GZK4",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.19,
+  "also": [
+   "Hs6M1-16",
+   "OLFR42A-9004.14/9026.2",
+   "Olfactory receptor 2H6",
+   "Olfactory receptor 2H8",
+   "Olfactory receptor 6-2",
+   "OR6-2",
+   "Olfactory receptor OR6-32",
+   "OR2H6",
+   "OR2H8",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2h2_human",
+  "name": "Olfactory receptor 2H2",
+  "gene": "OR2H2",
+  "accession": "O95918",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.12,
+  "also": [
+   "Hs6M1-12",
+   "Olfactory receptor 2H3",
+   "Olfactory receptor-like protein FAT11",
+   "FAT11",
+   "OLFR2",
+   "OR2H3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2j1_human",
+  "name": "Olfactory receptor 2J1",
+  "gene": "OR2J1",
+  "accession": "Q9GZK6",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.38,
+  "also": [
+   "Hs6M1-4",
+   "Olfactory receptor 6-5",
+   "OR6-5",
+   "OR2J1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2j2_human",
+  "name": "Olfactory receptor 2J2",
+  "gene": "OR2J2",
+  "accession": "O76002",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.31,
+  "also": [
+   "Hs6M1-6",
+   "Olfactory receptor 6-8",
+   "OR6-8",
+   "Olfactory receptor OR6-19",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2j3_human",
+  "name": "Olfactory receptor 2J3",
+  "gene": "OR2J3",
+  "accession": "O76001",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.38,
+  "also": [
+   "Hs6M1-3",
+   "Olfactory receptor OR6-16",
+   "OR6-6",
+   "Olfactory receptor 6-6",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2k2_human",
+  "name": "Olfactory receptor 2K2",
+  "gene": "OR2K2",
+  "accession": "Q8NGT1",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.06,
+  "also": [
+   "HTPCRH06",
+   "Olfactory receptor OR9-17",
+   "OR2AR1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2l2_human",
+  "name": "Olfactory receptor 2L2",
+  "gene": "OR2L2",
+  "accession": "Q8NH16",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.19,
+  "also": [
+   "HTPCRH07",
+   "Olfactory receptor 2L12",
+   "Olfactory receptor 2L4",
+   "OR2L12",
+   "OR2L4P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2l3_human",
+  "name": "Olfactory receptor 2L3",
+  "gene": "OR2L3",
+  "accession": "Q8NG85",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 91.5,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2l5_human",
+  "name": "Olfactory receptor 2L5",
+  "gene": "OR2L5",
+  "accession": "Q8NG80",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.69,
+  "also": [
+   "Olfactory receptor 2L11",
+   "Olfactory receptor OR1-53",
+   "OR2L11",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2l8_human",
+  "name": "Olfactory receptor 2L8",
+  "gene": "OR2L8",
+  "accession": "Q8NGY9",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 91.0,
+  "also": [
+   "Olfactory receptor OR1-46",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2ld_human",
+  "name": "Olfactory receptor 2L13",
+  "gene": "OR2L13",
+  "accession": "Q8N349",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.25,
+  "also": [
+   "Olfactory receptor 2L14",
+   "OR2L14",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2m2_human",
+  "name": "Olfactory receptor 2M2",
+  "gene": "OR2M2",
+  "accession": "Q96R28",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 79.75,
+  "also": [
+   "OST423",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2m3_human",
+  "name": "Olfactory receptor 2M3",
+  "gene": "OR2M3",
+  "accession": "Q8NG83",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.06,
+  "also": [
+   "Olfactory receptor 2M6",
+   "Olfactory receptor OR1-54",
+   "OR2M3P",
+   "OR2M6",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2m4_human",
+  "name": "Olfactory receptor 2M4",
+  "gene": "OR2M4",
+  "accession": "Q96R27",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.5,
+  "also": [
+   "HTPCRX18",
+   "OST710",
+   "Olfactory receptor OR1-55",
+   "Olfactory receptor TPCR100",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2m5_human",
+  "name": "Olfactory receptor 2M5",
+  "gene": "OR2M5",
+  "accession": "A3KFT3",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.38,
+  "also": [
+   "OR2M5P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2m7_human",
+  "name": "Olfactory receptor 2M7",
+  "gene": "OR2M7",
+  "accession": "Q8NG81",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.31,
+  "also": [
+   "Olfactory receptor OR1-58",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2s1_human",
+  "name": "Olfactory receptor 2S2",
+  "gene": "OR2S2",
+  "accession": "Q9NQN1",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 83.5,
+  "also": [
+   "Olfactory receptor OR9-3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2t1_human",
+  "name": "Olfactory receptor 2T1",
+  "gene": "OR2T1",
+  "accession": "O43869",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 80.19,
+  "also": [
+   "Olfactory receptor 1-25",
+   "OR1-25",
+   "Olfactory receptor OR1-61",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2t2_human",
+  "name": "Olfactory receptor 2T2",
+  "gene": "OR2T2",
+  "accession": "Q6IF00",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.06,
+  "also": [
+   "Olfactory receptor OR1-43",
+   "OR2T2P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2t3_human",
+  "name": "Olfactory receptor 2T3",
+  "gene": "OR2T3",
+  "accession": "Q8NH03",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.19,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2t4_human",
+  "name": "Olfactory receptor 2T4",
+  "gene": "OR2T4",
+  "accession": "Q8NH00",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 84.12,
+  "also": [
+   "Olfactory receptor OR1-60",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2t5_human",
+  "name": "Olfactory receptor 2T5",
+  "gene": "OR2T5",
+  "accession": "Q6IEZ7",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.75,
+  "also": [
+   "Olfactory receptor OR1-62",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2t6_human",
+  "name": "Olfactory receptor 2T6",
+  "gene": "OR2T6",
+  "accession": "Q8NHC8",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.25,
+  "also": [
+   "OST703",
+   "Olfactory receptor 2T9",
+   "OR2T6P",
+   "OR2T9",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2t7_human",
+  "name": "Olfactory receptor 2T7",
+  "gene": "OR2T7",
+  "accession": "P0C7T2",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 84.25,
+  "also": [
+   "OST723",
+   "olfactory receptor OR1-44",
+   "OR2T7P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2t8_human",
+  "name": "Olfactory receptor 2T8",
+  "gene": "OR2T8",
+  "accession": "A6NH00",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.69,
+  "also": [
+   "OR2T8P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2t10_human",
+  "name": "Olfactory receptor 2T10",
+  "gene": "OR2T10",
+  "accession": "Q8NGZ9",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.5,
+  "also": [
+   "Olfactory receptor OR1-64",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2t11_human",
+  "name": "Olfactory receptor 2T11",
+  "gene": "OR2T11",
+  "accession": "Q8NH01",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.62,
+  "also": [
+   "Olfactory receptor OR1-65",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2t12_human",
+  "name": "Olfactory receptor 2T12",
+  "gene": "OR2T12",
+  "accession": "Q8NG77",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.88,
+  "also": [
+   "Olfactory receptor OR1-57",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2t27_human",
+  "name": "Olfactory receptor 2T27",
+  "gene": "OR2T27",
+  "accession": "Q8NH04",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.69,
+  "also": [
+   "Olfactory receptor OR1-67",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2t29_human",
+  "name": "Olfactory receptor 2T29",
+  "gene": "OR2T29",
+  "accession": "Q8NH02",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.75,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2t33_human",
+  "name": "Olfactory receptor 2T33",
+  "gene": "OR2T33",
+  "accession": "Q8NG76",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.69,
+  "also": [
+   "Olfactory receptor OR1-56",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2t34_human",
+  "name": "Olfactory receptor 2T34",
+  "gene": "OR2T34",
+  "accession": "Q8NGX1",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.75,
+  "also": [
+   "Olfactory receptor OR1-63",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o2t35_human",
+  "name": "Olfactory receptor 2T35",
+  "gene": "OR2T35",
+  "accession": "Q8NGX2",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.75,
+  "also": [
+   "Olfactory receptor OR1-66",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2v1_human",
+  "name": "Olfactory receptor 2V1",
+  "gene": "OR2V1",
+  "accession": "Q8NHB1",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.06,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2v2_human",
+  "name": "Olfactory receptor 2V2",
+  "gene": "OR2V2",
+  "accession": "Q96R30",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 82.44,
+  "also": [
+   "Olfactory receptor 2V3",
+   "Olfactory receptor OR5-3",
+   "OR2V3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2w1_human",
+  "name": "Olfactory receptor 2W1",
+  "gene": "OR2W1",
+  "accession": "Q9Y3N9",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.56,
+  "also": [
+   "Hs6M1-15",
+   "Olfactory receptor OR6-13",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2w3_human",
+  "name": "Olfactory receptor 2W3",
+  "gene": "OR2W3",
+  "accession": "Q7Z3T1",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 77.31,
+  "also": [
+   "Olfactory receptor 2W8",
+   "Olfactory receptor OR1-49",
+   "OR2W3P",
+   "OR2W8P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2y1_human",
+  "name": "Olfactory receptor 2Y1",
+  "gene": "OR2Y1",
+  "accession": "Q8NGV0",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.56,
+  "also": [
+   "Olfactory receptor OR5-2",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or2z1_human",
+  "name": "Olfactory receptor 2Z1",
+  "gene": "OR2Z1",
+  "accession": "Q8NG97",
+  "family": "Olfactory family 2",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.12,
+  "also": [
+   "Olfactory receptor 2Z2",
+   "Olfactory receptor OR19-4",
+   "OR2Z2",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or3a1_human",
+  "name": "Olfactory receptor 3A1",
+  "gene": "OR3A1",
+  "accession": "P47881",
+  "family": "Olfactory family 3",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.88,
+  "also": [
+   "Olfactory receptor 17-40",
+   "OR17-40",
+   "Olfactory receptor OR17-15",
+   "OLFRA03",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or3a2_human",
+  "name": "Olfactory receptor 3A2",
+  "gene": "OR3A2",
+  "accession": "P47893",
+  "family": "Olfactory family 3",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.38,
+  "also": [
+   "Olfactory receptor 17-228",
+   "OR17-228",
+   "Olfactory receptor OR17-14",
+   "OLFRA04",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or3a3_human",
+  "name": "Olfactory receptor 3A3",
+  "gene": "OR3A3",
+  "accession": "P47888",
+  "family": "Olfactory family 3",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.19,
+  "also": [
+   "Olfactory receptor 17-201",
+   "OR17-201",
+   "Olfactory receptor 3A6",
+   "Olfactory receptor 3A7",
+   "Olfactory receptor 3A8",
+   "Olfactory receptor OR17-22",
+   "OR3A6",
+   "OR3A7",
+   "OR3A8P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4a5_human",
+  "name": "Olfactory receptor 4A5",
+  "gene": "OR4A5",
+  "accession": "Q8NH83",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.38,
+  "also": [
+   "Olfactory receptor OR11-111",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4a8_human",
+  "name": "Olfactory receptor 4A8",
+  "gene": "OR4A8",
+  "accession": "P0C604",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 81.31,
+  "also": [
+   "Olfactory receptor OR11-110",
+   "OR4A8P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o4a15_human",
+  "name": "Olfactory receptor 4A15",
+  "gene": "OR4A15",
+  "accession": "Q8NGL6",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.31,
+  "also": [
+   "Olfactory receptor OR11-118",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o4a16_human",
+  "name": "Olfactory receptor 4A16",
+  "gene": "OR4A16",
+  "accession": "Q8NH70",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.94,
+  "also": [
+   "Olfactory receptor OR11-117",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o4a47_human",
+  "name": "Olfactory receptor 4A47",
+  "gene": "OR4A47",
+  "accession": "Q6IF82",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 91.81,
+  "also": [
+   "Olfactory receptor OR11-113",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4b1_human",
+  "name": "Olfactory receptor 4B1",
+  "gene": "OR4B1",
+  "accession": "Q8NGF8",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.06,
+  "also": [
+   "OST208",
+   "Olfactory receptor OR11-106",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4c3_human",
+  "name": "Olfactory receptor 4C3",
+  "gene": "OR4C3",
+  "accession": "Q8NH37",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.81,
+  "also": [
+   "Olfactory receptor OR11-98",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4c5_human",
+  "name": "Olfactory receptor 4C5",
+  "gene": "OR4C5",
+  "accession": "Q8NGB2",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.19,
+  "also": [
+   "Olfactory receptor OR11-99",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4c6_human",
+  "name": "Olfactory receptor 4C6",
+  "gene": "OR4C6",
+  "accession": "Q8NH72",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.25,
+  "also": [
+   "Olfactory receptor OR11-138",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4cb_human",
+  "name": "Olfactory receptor 4C11",
+  "gene": "OR4C11",
+  "accession": "Q6IEV9",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.0,
+  "also": [
+   "Olfactory receptor OR11-136",
+   "OR4C11P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4cc_human",
+  "name": "Olfactory receptor 4C12",
+  "gene": "OR4C12",
+  "accession": "Q96R67",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.19,
+  "also": [
+   "Olfactory receptor OR11-259",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4cd_human",
+  "name": "Olfactory receptor 4C13",
+  "gene": "OR4C13",
+  "accession": "Q8NGP0",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.25,
+  "also": [
+   "Olfactory receptor OR11-260",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4cf_human",
+  "name": "Olfactory receptor 4C15",
+  "gene": "OR4C15",
+  "accession": "Q8NGM1",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.19,
+  "also": [
+   "Olfactory receptor OR11-127",
+   "Olfactory receptor OR11-134",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4cg_human",
+  "name": "Olfactory receptor 4C16",
+  "gene": "OR4C16",
+  "accession": "Q8NGL9",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.38,
+  "also": [
+   "Olfactory receptor OR11-135",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o4c45_human",
+  "name": "Olfactory receptor 4C45",
+  "gene": "OR4C45",
+  "accession": "A6NMZ5",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.94,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o4c46_human",
+  "name": "Olfactory receptor 4C46",
+  "gene": "OR4C46",
+  "accession": "A6NHA9",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.44,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4d1_human",
+  "name": "Olfactory receptor 4D1",
+  "gene": "OR4D1",
+  "accession": "Q15615",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.5,
+  "also": [
+   "Olfactory receptor 4D3",
+   "Olfactory receptor TPCR16",
+   "OR4D3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4d2_human",
+  "name": "Olfactory receptor 4D2",
+  "gene": "OR4D2",
+  "accession": "P58180",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.81,
+  "also": [
+   "B-lymphocyte membrane protein BC2009",
+   "Olfactory receptor OR17-24",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4d5_human",
+  "name": "Olfactory receptor 4D5",
+  "gene": "OR4D5",
+  "accession": "Q8NGN0",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.0,
+  "also": [
+   "Olfactory receptor OR11-276",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4d6_human",
+  "name": "Olfactory receptor 4D6",
+  "gene": "OR4D6",
+  "accession": "Q8NGJ1",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.56,
+  "also": [
+   "Olfactory receptor OR11-250",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4d9_human",
+  "name": "Olfactory receptor 4D9",
+  "gene": "OR4D9",
+  "accession": "Q8NGE8",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.69,
+  "also": [
+   "Olfactory receptor OR11-253",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4da_human",
+  "name": "Olfactory receptor 4D10",
+  "gene": "OR4D10",
+  "accession": "Q8NGI6",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.12,
+  "also": [
+   "Olfactory receptor OR11-251",
+   "OR4D10P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4db_human",
+  "name": "Olfactory receptor 4D11",
+  "gene": "OR4D11",
+  "accession": "Q8NGI4",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.69,
+  "also": [
+   "OR4D11P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4e1_human",
+  "name": "Olfactory receptor 4E1",
+  "gene": "OR4E1",
+  "accession": "P0C645",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.06,
+  "also": [
+   "Olfactory receptor OR14-43",
+   "OR4E1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4e2_human",
+  "name": "Olfactory receptor 4E2",
+  "gene": "OR4E2",
+  "accession": "Q8NGC2",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.62,
+  "also": [
+   "Olfactory receptor OR14-42",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4f3_human",
+  "name": "Olfactory receptor 4F3/4F16/4F29",
+  "gene": "OR4F3",
+  "accession": "Q6IEY1",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.0,
+  "also": [
+   "Olfactory receptor OR1-1",
+   "OR4F16",
+   "OR4F29",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4f4_human",
+  "name": "Olfactory receptor 4F4",
+  "gene": "OR4F4",
+  "accession": "Q96R69",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 91.12,
+  "also": [
+   "HS14a-1-A",
+   "Olfactory receptor OR19-3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4f5_human",
+  "name": "Olfactory receptor 4F5",
+  "gene": "OR4F5",
+  "accession": "Q8NH21",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.44,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4f6_human",
+  "name": "Olfactory receptor 4F6",
+  "gene": "OR4F6",
+  "accession": "Q8NGB9",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.5,
+  "also": [
+   "Olfactory receptor 4F12",
+   "Olfactory receptor OR15-15",
+   "OR4F12",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o4f15_human",
+  "name": "Olfactory receptor 4F15",
+  "gene": "OR4F15",
+  "accession": "Q8NGB8",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.06,
+  "also": [
+   "Olfactory receptor OR15-14",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o4f17_human",
+  "name": "Olfactory receptor 4F17",
+  "gene": "OR4F17",
+  "accession": "Q8NGA8",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.44,
+  "also": [
+   "Olfactory receptor 4F11",
+   "Olfactory receptor 4F18",
+   "Olfactory receptor 4F19",
+   "OR4F11P",
+   "OR4F18",
+   "OR4F19",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o4f21_human",
+  "name": "Olfactory receptor 4F21",
+  "gene": "OR4F21",
+  "accession": "O95013",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.12,
+  "also": [
+   "OR4F21P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4k1_human",
+  "name": "Olfactory receptor 4K1",
+  "gene": "OR4K1",
+  "accession": "Q8NGD4",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 83.94,
+  "also": [
+   "Olfactory receptor OR14-19",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4k2_human",
+  "name": "Olfactory receptor 4K2",
+  "gene": "OR4K2",
+  "accession": "Q8NGD2",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.06,
+  "also": [
+   "Olfactory receptor OR14-15",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4k3_human",
+  "name": "Olfactory receptor 4K3",
+  "gene": "OR4K3",
+  "accession": "Q96R72",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 84.75,
+  "also": [
+   "Olfactory receptor OR14-14",
+   "OR4K3P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4k5_human",
+  "name": "Olfactory receptor 4K5",
+  "gene": "OR4K5",
+  "accession": "Q8NGD3",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.5,
+  "also": [
+   "Olfactory receptor OR14-16",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4kd_human",
+  "name": "Olfactory receptor 4K13",
+  "gene": "OR4K13",
+  "accession": "Q8NH42",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 84.19,
+  "also": [
+   "Olfactory receptor OR14-27",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4ke_human",
+  "name": "Olfactory receptor 4K14",
+  "gene": "OR4K14",
+  "accession": "Q8NGD5",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.94,
+  "also": [
+   "Olfactory receptor OR14-22",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4kf_human",
+  "name": "Olfactory receptor 4K15",
+  "gene": "OR4K15",
+  "accession": "Q8NH41",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 83.25,
+  "also": [
+   "Olfactory receptor OR14-20",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4kh_human",
+  "name": "Olfactory receptor 4K17",
+  "gene": "OR4K17",
+  "accession": "Q8NGC6",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.62,
+  "also": [
+   "Olfactory receptor OR14-29",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4l1_human",
+  "name": "Olfactory receptor 4L1",
+  "gene": "OR4L1",
+  "accession": "Q8NH43",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.44,
+  "also": [
+   "Olfactory receptor 4L2",
+   "Olfactory receptor OR14-28",
+   "OR4L2P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4m1_human",
+  "name": "Olfactory receptor 4M1",
+  "gene": "OR4M1",
+  "accession": "Q8NGD0",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.69,
+  "also": [
+   "Olfactory receptor OR14-7",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4m2_human",
+  "name": "Olfactory receptor 4M2",
+  "gene": "OR4M2",
+  "accession": "Q8NGB6",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.12,
+  "also": [
+   "Olfactory receptor OR15-3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "orm2b_human",
+  "name": "Olfactory receptor 4M2",
+  "gene": "OR4M2B",
+  "accession": "A0A0X1KG70",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.88,
+  "also": [
+   "Olfactory receptor 4M2B",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4n2_human",
+  "name": "Olfactory receptor 4N2",
+  "gene": "OR4N2",
+  "accession": "Q8NGD1",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.5,
+  "also": [
+   "Olfactory receptor OR14-13",
+   "Olfactory receptor OR14-8",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4n4_human",
+  "name": "Olfactory receptor 4N4",
+  "gene": "OR4N4",
+  "accession": "Q8N0Y3",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.38,
+  "also": [
+   "Olfactory receptor OR15-1",
+   "Olfactory receptor OR15-5",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "orn4c_human",
+  "name": "Olfactory receptor 4N4C",
+  "gene": "OR4N4C",
+  "accession": "A0A096LPK9",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 84.94,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4n5_human",
+  "name": "Olfactory receptor 4N5",
+  "gene": "OR4N5",
+  "accession": "Q8IXE1",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.06,
+  "also": [
+   "Olfactory receptor OR14-33",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4p4_human",
+  "name": "Olfactory receptor 4P4",
+  "gene": "OR4P4",
+  "accession": "Q8NGL7",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 91.5,
+  "also": [
+   "Olfactory receptor 4P3",
+   "OR4P3P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4q2_human",
+  "name": "Olfactory receptor 4Q2",
+  "gene": "OR4Q2",
+  "accession": "P0C623",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.81,
+  "also": [
+   "olfactory receptor OR14-21",
+   "OR4Q2P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4q3_human",
+  "name": "Olfactory receptor 4Q3",
+  "gene": "OR4Q3",
+  "accession": "Q8NH05",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.81,
+  "also": [
+   "Olfactory receptor 4Q4",
+   "Olfactory receptor OR14-3",
+   "C14orf13",
+   "OR4Q4",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4s1_human",
+  "name": "Olfactory receptor 4S1",
+  "gene": "OR4S1",
+  "accession": "Q8NGB4",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.81,
+  "also": [
+   "Olfactory receptor OR11-100",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4s2_human",
+  "name": "Olfactory receptor 4S2",
+  "gene": "OR4S2",
+  "accession": "Q8NH73",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.25,
+  "also": [
+   "Olfactory receptor OR11-137",
+   "OR4S2P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4x1_human",
+  "name": "Olfactory receptor 4X1",
+  "gene": "OR4X1",
+  "accession": "Q8NH49",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.0,
+  "also": [
+   "Olfactory receptor OR11-104",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or4x2_human",
+  "name": "Olfactory receptor 4X2",
+  "gene": "OR4X2",
+  "accession": "Q8NGF9",
+  "family": "Olfactory family 4",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.0,
+  "also": [
+   "Olfactory receptor OR11-105",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5a1_human",
+  "name": "Olfactory receptor 5A1",
+  "gene": "OR5A1",
+  "accession": "Q8NGJ0",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.19,
+  "also": [
+   "OST181",
+   "Olfactory receptor OR11-249",
+   "OR5A1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5a2_human",
+  "name": "Olfactory receptor 5A2",
+  "gene": "OR5A2",
+  "accession": "Q8NGI9",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.5,
+  "also": [
+   "Olfactory receptor OR11-248",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o5ac1_human",
+  "name": "Olfactory receptor 5AC1",
+  "gene": "OR5AC1",
+  "accession": "P0C628",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.69,
+  "also": [
+   "Olfactory receptor OR3-2",
+   "OR5AC1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o5ac2_human",
+  "name": "Olfactory receptor 5AC2",
+  "gene": "OR5AC2",
+  "accession": "Q9NZP5",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.81,
+  "also": [
+   "HSA1",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o5ak2_human",
+  "name": "Olfactory receptor 5AK2",
+  "gene": "OR5AK2",
+  "accession": "Q8NH90",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 84.25,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o5al1_human",
+  "name": "Olfactory receptor 5AL1",
+  "gene": "OR5AL1",
+  "accession": "P0C617",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 79.69,
+  "also": [
+   "Olfactory receptor OR11-184",
+   "OR5AL1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o5an1_human",
+  "name": "Olfactory receptor 5AN1",
+  "gene": "OR5AN1",
+  "accession": "Q8NGI8",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.12,
+  "also": [
+   "Olfactory receptor OR11-244",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o5ap2_human",
+  "name": "Olfactory receptor 5AP2",
+  "gene": "OR5AP2",
+  "accession": "Q8NGF4",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.31,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o5ar1_human",
+  "name": "Olfactory receptor 5AR1",
+  "gene": "OR5AR1",
+  "accession": "Q8NGP9",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.94,
+  "also": [
+   "Olfactory receptor OR11-209",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o5as1_human",
+  "name": "Olfactory receptor 5AS1",
+  "gene": "OR5AS1",
+  "accession": "Q8N127",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.19,
+  "also": [
+   "Olfactory receptor OR11-168",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o5au1_human",
+  "name": "Olfactory receptor 5AU1",
+  "gene": "OR5AU1",
+  "accession": "Q8NGC0",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 79.88,
+  "also": [
+   "Olfactory receptor OR14-38",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5b2_human",
+  "name": "Olfactory receptor 5B2",
+  "gene": "OR5B2",
+  "accession": "Q96R09",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.19,
+  "also": [
+   "OST073",
+   "Olfactory receptor OR11-240",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5b3_human",
+  "name": "Olfactory receptor 5B3",
+  "gene": "OR5B3",
+  "accession": "Q8NH48",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.44,
+  "also": [
+   "Olfactory receptor 5B13",
+   "Olfactory receptor OR11-239",
+   "OR5B13",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5bc_human",
+  "name": "Olfactory receptor 5B12",
+  "gene": "OR5B12",
+  "accession": "Q96R08",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.56,
+  "also": [
+   "Olfactory receptor 5B16",
+   "Olfactory receptor OR11-241",
+   "OR5B12P",
+   "OR5B16",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5bh_human",
+  "name": "Olfactory receptor 5B17",
+  "gene": "OR5B17",
+  "accession": "Q8NGF7",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.0,
+  "also": [
+   "Olfactory receptor 5B20",
+   "Olfactory receptor OR11-237",
+   "OR5B20P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o5b21_human",
+  "name": "Olfactory receptor 5B21",
+  "gene": "OR5B21",
+  "accession": "A6NL26",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.94,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5c1_human",
+  "name": "Olfactory receptor 5C1",
+  "gene": "OR5C1",
+  "accession": "Q8NGR4",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.0,
+  "also": [
+   "Olfactory receptor 5C2",
+   "Olfactory receptor 9-F",
+   "OR9-F",
+   "OR5C2P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5dd_human",
+  "name": "Olfactory receptor 5D13",
+  "gene": "OR5D13",
+  "accession": "Q8NGL4",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.69,
+  "also": [
+   "Olfactory receptor OR11-142",
+   "Olfactory receptor OR11-148",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5de_human",
+  "name": "Olfactory receptor 5D14",
+  "gene": "OR5D14",
+  "accession": "Q8NGL3",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.25,
+  "also": [
+   "Olfactory receptor OR11-141",
+   "Olfactory receptor OR11-150",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5dg_human",
+  "name": "Olfactory receptor 5D16",
+  "gene": "OR5D16",
+  "accession": "Q8NGK9",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 84.75,
+  "also": [
+   "Olfactory receptor OR11-154",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5di_human",
+  "name": "Olfactory receptor 5D18",
+  "gene": "OR5D18",
+  "accession": "Q8NGL1",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.44,
+  "also": [
+   "Olfactory receptor OR11-143",
+   "Olfactory receptor OR11-152",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5f1_human",
+  "name": "Olfactory receptor 5F1",
+  "gene": "OR5F1",
+  "accession": "O95221",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.25,
+  "also": [
+   "Olfactory receptor 11-10",
+   "OR11-10",
+   "Olfactory receptor OR11-167",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5g3_human",
+  "name": "Olfactory receptor 5G3",
+  "gene": "OR5G3",
+  "accession": "P0C626",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.12,
+  "also": [
+   "Olfactory receptor 5G6",
+   "Olfactory receptor OR11-213",
+   "OR5G3P",
+   "OR5G6P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5h1_human",
+  "name": "Olfactory receptor 5H1",
+  "gene": "OR5H1",
+  "accession": "A6NKK0",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.62,
+  "also": [
+   "HTPCRX14",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5h2_human",
+  "name": "Olfactory receptor 5H2",
+  "gene": "OR5H2",
+  "accession": "Q8NGV7",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.5,
+  "also": [
+   "Olfactory receptor OR3-10",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5h6_human",
+  "name": "Olfactory receptor 5H6",
+  "gene": "OR5H6",
+  "accession": "Q8NGV6",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.31,
+  "also": [
+   "Olfactory receptor OR3-11",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5h8_human",
+  "name": "Olfactory receptor 5H8",
+  "gene": "OR5H8",
+  "accession": "P0DN80",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.0,
+  "also": [
+   "Olfactory receptor 5H8 pseudogene",
+   "Olfactory receptor OR3-7",
+   "OR5H8P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o5h14_human",
+  "name": "Olfactory receptor 5H14",
+  "gene": "OR5H14",
+  "accession": "A6NHG9",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.38,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o5h15_human",
+  "name": "Olfactory receptor 5H15",
+  "gene": "OR5H15",
+  "accession": "A6NDH6",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.88,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5i1_human",
+  "name": "Olfactory receptor 5I1",
+  "gene": "OR5I1",
+  "accession": "Q13606",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.31,
+  "also": [
+   "Olfactory receptor OR11-159",
+   "Olfactory receptor-like protein OLF1",
+   "OLF1",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5j2_human",
+  "name": "Olfactory receptor 5J2",
+  "gene": "OR5J2",
+  "accession": "Q8NH18",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 83.62,
+  "also": [
+   "Olfactory receptor OR11-266",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5k1_human",
+  "name": "Olfactory receptor 5K1",
+  "gene": "OR5K1",
+  "accession": "Q8NHB7",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.56,
+  "also": [
+   "HTPCRX10",
+   "Olfactory receptor OR3-8",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5k2_human",
+  "name": "Olfactory receptor 5K2",
+  "gene": "OR5K2",
+  "accession": "Q8NHB8",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.94,
+  "also": [
+   "Olfactory receptor OR3-9",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5k3_human",
+  "name": "Olfactory receptor 5K3",
+  "gene": "OR5K3",
+  "accession": "A6NET4",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 82.94,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5k4_human",
+  "name": "Olfactory receptor 5K4",
+  "gene": "OR5K4",
+  "accession": "A6NMS3",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.06,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5l1_human",
+  "name": "Olfactory receptor 5L1",
+  "gene": "OR5L1",
+  "accession": "Q8NGL2",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.19,
+  "also": [
+   "OST262",
+   "Olfactory receptor OR11-151",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5l2_human",
+  "name": "Olfactory receptor 5L2",
+  "gene": "OR5L2",
+  "accession": "Q8NGL0",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.44,
+  "also": [
+   "HTPCRX16",
+   "Olfactory receptor OR11-153",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5m1_human",
+  "name": "Olfactory receptor 5M1",
+  "gene": "OR5M1",
+  "accession": "Q8NGP8",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.75,
+  "also": [
+   "OST050",
+   "Olfactory receptor OR11-208",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5m3_human",
+  "name": "Olfactory receptor 5M3",
+  "gene": "OR5M3",
+  "accession": "Q8NGP4",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 92.25,
+  "also": [
+   "Olfactory receptor OR11-191",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5m8_human",
+  "name": "Olfactory receptor 5M8",
+  "gene": "OR5M8",
+  "accession": "Q8NGP6",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.06,
+  "also": [
+   "Olfactory receptor OR11-194",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5m9_human",
+  "name": "Olfactory receptor 5M9",
+  "gene": "OR5M9",
+  "accession": "Q8NGP3",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.88,
+  "also": [
+   "Olfactory receptor OR11-190",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5ma_human",
+  "name": "Olfactory receptor 5M10",
+  "gene": "OR5M10",
+  "accession": "Q6IEU7",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.0,
+  "also": [
+   "Olfactory receptor OR11-207",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5mb_human",
+  "name": "Olfactory receptor 5M11",
+  "gene": "OR5M11",
+  "accession": "Q96RB7",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.75,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5p2_human",
+  "name": "Olfactory receptor 5P2",
+  "gene": "OR5P2",
+  "accession": "Q8WZ92",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 79.19,
+  "also": [
+   "Olfactory receptor-like protein JCG3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5p3_human",
+  "name": "Olfactory receptor 5P3",
+  "gene": "OR5P3",
+  "accession": "Q8WZ94",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.12,
+  "also": [
+   "Olfactory receptor OR11-94",
+   "Olfactory receptor-like protein JCG1",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5t1_human",
+  "name": "Olfactory receptor 5T1",
+  "gene": "OR5T1",
+  "accession": "Q8NG75",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.19,
+  "also": [
+   "Olfactory receptor OR11-179",
+   "OR5T1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5t2_human",
+  "name": "Olfactory receptor 5T2",
+  "gene": "OR5T2",
+  "accession": "Q8NGG2",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 80.62,
+  "also": [
+   "Olfactory receptor OR11-177",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5t3_human",
+  "name": "Olfactory receptor 5T3",
+  "gene": "OR5T3",
+  "accession": "Q8NGG3",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.69,
+  "also": [
+   "Olfactory receptor OR11-178",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5v1_human",
+  "name": "Olfactory receptor 5V1",
+  "gene": "OR5V1",
+  "accession": "Q9UGF6",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.62,
+  "also": [
+   "Hs6M1-21",
+   "Olfactory receptor OR6-26",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5w2_human",
+  "name": "Olfactory receptor 5W2",
+  "gene": "OR5W2",
+  "accession": "Q8NH69",
+  "family": "Olfactory family 5",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 91.06,
+  "also": [
+   "Olfactory receptor 5W3",
+   "Olfactory receptor OR11-155",
+   "OR5W2P",
+   "OR5W3P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6a2_human",
+  "name": "Olfactory receptor 6A2",
+  "gene": "OR6A2",
+  "accession": "O95222",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 83.94,
+  "also": [
+   "Olfactory receptor 11-55",
+   "OR11-55",
+   "Olfactory receptor 6A1",
+   "Olfactory receptor OR11-83",
+   "hP2 olfactory receptor",
+   "OR6A1",
+   "OR6A2P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6b1_human",
+  "name": "Olfactory receptor 6B1",
+  "gene": "OR6B1",
+  "accession": "O95007",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.25,
+  "also": [
+   "Olfactory receptor 7-3",
+   "OR7-3",
+   "Olfactory receptor OR7-9",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6b2_human",
+  "name": "Olfactory receptor 6B2",
+  "gene": "OR6B2",
+  "accession": "Q6IFH4",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.0,
+  "also": [
+   "Olfactory receptor OR2-1",
+   "OR6B2P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6b3_human",
+  "name": "Olfactory receptor 6B3",
+  "gene": "OR6B3",
+  "accession": "Q8NGW1",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 82.31,
+  "also": [
+   "Olfactory receptor OR2-2",
+   "OR6B3P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6c1_human",
+  "name": "Olfactory receptor 6C1",
+  "gene": "OR6C1",
+  "accession": "Q96RD1",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.44,
+  "also": [
+   "OST267",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6c2_human",
+  "name": "Olfactory receptor 6C2",
+  "gene": "OR6C2",
+  "accession": "Q9NZP2",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.19,
+  "also": [
+   "HSA3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6c3_human",
+  "name": "Olfactory receptor 6C3",
+  "gene": "OR6C3",
+  "accession": "Q9NZP0",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 91.19,
+  "also": [
+   "HSA8",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6c4_human",
+  "name": "Olfactory receptor 6C4",
+  "gene": "OR6C4",
+  "accession": "Q8NGE1",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.44,
+  "also": [
+   "Olfactory receptor OR12-10",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6c6_human",
+  "name": "Olfactory receptor 6C6",
+  "gene": "OR6C6",
+  "accession": "A6NF89",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.69,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o6c65_human",
+  "name": "Olfactory receptor 6C65",
+  "gene": "OR6C65",
+  "accession": "A6NJZ3",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.5,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o6c68_human",
+  "name": "Olfactory receptor 6C68",
+  "gene": "OR6C68",
+  "accession": "A6NDL8",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.81,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o6c70_human",
+  "name": "Olfactory receptor 6C70",
+  "gene": "OR6C70",
+  "accession": "A6NIJ9",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.38,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o6c74_human",
+  "name": "Olfactory receptor 6C74",
+  "gene": "OR6C74",
+  "accession": "A6NCV1",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.56,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o6c75_human",
+  "name": "Olfactory receptor 6C75",
+  "gene": "OR6C75",
+  "accession": "A6NL08",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.81,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o6c76_human",
+  "name": "Olfactory receptor 6C76",
+  "gene": "OR6C76",
+  "accession": "A6NM76",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.06,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6f1_human",
+  "name": "Olfactory receptor 6F1",
+  "gene": "OR6F1",
+  "accession": "Q8NGZ6",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.06,
+  "also": [
+   "Olfactory receptor OR1-38",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6j1_human",
+  "name": "Olfactory receptor 6J1",
+  "gene": "OR6J1",
+  "accession": "Q8NGC5",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.56,
+  "also": [
+   "Olfactory receptor 6J2",
+   "OR6J2",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6k2_human",
+  "name": "Olfactory receptor 6K2",
+  "gene": "OR6K2",
+  "accession": "Q8NGY2",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.19,
+  "also": [
+   "Olfactory receptor OR1-17",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6k3_human",
+  "name": "Olfactory receptor 6K3",
+  "gene": "OR6K3",
+  "accession": "Q8NGY3",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.62,
+  "also": [
+   "Olfactory receptor OR1-18",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6k6_human",
+  "name": "Olfactory receptor 6K6",
+  "gene": "OR6K6",
+  "accession": "Q8NGW6",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 83.44,
+  "also": [
+   "Olfactory receptor OR1-21",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6m1_human",
+  "name": "Olfactory receptor 6M1",
+  "gene": "OR6M1",
+  "accession": "Q8NGM8",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 91.06,
+  "also": [
+   "Olfactory receptor OR11-271",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6n1_human",
+  "name": "Olfactory receptor 6N1",
+  "gene": "OR6N1",
+  "accession": "Q8NGY5",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 91.31,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6n2_human",
+  "name": "Olfactory receptor 6N2",
+  "gene": "OR6N2",
+  "accession": "Q8NGY6",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.31,
+  "also": [
+   "Olfactory receptor OR1-23",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6p1_human",
+  "name": "Olfactory receptor 6P1",
+  "gene": "OR6P1",
+  "accession": "Q8NGX9",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.62,
+  "also": [
+   "Olfactory receptor OR1-12",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6q1_human",
+  "name": "Olfactory receptor 6Q1",
+  "gene": "OR6Q1",
+  "accession": "Q8NGQ2",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.69,
+  "also": [
+   "Olfactory receptor OR11-226",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6s1_human",
+  "name": "Olfactory receptor 6S1",
+  "gene": "OR6S1",
+  "accession": "Q8NH40",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.19,
+  "also": [
+   "Olfactory receptor OR14-37",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6t1_human",
+  "name": "Olfactory receptor 6T1",
+  "gene": "OR6T1",
+  "accession": "Q8NGN1",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 76.38,
+  "also": [
+   "Olfactory receptor OR11-277",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6v1_human",
+  "name": "Olfactory receptor 6V1",
+  "gene": "OR6V1",
+  "accession": "Q8N148",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.0,
+  "also": [
+   "Olfactory receptor OR7-3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6x1_human",
+  "name": "Olfactory receptor 6X1",
+  "gene": "OR6X1",
+  "accession": "Q8NH79",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.5,
+  "also": [
+   "Olfactory receptor OR11-270",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or6y1_human",
+  "name": "Olfactory receptor 6Y1",
+  "gene": "OR6Y1",
+  "accession": "Q8NGX8",
+  "family": "Olfactory family 6",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.19,
+  "also": [
+   "Olfactory receptor 6Y2",
+   "Olfactory receptor OR1-11",
+   "OR6Y2",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or7a5_human",
+  "name": "Olfactory receptor 7A5",
+  "gene": "OR7A5",
+  "accession": "Q15622",
+  "family": "Olfactory family 7",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.88,
+  "also": [
+   "Olfactory receptor OR19-17",
+   "Olfactory receptor TPCR92",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or7aa_human",
+  "name": "Olfactory receptor 7A10",
+  "gene": "OR7A10",
+  "accession": "O76100",
+  "family": "Olfactory family 7",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.88,
+  "also": [
+   "OST027",
+   "Olfactory receptor OR19-18",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or7ah_human",
+  "name": "Olfactory receptor 7A17",
+  "gene": "OR7A17",
+  "accession": "O14581",
+  "family": "Olfactory family 7",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.38,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or7c1_human",
+  "name": "Olfactory receptor 7C1",
+  "gene": "OR7C1",
+  "accession": "O76099",
+  "family": "Olfactory family 7",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.62,
+  "also": [
+   "Olfactory receptor 7C4",
+   "Olfactory receptor OR19-16",
+   "Olfactory receptor TPCR86",
+   "OR7C4",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or7c2_human",
+  "name": "Olfactory receptor 7C2",
+  "gene": "OR7C2",
+  "accession": "O60412",
+  "family": "Olfactory family 7",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.56,
+  "also": [
+   "Olfactory receptor 19-18",
+   "OR19-18",
+   "Olfactory receptor 7C3",
+   "Olfactory receptor OR19-22",
+   "OR7C3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or7d2_human",
+  "name": "Olfactory receptor 7D2",
+  "gene": "OR7D2",
+  "accession": "Q96RA2",
+  "family": "Olfactory family 7",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.38,
+  "also": [
+   "HTPCRH03",
+   "Olfactory receptor 19-4",
+   "OR19-4",
+   "Olfactory receptor OR19-10",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or7d4_human",
+  "name": "Olfactory receptor 7D4",
+  "gene": "OR7D4",
+  "accession": "Q8NG98",
+  "family": "Olfactory family 7",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.81,
+  "also": [
+   "OR19-B",
+   "Odorant receptor family subfamily D member 4RT",
+   "Olfactory receptor OR19-7",
+   "OR7D4P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o7e24_human",
+  "name": "Olfactory receptor 7E24",
+  "gene": "OR7E24",
+  "accession": "Q6IFN5",
+  "family": "Olfactory family 7",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.19,
+  "also": [
+   "Olfactory receptor OR19-14",
+   "OR7E24P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or7g1_human",
+  "name": "Olfactory receptor 7G1",
+  "gene": "OR7G1",
+  "accession": "Q8NGA0",
+  "family": "Olfactory family 7",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.38,
+  "also": [
+   "Olfactory receptor 19-15",
+   "OR19-15",
+   "Olfactory receptor OR19-8",
+   "OR7G1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or7g2_human",
+  "name": "Olfactory receptor 7G2",
+  "gene": "OR7G2",
+  "accession": "Q8NG99",
+  "family": "Olfactory family 7",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.81,
+  "also": [
+   "OST260",
+   "Olfactory receptor 19-13",
+   "OR19-13",
+   "Olfactory receptor OR19-6",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or7g3_human",
+  "name": "Olfactory receptor 7G3",
+  "gene": "OR7G3",
+  "accession": "Q8NG95",
+  "family": "Olfactory family 7",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.5,
+  "also": [
+   "OST085",
+   "Olfactory receptor OR19-9",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8a1_human",
+  "name": "Olfactory receptor 8A1",
+  "gene": "OR8A1",
+  "accession": "Q8NGG7",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.0,
+  "also": [
+   "OST025",
+   "Olfactory receptor OR11-318",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8b2_human",
+  "name": "Olfactory receptor 8B2",
+  "gene": "OR8B2",
+  "accession": "Q96RD0",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.5,
+  "also": [
+   "Olfactory receptor OR11-309",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8b3_human",
+  "name": "Olfactory receptor 8B3",
+  "gene": "OR8B3",
+  "accession": "Q8NGG8",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.81,
+  "also": [
+   "Olfactory receptor OR11-311",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8b4_human",
+  "name": "Olfactory receptor 8B4",
+  "gene": "OR8B4",
+  "accession": "Q96RC9",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.81,
+  "also": [
+   "Olfactory receptor OR11-315",
+   "OR8B4P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8b8_human",
+  "name": "Olfactory receptor 8B8",
+  "gene": "OR8B8",
+  "accession": "Q15620",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.88,
+  "also": [
+   "Olfactory receptor TPCR85",
+   "Olfactory-like receptor JCG8",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8bc_human",
+  "name": "Olfactory receptor 8B12",
+  "gene": "OR8B12",
+  "accession": "Q8NGG6",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.81,
+  "also": [
+   "Olfactory receptor OR11-317",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8d1_human",
+  "name": "Olfactory receptor 8D1",
+  "gene": "OR8D1",
+  "accession": "Q8WZ84",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.88,
+  "also": [
+   "OST004",
+   "Olfactory receptor 8D3",
+   "Olfactory receptor OR11-301",
+   "Olfactory receptor-like protein JCG9",
+   "OR8D3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8d2_human",
+  "name": "Olfactory receptor 8D2",
+  "gene": "OR8D2",
+  "accession": "Q9GZM6",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.25,
+  "also": [
+   "Olfactory receptor OR11-303",
+   "Olfactory receptor-like protein JCG2",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8d4_human",
+  "name": "Olfactory receptor 8D4",
+  "gene": "OR8D4",
+  "accession": "Q8NGM9",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.38,
+  "also": [
+   "Olfactory receptor OR11-275",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8g1_human",
+  "name": "Olfactory receptor 8G1",
+  "gene": "OR8G1",
+  "accession": "Q15617",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.5,
+  "also": [
+   "Olfactory receptor OR11-281",
+   "Olfactory receptor TPCR25",
+   "OR8G1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8g5_human",
+  "name": "Olfactory receptor 8G5",
+  "gene": "OR8G5",
+  "accession": "Q8NG78",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 83.62,
+  "also": [
+   "Olfactory receptor 8G6",
+   "Olfactory receptor OR11-298",
+   "OR8G5P",
+   "OR8G6",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8h1_human",
+  "name": "Olfactory receptor 8H1",
+  "gene": "OR8H1",
+  "accession": "Q8NGG4",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.75,
+  "also": [
+   "Olfactory receptor OR11-180",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8h2_human",
+  "name": "Olfactory receptor 8H2",
+  "gene": "OR8H2",
+  "accession": "Q8N162",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.44,
+  "also": [
+   "Olfactory receptor OR11-171",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8h3_human",
+  "name": "Olfactory receptor 8H3",
+  "gene": "OR8H3",
+  "accession": "Q8N146",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.25,
+  "also": [
+   "Olfactory receptor OR11-172",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8i2_human",
+  "name": "Olfactory receptor 8I2",
+  "gene": "OR8I2",
+  "accession": "Q8N0Y5",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.88,
+  "also": [
+   "Olfactory receptor OR11-170",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8j1_human",
+  "name": "Olfactory receptor 8J1",
+  "gene": "OR8J1",
+  "accession": "Q8NGP2",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.31,
+  "also": [
+   "Olfactory receptor OR11-183",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8j2_human",
+  "name": "Olfactory receptor 8J2",
+  "gene": "OR8J2",
+  "accession": "Q8NGG1",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.25,
+  "also": [
+   "OR8J2P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8j3_human",
+  "name": "Olfactory receptor 8J3",
+  "gene": "OR8J3",
+  "accession": "Q8NGG0",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.62,
+  "also": [
+   "Olfactory receptor OR11-173",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8k1_human",
+  "name": "Olfactory receptor 8K1",
+  "gene": "OR8K1",
+  "accession": "Q8NGG5",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.25,
+  "also": [
+   "Olfactory receptor OR11-182",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8k3_human",
+  "name": "Olfactory receptor 8K3",
+  "gene": "OR8K3",
+  "accession": "Q8NH51",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.31,
+  "also": [
+   "Olfactory receptor OR11-181",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8k5_human",
+  "name": "Olfactory receptor 8K5",
+  "gene": "OR8K5",
+  "accession": "Q8NH50",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.44,
+  "also": [
+   "Olfactory receptor OR11-174",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8s1_human",
+  "name": "Olfactory receptor 8S1",
+  "gene": "OR8S1",
+  "accession": "Q8NH09",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 76.44,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8u1_human",
+  "name": "Olfactory receptor 8U1",
+  "gene": "OR8U1",
+  "accession": "Q8NH10",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.81,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or5r1_human",
+  "name": "Olfactory receptor 8U3",
+  "gene": "OR8U3",
+  "accession": "Q8NH85",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.44,
+  "also": [
+   "Olfactory receptor 5R1",
+   "Olfactory receptor OR11-185",
+   "OR5R1",
+   "OR5R1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8u8_human",
+  "name": "Olfactory receptor 8U8",
+  "gene": "OR8U8",
+  "accession": "P0C7N1",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.75,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or8u9_human",
+  "name": "Olfactory receptor 8U9",
+  "gene": "OR8U9",
+  "accession": "P0C7N5",
+  "family": "Olfactory family 8",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.06,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or9a2_human",
+  "name": "Olfactory receptor 9A2",
+  "gene": "OR9A2",
+  "accession": "Q8NGT5",
+  "family": "Olfactory family 9",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.31,
+  "also": [
+   "Olfactory receptor OR7-2",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or9a4_human",
+  "name": "Olfactory receptor 9A4",
+  "gene": "OR9A4",
+  "accession": "Q8NGU2",
+  "family": "Olfactory family 9",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.44,
+  "also": [
+   "Olfactory receptor OR7-1",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or9g1_human",
+  "name": "Olfactory receptor 9G1",
+  "gene": "OR9G1",
+  "accession": "Q8NH87",
+  "family": "Olfactory family 9",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.94,
+  "also": [
+   "Olfactory receptor 9G5",
+   "Olfactory receptor OR11-114",
+   "OR9G5",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or9g4_human",
+  "name": "Olfactory receptor 9G4",
+  "gene": "OR9G4",
+  "accession": "Q8NGQ1",
+  "family": "Olfactory family 9",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.94,
+  "also": [
+   "Olfactory receptor OR11-216",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or9g9_human",
+  "name": "Olfactory receptor 9G9",
+  "gene": "OR9G9",
+  "accession": "P0C7N8",
+  "family": "Olfactory family 9",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.62,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or9i1_human",
+  "name": "Olfactory receptor 9I1",
+  "gene": "OR9I1",
+  "accession": "Q8NGQ6",
+  "family": "Olfactory family 9",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.56,
+  "also": [
+   "Olfactory receptor OR11-228",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or9k2_human",
+  "name": "Olfactory receptor 9K2",
+  "gene": "OR9K2",
+  "accession": "Q8NGE7",
+  "family": "Olfactory family 9",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.88,
+  "also": [
+   "Olfactory receptor OR12-2",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or9q1_human",
+  "name": "Olfactory receptor 9Q1",
+  "gene": "OR9Q1",
+  "accession": "Q8NGQ5",
+  "family": "Olfactory family 9",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 84.56,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "or9q2_human",
+  "name": "Olfactory receptor 9Q2",
+  "gene": "OR9Q2",
+  "accession": "Q8NGE9",
+  "family": "Olfactory family 9",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.19,
+  "also": [
+   "OR9Q2P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10a2_human",
+  "name": "Olfactory receptor 10A2",
+  "gene": "OR10A2",
+  "accession": "Q9H208",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.31,
+  "also": [
+   "HP4",
+   "Olfactory receptor OR11-86",
+   "OR10A2P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10a3_human",
+  "name": "Olfactory receptor 10A3",
+  "gene": "OR10A3",
+  "accession": "P58181",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.25,
+  "also": [
+   "HTPCRX12",
+   "Olfactory receptor OR11-97",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10a4_human",
+  "name": "Olfactory receptor 10A4",
+  "gene": "OR10A4",
+  "accession": "Q9H209",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.62,
+  "also": [
+   "HP2",
+   "Olfactory receptor-like protein JCG5",
+   "OR10A4P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10a5_human",
+  "name": "Olfactory receptor 10A5",
+  "gene": "OR10A5",
+  "accession": "Q9H207",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.12,
+  "also": [
+   "HP3",
+   "Olfactory receptor 10A1",
+   "Olfactory receptor 11-403",
+   "OR11-403",
+   "Olfactory receptor-like protein JCG6",
+   "OR10A1",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10a6_human",
+  "name": "Olfactory receptor 10A6",
+  "gene": "OR10A6",
+  "accession": "Q8NH74",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.56,
+  "also": [
+   "Olfactory receptor OR11-96",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10a7_human",
+  "name": "Olfactory receptor 10A7",
+  "gene": "OR10A7",
+  "accession": "Q8NGE5",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.12,
+  "also": [
+   "Olfactory receptor OR12-6",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10ac_human",
+  "name": "Olfactory receptor 10AC1",
+  "gene": "OR10AC1",
+  "accession": "Q8NH08",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 83.31,
+  "also": [
+   "Olfactory receptor OR7-5",
+   "OR10AC1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10ad_human",
+  "name": "Olfactory receptor 10AD1",
+  "gene": "OR10AD1",
+  "accession": "Q8NGE0",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 80.38,
+  "also": [
+   "Olfactory receptor OR12-1",
+   "OR10AD1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10ag_human",
+  "name": "Olfactory receptor 10AG1",
+  "gene": "OR10AG1",
+  "accession": "Q8NH19",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 91.38,
+  "also": [
+   "Olfactory receptor OR11-160",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10c1_human",
+  "name": "Olfactory receptor 10C1",
+  "gene": "OR10C1",
+  "accession": "Q96KK4",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.75,
+  "also": [
+   "Hs6M1-17",
+   "Olfactory receptor 10C2",
+   "OR10C2",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10d3_human",
+  "name": "Olfactory receptor 10D3",
+  "gene": "OR10D3",
+  "accession": "Q8NH80",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.94,
+  "also": [
+   "HTPCRX09",
+   "Olfactory receptor OR11-293",
+   "OR10D3P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10g2_human",
+  "name": "Olfactory receptor 10G2",
+  "gene": "OR10G2",
+  "accession": "Q8NGC3",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.38,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10g3_human",
+  "name": "Olfactory receptor 10G3",
+  "gene": "OR10G3",
+  "accession": "Q8NGC4",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.69,
+  "also": [
+   "Olfactory receptor OR14-40",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10g4_human",
+  "name": "Olfactory receptor 10G4",
+  "gene": "OR10G4",
+  "accession": "Q8NGN3",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.88,
+  "also": [
+   "Olfactory receptor OR11-278",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10g6_human",
+  "name": "Olfactory receptor 10G6",
+  "gene": "OR10G6",
+  "accession": "Q8NH81",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.38,
+  "also": [
+   "Olfactory receptor OR11-280",
+   "OR10G6P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10g7_human",
+  "name": "Olfactory receptor 10G7",
+  "gene": "OR10G7",
+  "accession": "Q8NGN6",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.12,
+  "also": [
+   "Olfactory receptor OR11-283",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10g8_human",
+  "name": "Olfactory receptor 10G8",
+  "gene": "OR10G8",
+  "accession": "Q8NGN5",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.19,
+  "also": [
+   "Olfactory receptor OR11-282",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10g9_human",
+  "name": "Olfactory receptor 10G9",
+  "gene": "OR10G9",
+  "accession": "Q8NGN4",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.31,
+  "also": [
+   "Olfactory receptor 10G10",
+   "OR10G10P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10h1_human",
+  "name": "Olfactory receptor 10H1",
+  "gene": "OR10H1",
+  "accession": "Q9Y4A9",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.75,
+  "also": [
+   "Olfactory receptor OR19-27",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10h2_human",
+  "name": "Olfactory receptor 10H2",
+  "gene": "OR10H2",
+  "accession": "O60403",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.06,
+  "also": [
+   "Olfactory receptor OR19-23",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10h3_human",
+  "name": "Olfactory receptor 10H3",
+  "gene": "OR10H3",
+  "accession": "O60404",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.81,
+  "also": [
+   "Olfactory receptor OR19-24",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10h4_human",
+  "name": "Olfactory receptor 10H4",
+  "gene": "OR10H4",
+  "accession": "Q8NGA5",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.88,
+  "also": [
+   "Olfactory receptor OR19-28",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10h5_human",
+  "name": "Olfactory receptor 10H5",
+  "gene": "OR10H5",
+  "accession": "Q8NGA6",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.12,
+  "also": [
+   "Olfactory receptor OR19-25",
+   "Olfactory receptor OR19-26",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10j1_human",
+  "name": "Olfactory receptor 10J1",
+  "gene": "OR10J1",
+  "accession": "P30954",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.69,
+  "also": [
+   "Olfactory receptor OR1-26",
+   "Olfactory receptor-like protein HGMP07J",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10j4_human",
+  "name": "Olfactory receptor 10J4",
+  "gene": "OR10J4",
+  "accession": "P0C629",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 82.69,
+  "also": [
+   "OR10J4P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10j5_human",
+  "name": "Olfactory receptor 10J5",
+  "gene": "OR10J5",
+  "accession": "Q8NHC4",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.19,
+  "also": [
+   "Olfactory receptor OR1-28",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10k1_human",
+  "name": "Olfactory receptor 10K1",
+  "gene": "OR10K1",
+  "accession": "Q8NGX5",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.25,
+  "also": [
+   "Olfactory receptor OR1-6",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10k2_human",
+  "name": "Olfactory receptor 10K2",
+  "gene": "OR10K2",
+  "accession": "Q6IF99",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.5,
+  "also": [
+   "Olfactory receptor OR1-4",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10p1_human",
+  "name": "Olfactory receptor 10P1",
+  "gene": "OR10P1",
+  "accession": "Q8NGE3",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.25,
+  "also": [
+   "Olfactory receptor 10P2",
+   "Olfactory receptor 10P3",
+   "Olfactory receptor OR12-7",
+   "OR10P1P",
+   "OR10P2P",
+   "OR10P3P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10q1_human",
+  "name": "Olfactory receptor 10Q1",
+  "gene": "OR10Q1",
+  "accession": "Q8NGQ4",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.5,
+  "also": [
+   "Olfactory receptor OR11-233",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10r2_human",
+  "name": "Olfactory receptor 10R2",
+  "gene": "OR10R2",
+  "accession": "Q8NGX6",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 82.56,
+  "also": [
+   "Olfactory receptor OR1-8",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10s1_human",
+  "name": "Olfactory receptor 10S1",
+  "gene": "OR10S1",
+  "accession": "Q8NGN2",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 84.94,
+  "also": [
+   "Olfactory receptor OR11-279",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10t2_human",
+  "name": "Olfactory receptor 10T2",
+  "gene": "OR10T2",
+  "accession": "Q8NGX3",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 84.88,
+  "also": [
+   "Olfactory receptor OR1-3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10v1_human",
+  "name": "Olfactory receptor 10V1",
+  "gene": "OR10V1",
+  "accession": "Q8NGI7",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.5,
+  "also": [
+   "Olfactory receptor OR11-256",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10w1_human",
+  "name": "Olfactory receptor 10W1",
+  "gene": "OR10W1",
+  "accession": "Q8NGF6",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.94,
+  "also": [
+   "Olfactory receptor OR11-236",
+   "OR10W1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10x1_human",
+  "name": "Olfactory receptor 10X1",
+  "gene": "OR10X1",
+  "accession": "Q8NGY0",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.81,
+  "also": [
+   "Olfactory receptor OR1-14",
+   "OR10X1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o10z1_human",
+  "name": "Olfactory receptor 10Z1",
+  "gene": "OR10Z1",
+  "accession": "Q8NGY1",
+  "family": "Olfactory family 10",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.88,
+  "also": [
+   "Olfactory receptor OR1-15",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o11a1_human",
+  "name": "Olfactory receptor 11A1",
+  "gene": "OR11A1",
+  "accession": "Q9GZK7",
+  "family": "Olfactory family 11",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.31,
+  "also": [
+   "Hs6M1-18",
+   "Olfactory receptor 11A2",
+   "Olfactory receptor OR6-30",
+   "OR11A2",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o11g2_human",
+  "name": "Olfactory receptor 11G2",
+  "gene": "OR11G2",
+  "accession": "Q8NGC1",
+  "family": "Olfactory family 11",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 81.62,
+  "also": [
+   "Olfactory receptor OR14-34",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o11h1_human",
+  "name": "Olfactory receptor 11H1",
+  "gene": "OR11H1",
+  "accession": "Q8NG94",
+  "family": "Olfactory family 11",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 81.25,
+  "also": [
+   "Olfactory receptor OR22-1",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o11h2_human",
+  "name": "Olfactory receptor 11H2",
+  "gene": "OR11H2",
+  "accession": "Q8NH07",
+  "family": "Olfactory family 11",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.56,
+  "also": [
+   "Olfactory receptor OR14-1",
+   "C14orf15",
+   "OR11H2P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o11h4_human",
+  "name": "Olfactory receptor 11H4",
+  "gene": "OR11H4",
+  "accession": "Q8NGC9",
+  "family": "Olfactory family 11",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.56,
+  "also": [
+   "Olfactory receptor OR14-36",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o11h6_human",
+  "name": "Olfactory receptor 11H6",
+  "gene": "OR11H6",
+  "accession": "Q8NGC7",
+  "family": "Olfactory family 11",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.88,
+  "also": [
+   "Olfactory receptor OR14-35",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o11h7_human",
+  "name": "Olfactory receptor 11H7",
+  "gene": "OR11H7",
+  "accession": "Q8NGC8",
+  "family": "Olfactory family 11",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 90.62,
+  "also": [
+   "Olfactory receptor OR14-32",
+   "OR11H7P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o11hc_human",
+  "name": "Olfactory receptor 11H12",
+  "gene": "OR11H12",
+  "accession": "B2RN74",
+  "family": "Olfactory family 11",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 78.88,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o11l1_human",
+  "name": "Olfactory receptor 11L1",
+  "gene": "OR11L1",
+  "accession": "Q8NGX0",
+  "family": "Olfactory family 11",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 88.5,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o12d1_human",
+  "name": "Olfactory receptor 12D1",
+  "gene": "OR12D1",
+  "accession": "P0DN82",
+  "family": "Olfactory family 12",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.56,
+  "also": [
+   "OR12D1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o12d2_human",
+  "name": "Olfactory receptor 12D2",
+  "gene": "OR12D2",
+  "accession": "P58182",
+  "family": "Olfactory family 12",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.44,
+  "also": [
+   "Hs6M1-20",
+   "Olfactory receptor OR6-28",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o12d3_human",
+  "name": "Olfactory receptor 12D3",
+  "gene": "OR12D3",
+  "accession": "Q9UGF7",
+  "family": "Olfactory family 12",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 81.88,
+  "also": [
+   "Hs6M1-27",
+   "Olfactory receptor OR6-27",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o13a1_human",
+  "name": "Olfactory receptor 13A1",
+  "gene": "OR13A1",
+  "accession": "Q8NGR1",
+  "family": "Olfactory family 13",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 85.62,
+  "also": [
+   "Olfactory receptor OR10-3",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o13c2_human",
+  "name": "Olfactory receptor 13C2",
+  "gene": "OR13C2",
+  "accession": "Q8NGS9",
+  "family": "Olfactory family 13",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 83.81,
+  "also": [
+   "Olfactory receptor OR9-12",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o13c3_human",
+  "name": "Olfactory receptor 13C3",
+  "gene": "OR13C3",
+  "accession": "Q8NGS6",
+  "family": "Olfactory family 13",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 77.81,
+  "also": [
+   "Olfactory receptor OR9-8",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o13c4_human",
+  "name": "Olfactory receptor 13C4",
+  "gene": "OR13C4",
+  "accession": "Q8NGS5",
+  "family": "Olfactory family 13",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 84.0,
+  "also": [
+   "Olfactory receptor OR9-7",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o13c5_human",
+  "name": "Olfactory receptor 13C5",
+  "gene": "OR13C5",
+  "accession": "Q8NGS8",
+  "family": "Olfactory family 13",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 77.44,
+  "also": [
+   "Olfactory receptor OR9-11",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o13c7_human",
+  "name": "Olfactory receptor 13C7",
+  "gene": "OR13C7",
+  "accession": "P0DN81",
+  "family": "Olfactory family 13",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.62,
+  "also": [
+   "OR13C7P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o13c8_human",
+  "name": "Olfactory receptor 13C8",
+  "gene": "OR13C8",
+  "accession": "Q8NGS7",
+  "family": "Olfactory family 13",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 83.75,
+  "also": [
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o13c9_human",
+  "name": "Olfactory receptor 13C9",
+  "gene": "OR13C9",
+  "accession": "Q8NGT0",
+  "family": "Olfactory family 13",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 82.94,
+  "also": [
+   "Olfactory receptor OR9-13",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o13d1_human",
+  "name": "Olfactory receptor 13D1",
+  "gene": "OR13D1",
+  "accession": "Q8NGV5",
+  "family": "Olfactory family 13",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 80.94,
+  "also": [
+   "Olfactory receptor OR9-15",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o13f1_human",
+  "name": "Olfactory receptor 13F1",
+  "gene": "OR13F1",
+  "accession": "Q8NGS4",
+  "family": "Olfactory family 13",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.06,
+  "also": [
+   "Olfactory receptor OR9-6",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o13g1_human",
+  "name": "Olfactory receptor 13G1",
+  "gene": "OR13G1",
+  "accession": "Q8NGZ3",
+  "family": "Olfactory family 13",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.56,
+  "also": [
+   "Olfactory receptor OR1-37",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o13h1_human",
+  "name": "Olfactory receptor 13H1",
+  "gene": "OR13H1",
+  "accession": "Q8NG92",
+  "family": "Olfactory family 13",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.31,
+  "also": [
+   "Olfactory receptor ORX-1",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o13j1_human",
+  "name": "Olfactory receptor 13J1",
+  "gene": "OR13J1",
+  "accession": "Q8NGT2",
+  "family": "Olfactory family 13",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 82.38,
+  "also": [
+   "Olfactory receptor OR9-2",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o14a2_human",
+  "name": "Olfactory receptor 14A2",
+  "gene": "OR14A2",
+  "accession": "Q96R54",
+  "family": "Olfactory family 14",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.0,
+  "also": [
+   "Olfactory receptor 5AX1",
+   "Olfactory receptor OR1-31",
+   "OR5AX1",
+   "OR5AX1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o14ag_human",
+  "name": "Olfactory receptor 14A16",
+  "gene": "OR14A16",
+  "accession": "Q8NHC5",
+  "family": "Olfactory family 14",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 89.0,
+  "also": [
+   "Olfactory receptor 5AT1",
+   "Olfactory receptor OR1-45",
+   "OR5AT1",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o14cz_human",
+  "name": "Olfactory receptor 14C36",
+  "gene": "OR14C36",
+  "accession": "Q8NHC7",
+  "family": "Olfactory family 14",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 86.81,
+  "also": [
+   "Olfactory receptor 5BF1",
+   "Olfactory receptor OR1-59",
+   "OR5BF1",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o14i1_human",
+  "name": "Olfactory receptor 14I1",
+  "gene": "OR14I1",
+  "accession": "A6ND48",
+  "family": "Olfactory family 14",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 82.81,
+  "also": [
+   "Olfactory receptor 5BU1",
+   "OR5BU1",
+   "OR5BU1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o14j1_human",
+  "name": "Olfactory receptor 14J1",
+  "gene": "OR14J1",
+  "accession": "Q9UGF5",
+  "family": "Olfactory family 14",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 87.62,
+  "also": [
+   "Hs6M1-28",
+   "Olfactory receptor 5U1",
+   "Olfactory receptor OR6-25",
+   "OR5U1",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o14k1_human",
+  "name": "Olfactory receptor 14K1",
+  "gene": "OR14K1",
+  "accession": "Q8NGZ2",
+  "family": "Olfactory family 14",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 83.5,
+  "also": [
+   "Olfactory receptor 5AY1",
+   "Olfactory receptor OR1-39",
+   "OR5AY1",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
+  "entry": "o14l1_human",
+  "name": "Olfactory receptor 14L1",
+  "gene": "OR14L1",
+  "accession": "Q8NHC6",
+  "family": "Olfactory family 14",
+  "ligand_type": "Odorant receptors",
+  "class": "O2",
+  "mean_plddt": 83.31,
+  "also": [
+   "Olfactory receptor 5AV1",
+   "OR14L1P",
+   "OR5AV1P",
+   "Smell receptor",
+   "Odorant receptor"
+  ]
+ },
+ {
   "entry": "ta2r1_human",
   "name": "TAS2R1",
   "gene": "TAS2R1",

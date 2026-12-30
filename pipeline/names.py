@@ -16,6 +16,10 @@ EVERYDAY = {
 }
 
 
+# And by class.
+EVERYDAY_CLASS = {c: ["Smell receptor", "Odorant receptor"] for c in ("O1", "O2")}
+
+
 def uniprot_names(entry):
     protein = entry["proteinDescription"]
     out = []
@@ -33,7 +37,7 @@ def main():
     entries = sources.uniprot_names([r["accession"] for r in index])
     for r in index:
         shown = {r["gene"].lower(), r["name"].lower()}
-        names = uniprot_names(entries[r["accession"]]) + EVERYDAY.get(r["family"], [])
+        names = uniprot_names(entries[r["accession"]]) + EVERYDAY.get(r["family"], []) + EVERYDAY_CLASS.get(r["class"], [])
         r["also"] = [n for i, n in enumerate(names) if n.lower() not in shown and n not in names[:i]]
     path.write_text(json.dumps(index, indent=1, ensure_ascii=False))
     print(f"names for {len(index)} receptors")

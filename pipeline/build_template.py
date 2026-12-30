@@ -36,9 +36,15 @@ alphafold (fallback when a class has too few structures)
       membrane normal = average direction of the seven TM helix axes
       membrane centre = average position of the seven x50 C-alpha atoms
 
+    The centre of the x50 atoms is about 6 A off the real membrane centre. With --membrane, one
+    OPM structure of the class (or a class with the same numbers) corrects that: the helices keep
+    their places relative to each other, and are moved so that their mean height is the one in OPM.
+
 Usage:
     python build_template.py adrb2_human A                 # experimental, falls back to AlphaFold
     python build_template.py t2r46_human T2 --alphafold    # AlphaFold only
+    python build_template.py o51e2_human O1 --alphafold --membrane=8F76    # AlphaFold, membrane from OPM
+    python build_template.py or1a1_human O2 --alphafold --membrane=8F76
     python build_template.py --redraw                      # after changing the drawing constants: new
                                                            # slots for every class, same measurements
 """
@@ -153,6 +159,16 @@ def alphafold_params(entry_name):
     return helix_params(tm, ca, normal, centre), f"AlphaFold model of {accession}"
 
 
+def opm_height(pdb_code):
+    """Mean height of the seven x50 C-alphas in one OPM structure, and its half membrane thickness."""
+    import experimental
+    structure = next(s for s in sources.gpcrdb_structures() if s["pdb_code"] == pdb_code)
+    result, why = experimental.measure(structure)
+    if result is None:
+        raise ValueError(f"{pdb_code}: {why}")
+    return float(np.mean([p["Z50_A"] for p in result["helices"].values()])), result["half"]
+
+
 def bulge_place(helices, h, p, place):
     """Where to draw the extra residue of a bulge after position p, so that it covers no other residue.
 
@@ -223,7 +239,7 @@ def make_slots(helices, membrane_half_a):
     return slots
 
 
-def build(entry_name, gpcr_class, force_alphafold=False):
+def build(entry_name, gpcr_class, force_alphafold=False, membrane=None):
     measured, half_a, structures = None, MEMBRANE_HALF_A, []
     if not force_alphafold:
         import experimental
@@ -239,6 +255,12 @@ def build(entry_name, gpcr_class, force_alphafold=False):
         measured, source = alphafold_params(entry_name)
         method = "alphafold"
         source += "; too few inactive experimental structures for an average"
+        if membrane:
+            height, half_a = opm_height(membrane)
+            shift = height - np.mean([m["Z50_A"] for m in measured.values()])
+            for m in measured.values():
+                m["Z50_A"] += shift
+            source += f"; membrane from the OPM entry of {membrane}"
 
     helices = {}
     for h in range(1, 8):
@@ -252,6 +274,7 @@ def build(entry_name, gpcr_class, force_alphafold=False):
         "method": method,
         "source": source,
         "structures": structures,
+        **({"membrane": membrane} if membrane else {}),
         "units": "SVG px; y = 0 is the membrane centre, negative y is outside the cell",
         "px_per_A": PX_PER_A,
         "membrane_half_A": round(half_a, 1),
@@ -288,4 +311,5 @@ if __name__ == "__main__":
         sys.exit()
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     build(args[0] if args else "adrb2_human", args[1] if len(args) > 1 else "A",
-          force_alphafold="--alphafold" in sys.argv)
+          force_alphafold="--alphafold" in sys.argv,
+          membrane=next((a.split("=")[1] for a in sys.argv if a.startswith("--membrane=")), None))
