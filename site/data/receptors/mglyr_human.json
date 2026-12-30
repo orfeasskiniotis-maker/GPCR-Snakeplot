@@ -62,6 +62,44 @@
    573
   ]
  ],
+ "domains": [
+  {
+   "label": "Domain",
+   "name": "Folded domain without a name",
+   "segments": [
+    [
+     64,
+     88
+    ],
+    [
+     317,
+     409
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 67.5
+  },
+  {
+   "label": "Cache",
+   "name": "Cache-like domain",
+   "segments": [
+    [
+     99,
+     229
+    ],
+    [
+     260,
+     314
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 79.7
+  }
+ ],
  "residues": [
   {
    "seq": 1,

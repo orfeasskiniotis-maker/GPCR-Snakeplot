@@ -70,6 +70,22 @@
    515
   ]
  ],
+ "domains": [
+  {
+   "label": "CRD",
+   "name": "Cysteine-rich domain",
+   "segments": [
+    [
+     44,
+     163
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 90.1
+  }
+ ],
  "residues": [
   {
    "seq": 1,

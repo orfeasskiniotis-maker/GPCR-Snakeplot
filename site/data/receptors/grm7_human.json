@@ -70,6 +70,38 @@
    749
   ]
  ],
+ "domains": [
+  {
+   "label": "VFT",
+   "name": "Venus flytrap domain",
+   "segments": [
+    [
+     41,
+     525
+    ]
+   ],
+   "sources": [
+    "TED",
+    "AlphaFold PAE"
+   ],
+   "plddt": 89.3
+  },
+  {
+   "label": "CRD",
+   "name": "Cysteine-rich domain",
+   "segments": [
+    [
+     526,
+     583
+    ]
+   ],
+   "sources": [
+    "TED",
+    "AlphaFold PAE"
+   ],
+   "plddt": 87.6
+  }
+ ],
  "residues": [
   {
    "seq": 1,

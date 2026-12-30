@@ -186,6 +186,17 @@ body.mode-side #viewer3d { min-height: 480px; }
 .shape-E .shape-body, .key-strand { fill: var(--strand); stroke: none; }
 .shape .hit { fill: transparent; stroke: transparent; }
 .shape.symbol:hover .hit { fill: rgba(28,35,48,.08); }
+/* --domain is a domain's colour, --domain-13 is 13% of it on white, and so on (set in snakeplot.js) */
+.domain-block { fill: var(--domain-13); stroke: var(--domain-45); stroke-width: 1; outline: none; }
+.domain-block.closed { cursor: pointer; }
+.domain-block.closed:hover, .domain-block:focus-visible { stroke: var(--domain); stroke-width: 2; }
+.domain-name { cursor: pointer; outline: none; }
+.domain-name rect { fill: var(--domain-30); }
+.domain-name text { font-size: 11px; font-weight: 650; text-anchor: middle; dominant-baseline: central; fill: var(--text); pointer-events: none; }
+.domain-name:hover rect, .domain-name:focus-visible rect { fill: var(--domain-50); }
+.domain.lit .domain-block { stroke: var(--domain); stroke-width: 2.2; }
+.domain.lit .domain-name rect { fill: var(--domain); }
+.domain.lit .domain-name text { fill: #fff; }
 .count { fill: var(--panel); stroke: var(--loop-edge); stroke-width: .8; }
 .count-text { font-size: 8.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; fill: var(--muted); }
 .disulfide, .key-disulfide { fill: none; stroke: var(--disulfide); stroke-width: 2.4; }

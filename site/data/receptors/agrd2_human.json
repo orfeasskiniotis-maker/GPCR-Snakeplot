@@ -62,6 +62,69 @@
    793
   ]
  ],
+ "domains": [
+  {
+   "label": "C-lectin",
+   "name": "C-type lectin-like domain",
+   "segments": [
+    [
+     45,
+     107
+    ],
+    [
+     332,
+     358
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 76.2
+  },
+  {
+   "label": "PTX",
+   "name": "Pentraxin domain",
+   "segments": [
+    [
+     116,
+     325
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 89.3
+  },
+  {
+   "label": "GAIN-A",
+   "name": "GAIN domain, subdomain A",
+   "segments": [
+    [
+     359,
+     488
+    ]
+   ],
+   "sources": [
+    "TED",
+    "AlphaFold PAE"
+   ],
+   "plddt": 78.0
+  },
+  {
+   "label": "GAIN-B",
+   "name": "GAIN domain, subdomain B (with the cleavage site, GPS)",
+   "segments": [
+    [
+     489,
+     649
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 45.6
+  }
+ ],
  "residues": [
   {
    "seq": 1,

@@ -6,6 +6,9 @@
 //
 // Each element is drawn with one bead per residue, or, in a long part, first as a small symbol
 // that opens when clicked.
+//
+// If a terminus has folded domains (domains.js), each one is folded on its own into a block, and
+// foldRegions puts the blocks next to each other in rows, with the linkers as lines between them.
 
 const LONG = 60;                 // a part with more residues than this opens as an outline of symbols...
 const LONG_FLEXIBLE = 150;       // ...unless all of it is flexible, where an outline shows little
@@ -27,17 +30,19 @@ export function elementsOf(rec, residues) {
   const runs = [];
   residues.forEach(r => {
     const type = rec.ss?.[r.seq - 1] ?? '-', last = runs[runs.length - 1];
-    if (last && last.type === type) last.residues.push(r); else runs.push({ type, residues: [r] });
+    if (last && last.type === type && sameRegion(last.residues[0], r)) last.residues.push(r); else runs.push({ type, residues: [r] });
   });
   const out = [];
   runs.forEach(run => {
     const scores = run.residues.map(r => r.plddt).filter(v => v != null);
     const sure = !scores.length || d3.mean(scores) >= SURE;   // uploaded structures have no pLDDT
     const type = run.residues.length >= MIN[run.type] && sure ? run.type : 'C', last = out[out.length - 1];
-    if (type === 'C' && last?.type === 'C') last.residues.push(...run.residues); else out.push({ type, residues: run.residues });
+    if (type === 'C' && last?.type === 'C' && sameRegion(last.residues[0], run.residues[0])) last.residues.push(...run.residues); else out.push({ type, residues: run.residues });
   });
   return out.map(e => ({ ...e, id: `${rec.key ?? rec.entry_name}/${e.residues[0].seq}` }));
 }
+
+const sameRegion = (a, b) => a.domain === b.domain && a.piece === b.piece;
 
 // Arrange a part. elements: in order from where the drawing starts. ends: 2 if both ends are
 // joined to a helix (then the last column has to come back), 1 for a terminus.
@@ -99,6 +104,73 @@ export function foldPart(elements, { ends, backwards, isOpen, maxWidth }) {
   [...beads, ...line.flat()].forEach(p => { p.v -= low; });
   shapes.forEach(s => { s.v0 -= low; s.v1 -= low; });
   return { width: x, height: Math.max(...shapes.flatMap(s => [s.v0, s.v1])), beads, shapes, line };
+}
+
+// The same for a part with folded domains: elements are cut into regions, a domain (or a piece of one) or a linker.
+// They follow each other in rows, the first to the right, the next back to the left, and so on.
+// Adds to the result: blocks [{ domain, piece, elements, x, half, v0, v1 }], one for each domain, and links, the
+// lines that join the regions. Its shapes have turn: -1 if drawn backwards.
+// big: how much larger to write the names, for plots that are drawn small.
+export function foldRegions(elements, { backwards, isOpen, big = 1 }) {
+  const strip = LABEL * big;
+  const regions = [];
+  elements.forEach(e => {
+    const { domain = null, piece } = e.residues[0], last = regions[regions.length - 1];
+    if (last && last.domain === domain && last.piece === piece) last.elements.push(e); else regions.push({ domain, piece, elements: [e] });
+  });
+  const rows = [];
+  regions.forEach(region => {
+    const { domain, elements: own } = region;
+    region.fold = domain || own.some(isOpen) ? foldPart(own, { ends: 2, backwards, isOpen, maxWidth: ROW }) : foldLinker(own);
+    region.width = domain ? Math.max(region.fold.width + 2 * PAD, blockLabel(region).length * 6.6 * big + 40) : region.fold.width + 2 * GAP;
+    const row = rows[rows.length - 1];
+    if (row && row.width + region.width <= ROW) { row.regions.push(region); row.width += region.width; } else rows.push({ regions: [region], width: region.width });
+  });
+
+  const out = { beads: [], shapes: [], line: [], blocks: [], links: [] };
+  let x = 0, v = 0, last = null;
+  rows.forEach((row, n) => {
+    const turn = n % 2 ? -1 : 1, height = Math.max(...row.regions.map(r => r.fold.height));
+    if (turn < 0) x = Math.max(x, row.width);
+    row.regions.forEach((region, i) => {
+      const { fold, domain, width } = region, left = turn > 0 ? x : x - width;
+      const inner = (width - fold.width) / 2, base = v + (domain ? PAD : 0);
+      const px = p => (turn > 0 ? left + inner + p : left + width - inner - p), move = p => ({ ...p, x: px(p.x), v: base + p.v });
+      out.beads.push(...fold.beads.map(move));
+      const line = fold.line.map(points => points.map(move));
+      out.line.push(...line);
+      out.shapes.push(...fold.shapes.map(s => ({ ...s, x: px(s.x), v0: base + s.v0, v1: base + s.v1, turn, domain })));
+      const start = line[0][0], end = line.at(-1).at(-1);
+      if (last) {
+        const side = turn > 0 ? left - 8 : left + width + 8;   // between two rows the line goes around the block
+        out.links.push(i ? [last, start] : [last, { x: side, v: last.v }, { x: side, v: start.v }, start]);
+      }
+      last = end;
+      if (domain) out.blocks.push({ domain, piece: region.piece, elements: region.elements, label: blockLabel(region),
+        x: left + width / 2, half: width / 2 - 2, v0: v, v1: v + fold.height + 2 * PAD + strip, strip });
+      x += turn * width;
+    });
+    v += height + 2 * PAD + strip + ROW_GAP;
+  });
+  // A row that is wider than the ones before it starts further out: move everything to begin at 0.
+  const low = Math.min(...out.blocks.map(b => b.x - b.half), ...out.shapes.map(s => s.x), 0);
+  [...out.beads, ...out.shapes, ...out.blocks, ...out.line.flat()].forEach(p => { p.x -= low; });
+  out.links = out.links.map(points => points.map(p => (out.line.some(l => l.includes(p)) ? p : { ...p, x: p.x - low })));
+  return { ...out, height: v - ROW_GAP, width: Math.max(...out.blocks.map(b => b.x + b.half), ...out.shapes.map(s => s.x + (s.half || 14)), ...out.links.flat().map(p => p.x)) };
+}
+const ROW = 600;       // px; start another row rather than get wider than this
+const PAD = 12;        // px between the edge of a block and what is in it
+const LABEL = 18;   // height of the strip with a block's name
+const ROW_GAP = 16;
+const blockLabel = ({ domain, piece }) => domain.label + (domain.segments.length > 1 ? ` (${piece + 1}/${domain.segments.length})` : '');
+
+// A linker as one wavy line across, a symbol like the others.
+function foldLinker(elements) {
+  const width = Math.max(24, d3.sum(elements, e => SMALL.C(e.residues.length))), height = 24, n = Math.round(width / 3);
+  const line = d3.range(n + 1).map(k => ({ x: width * k / n, v: height / 2 + 4 * Math.sin(k / n * Math.PI * Math.max(2, Math.round(width / 11))) }));
+  return { width, height, beads: [], line: [line],
+    shapes: [{ type: 'C', element: elements.length > 1 ? { ...elements[0], residues: elements.flatMap(e => e.residues), all: elements } : elements[0],
+      open: false, first: 0, x: width / 2, half: width / 2, v0: 0, v1: height }] };
 }
 const coil = i => Math.cos(i * TURN);
 

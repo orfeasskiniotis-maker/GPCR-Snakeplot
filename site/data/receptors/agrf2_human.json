@@ -62,6 +62,37 @@
    594
   ]
  ],
+ "domains": [
+  {
+   "label": "GAIN-A",
+   "name": "GAIN domain, subdomain A",
+   "segments": [
+    [
+     119,
+     292
+    ]
+   ],
+   "sources": [
+    "TED",
+    "AlphaFold PAE"
+   ],
+   "plddt": 80.6
+  },
+  {
+   "label": "GAIN-B",
+   "name": "GAIN domain, subdomain B (with the cleavage site, GPS)",
+   "segments": [
+    [
+     293,
+     438
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 88.5
+  }
+ ],
  "residues": [
   {
    "seq": 1,

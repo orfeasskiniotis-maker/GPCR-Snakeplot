@@ -16,8 +16,9 @@
 import { createSnakePlot, bounds } from './snakeplot.js';
 import { createViewer3D } from './viewer3d.js';
 import { layoutPlot, partsOf, whereIs, PARTS } from './layout.js';
-import { COMPARE_COLORS, PLDDT_BANDS, COMPARE_CLASSES, COMPARE_LABELS_MANY, CHARGE_CLASSES, TYPE_CLASSES, hydroScale } from './colors.js';
+import { COMPARE_COLORS, PLDDT_BANDS, plddtColor, COMPARE_CLASSES, COMPARE_LABELS_MANY, CHARGE_CLASSES, TYPE_CLASSES, hydroScale } from './colors.js';
 import { parseSelection, resolveSelection, tokenFor } from './selection.js';
+import { addDomains, domainRange, domainSources, NO_DOMAIN } from './domains.js';
 import { buildSvg, svgToPng, toCsv, saveFile } from './export.js';
 import { motifsFor, inMotif } from './motifs.js';
 import { renderIndex } from './index-page.js';
@@ -68,7 +69,7 @@ async function loadTemplate(cls) {
 const uploads = createUploads();
 await uploads.restore();
 async function loadRecord(key) {
-  const base = await loadReceptor(entryOf(key));
+  const base = addDomains(await loadReceptor(entryOf(key)));
   base.key = base.entry_name;
   return fileOf(key) ? uploads.record(fileOf(key), base, () => loadCas(base.entry_name)) : base;
 }
@@ -132,7 +133,7 @@ function tipRow(r, rec, color) {
   const dot = color ? `<span class="dot" style="background:${color}"></span>` : '';
   const name = escapeHtml(short(rec));
   if (!r) return `<div class="row">${dot}<span class="muted">${name}: no residue here</span></div>`;
-  const facts = [compareMode() ? name : '', r.segment, rec.upload ? '' : `pLDDT ${r.plddt ?? '–'}`,
+  const facts = [compareMode() ? name : '', r.segment, r.domain?.label, rec.upload ? '' : `pLDDT ${r.plddt ?? '–'}`,
     r.missing ? 'not resolved in this structure' : '', r.mutation ? `${r.mutation}, differs from the human sequence` : '',
     r.fileNumber ? `${escapeHtml(r.fileNumber)} in your file` : ''].filter(Boolean);
   return `<div class="row">${dot}<b>${r.aa}${r.seq}</b> <span class="muted">${r.display || 'no generic number'}</span></div>
@@ -142,6 +143,17 @@ function tipRow(r, rec, color) {
 function showTip(rs, event) {
   if (!rs?.some(Boolean)) { tip.hidden = true; return; }
   tip.innerHTML = rs.map((r, i) => tipRow(r, recs[i], compareMode() ? colorOf(recs[i]) : null)).join('');
+  placeTip(event);
+}
+function showDomainTip(domain, event) {
+  if (!domain) { tip.hidden = true; return; }
+  const entry = domain.id.split('/')[0], rec = recs.find(x => x.entry_name === entry);
+  tip.innerHTML = `<div><b>${escapeHtml(domain.name)}</b></div><div>${compareMode() ? `${escapeHtml(gene(rec))}, ` : ''}residues ${domainRange(domain)}</div>
+    <div class="muted">Borders: ${escapeHtml(domainSources(domain))}${domain.plddt < 70 ? `<br>AlphaFold is not confident here (mean pLDDT ${domain.plddt})` : ''}</div>
+    <div class="muted">Click the name to highlight it in 3D</div>`;
+  placeTip(event);
+}
+function placeTip(event) {
   tip.hidden = false;
   const pad = 14;
   let x = event.clientX + pad, y = event.clientY + pad;
@@ -177,7 +189,31 @@ function redrawParts() {
 }
 const flip = (set, id) => { if (!set.delete(id)) set.add(id); };
 const onPart = name => { flip(opened.parts, name); redrawParts(); };
-const onElement = id => { flip(opened.elements, id); redrawParts(); };
+const onElement = (...ids) => { ids.forEach(id => flip(opened.elements, id)); redrawParts(); };
+const onDomain = (elements, open) => { elements.forEach(e => (open ? opened.elements.add(e.id) : opened.elements.delete(e.id))); redrawParts(); };
+
+// Domains highlighted in 3D, by id (GPCR and name). Clicking a domain's name switches it.
+const lit = new Set();
+function onDomainName(domain) {
+  flip(lit, domain.id);
+  plots.forEach(p => p.set('lit', lit));
+  paintDomains();
+  if (lit.has(domain.id)) viewer?.zoomTo(recs.flatMap((rec, index) => rec.residues.filter(r => r.domain === domain).map(r => ({ index, seq: r.seq }))));
+}
+const pale = color => d3.rgb(d3.interpolateRgb('#ffffff', color)(0.45)).formatHex();
+// Colour the models in 3D by domain, with everything else pale: all of them with the Domain button, else those that are lit.
+function paintDomains() {
+  if (!viewer) return;
+  const all = view.color === 'domain';
+  const any = recs.some(rec => rec.domains.some(d => lit.has(d.id)));
+  recs.forEach((rec, index) => {
+    const base = compareMode() ? colorOf(rec) : rec.upload && !all ? UPLOAD_COLOR : null;
+    const shown = r => r.domain && (all || lit.has(r.domain.id));
+    const colors = !all && !any ? null : new Map(rec.residues.map(r => [r.seq,
+      hex(shown(r) ? r.domain.color : pale(base || (all ? NO_DOMAIN.edge : plddtColor(r.plddt))))]));
+    viewer.paint(index, colors);
+  });
+}
 
 const partsOnScreen = () => PARTS.filter(name => recs.some(rec => partsOf(rec, template).parts.has(name)));
 function updatePartButtons() {
@@ -318,7 +354,7 @@ async function renderPlots() {
   frame = newFrame;
   document.body.className = `mode-${view.mode}`;
   const shared = { frame, color: view.color, label: view.label, motifs: activeMotifs(), custom: resolvedCustom(),
-    opened, onPart, onElement };
+    opened, onPart, onElement, onDomain, onDomainName, onDomainHover: showDomainTip, lit };
   const caption = rec => `${dot(rec)}${escapeHtml(full(rec))}`;
   if (view.mode === 'overlay') {
     const [svg] = makeFigures([recs.map(caption).join(' &nbsp; ')]);
@@ -399,6 +435,7 @@ async function draw3D() {
   }
   if (now !== recs) return;   // something else was picked during the load: render3D runs again
   renderToggles();
+  paintDomains();
   update3D();
 }
 
@@ -463,6 +500,10 @@ function renderTemplateNote() {
   }
 }
 
+// The domains of the parts that are open, or all when colouring by domain.
+const domainsInView = () => recs.flatMap(rec => rec.domains.filter(d => view.color === 'domain'
+  || opened.parts.has(whereIs(rec, template, d.segments[0][0])?.part.name)));
+
 function renderLegend() {
   const el = document.getElementById('legend');
   const sw = (c, b) => `<span><span class="swatch" style="background:${c};${b ? `border-color:${b}` : ''}"></span>`;
@@ -472,6 +513,8 @@ function renderLegend() {
     [-4.5, -2.25, 0, 2.25, 4.5].map(hydroScale).join(',')})"></span>+4.5 Hydrophobic (Kyte–Doolittle)</span>`];
   else if (view.color === 'charge') entries = CHARGE_CLASSES.map(c => `${sw(c.color)}${c.label}</span>`);
   else if (view.color === 'type') entries = TYPE_CLASSES.map(c => `${sw(c.color)}${c.label}</span>`);
+  else if (view.color === 'domain') entries = [`${sw(NO_DOMAIN.fill, NO_DOMAIN.edge)}${recs.some(rec => rec.domains.length)
+    ? 'Not in a folded domain of a loop or end' : `No folded domains known in the loops and ends of ${escapeHtml([...new Set(recs.map(gene))].join(', '))}`}</span>`];
   else if (view.color === 'compare') entries = COMPARE_CLASSES.map(c =>
     `${sw(c.color, c.edge)}${recs.length > 2 ? COMPARE_LABELS_MANY[c.key] : c.label}</span>`);
   else entries = [`${sw('var(--tm)', 'var(--tm-edge)')}TM helix</span>`,
@@ -481,6 +524,9 @@ function renderLegend() {
     '<span><svg class="key" viewBox="0 0 22 12"><path class="key-helix" d="M1 6Q3.5-3 6 6T11 6T16 6T21 6"/></svg>Helix</span>',
     '<span><svg class="key" viewBox="0 0 22 12"><path class="key-strand" d="M1 4H13V1L21 6L13 11V8H1Z"/></svg>Strand</span>',
     `<span>Loose line = flexible${recs.some(rec => !rec.upload) ? ', or AlphaFold is not confident (pLDDT below 70)' : ''}</span>`);
+  const domains = domainsInView();
+  entries.push(...new Map(domains.map(d => [d.label, `${sw(d.color)}<b>${escapeHtml(d.label)}</b>&nbsp;${escapeHtml(d.name)}</span>`])).values());
+  if (domains.length) entries.push('<span>Shaded block = folded domain, thin line = linker. Borders are estimates from UniProt, TED and AlphaFold’s predicted aligned error</span>');
   const name = rec => escapeHtml(short(rec));
   if (view.mode === 'overlay' && !['compare', 'segment'].includes(view.color)) entries.push(`<span>Bead colours are for ${name(A)}</span>`);
   const gpcrs = d3.groups(recs, rec => rec.entry_name);   // several receptors can be structures of one GPCR
@@ -645,6 +691,9 @@ document.getElementById('highlight-clear').addEventListener('click', () => {
   renderMotifButtons();
   plots.forEach(p => p.set('motifs', []));
   selection = [];
+  lit.clear();
+  plots.forEach(p => p.set('lit', lit));
+  paintDomains();
   customChanged();
   select([]);
 });
@@ -652,7 +701,7 @@ document.getElementById('highlight-clear').addEventListener('click', () => {
 document.getElementById('plots').addEventListener('mousedown', e => { if (e.shiftKey) e.preventDefault(); });
 
 // ------------------------------------------------------------------ export
-const COLOR_NAMES = { segment: 'segment', plddt: 'pLDDT', compare: 'compare', hydro: 'hydrophobicity (Kyte–Doolittle)', charge: 'charge', type: 'residue type' };
+const COLOR_NAMES = { segment: 'segment', plddt: 'pLDDT', compare: 'compare', hydro: 'hydrophobicity (Kyte–Doolittle)', charge: 'charge', type: 'residue type', domain: 'folded domain' };
 function exportName(ext) {
   const parts = [recs.map(short).join('_vs_'), ...(view.mode === 'overlay' ? ['overlay'] : [])];
   return `${parts.join('_')}_snakeplot.${ext}`.replace(/[^\w.+-]+/g, '_');
@@ -668,6 +717,7 @@ function currentSvg() {
     ...view.custom.map(g => `highlight ${groupName(g)}`),
     ...activeMotifs().map(m => `motif ${m.name}`)].join(' · ');
   const credit = ['Generic numbers and segments: GPCRdb', recs.some(rec => !rec.upload) && 'Structure and pLDDT: AlphaFold DB (CC BY 4.0)',
+    domainsInView().length && 'Domain borders: UniProt, TED, AlphaFold PAE (estimates)',
     recs.some(rec => rec.upload) && 'Pale = not resolved in the uploaded structure, ◆ = differs from the human sequence'].filter(Boolean).join('. ') + '.';
   return buildSvg(els, { title, subtitle, captions, credit });
 }
@@ -687,9 +737,9 @@ document.getElementById('export-png').addEventListener('click', e =>
   runExport(e.currentTarget, async () => saveFile(exportName('png'), await svgToPng(currentSvg(), 3))));
 document.getElementById('export-list').addEventListener('click', e => runExport(e.currentTarget, () => {
   // One row per residue: each highlight group and each active motif, for every receptor on screen.
-  const rows = [['group', 'colour', 'receptor', 'residue', 'number', 'generic_number', 'segment', 'plddt', 'note']];
+  const rows = [['group', 'colour', 'receptor', 'residue', 'number', 'generic_number', 'segment', 'domain', 'plddt', 'note']];
   const add = (group, color, rec, set) => rec.residues.filter(r => set(r)).forEach(r =>
-    rows.push([group, color, short(rec), `${r.aa}${r.seq}`, r.seq, r.display || '', r.segment, r.plddt ?? '',
+    rows.push([group, color, short(rec), `${r.aa}${r.seq}`, r.seq, r.display || '', r.segment, r.domain?.label || '', r.plddt ?? '',
       [r.missing && 'not resolved', r.mutation].filter(Boolean).join(' ')]));
   view.custom.forEach(g => recs.forEach(rec => {
     const seqs = residuesOf(g, rec);
@@ -848,7 +898,7 @@ document.querySelectorAll('.toolbar .group[data-control]').forEach(group => {
       view[control] = value;
       setOn(group, value);
       plots.forEach(p => p.set(control, value));
-      if (control === 'color') renderLegend();
+      if (control === 'color') { renderLegend(); paintDomains(); }
     }
   });
 });

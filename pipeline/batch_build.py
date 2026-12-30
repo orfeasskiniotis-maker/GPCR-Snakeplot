@@ -17,6 +17,7 @@ import traceback
 import sources
 import build_receptor
 import build_sequences
+import domains
 
 # GPCRdb family slug of each class. Olfactory (O1, O2), vomeronasal and
 # unclassified receptors are left out, as in the roadmap.
@@ -76,6 +77,7 @@ def main(gpcr_class):
     index.sort(key=lambda r: (order.index(r["class"]), r["ligand_type"], r["family"], r["gene"]))
     out.write_text(json.dumps(index, indent=1, ensure_ascii=False))
     build_sequences.main()
+    domains.main()
     (sources.CACHE / f"failed_{gpcr_class}.json").write_text(json.dumps(failed, indent=1))
     print(f"\nbuilt {len(index)} receptors, {len(failed)} failed -> {out}")
     for entry, why in failed.items():

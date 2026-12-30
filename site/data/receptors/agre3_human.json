@@ -74,6 +74,64 @@
    496
   ]
  ],
+ "domains": [
+  {
+   "label": "EGF-like 1",
+   "name": "EGF-like domain 1",
+   "segments": [
+    [
+     24,
+     66
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 79.3
+  },
+  {
+   "label": "EGF-like 2",
+   "name": "EGF-like domain 2",
+   "segments": [
+    [
+     67,
+     118
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 82.3
+  },
+  {
+   "label": "GAIN-A",
+   "name": "GAIN domain, subdomain A",
+   "segments": [
+    [
+     128,
+     182
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 87.4
+  },
+  {
+   "label": "GAIN-B",
+   "name": "GAIN domain, subdomain B (with the cleavage site, GPS)",
+   "segments": [
+    [
+     183,
+     349
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 84.5
+  }
+ ],
  "residues": [
   {
    "seq": 1,

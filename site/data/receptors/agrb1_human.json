@@ -134,6 +134,134 @@
    1233
   ]
  ],
+ "domains": [
+  {
+   "label": "CUB-like",
+   "name": "CUB-like domain",
+   "segments": [
+    [
+     45,
+     202
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 58.3
+  },
+  {
+   "label": "TSP 1",
+   "name": "Thrombospondin type-1 repeat 1",
+   "segments": [
+    [
+     261,
+     315
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 72.3
+  },
+  {
+   "label": "TSP 2",
+   "name": "Thrombospondin type-1 repeat 2",
+   "segments": [
+    [
+     354,
+     407
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 65.8
+  },
+  {
+   "label": "TSP 3",
+   "name": "Thrombospondin type-1 repeat 3",
+   "segments": [
+    [
+     409,
+     462
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 77.3
+  },
+  {
+   "label": "TSP 4",
+   "name": "Thrombospondin type-1 repeat 4",
+   "segments": [
+    [
+     467,
+     520
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 75.6
+  },
+  {
+   "label": "TSP 5",
+   "name": "Thrombospondin type-1 repeat 5",
+   "segments": [
+    [
+     522,
+     575
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 81.1
+  },
+  {
+   "label": "HormR",
+   "name": "Hormone receptor motif domain",
+   "segments": [
+    [
+     583,
+     629
+    ]
+   ],
+   "sources": [
+    "alignment with ADGRB3"
+   ],
+   "plddt": 87.5
+  },
+  {
+   "label": "GAIN-A",
+   "name": "GAIN domain, subdomain A",
+   "segments": [
+    [
+     637,
+     759
+    ]
+   ],
+   "sources": [
+    "AlphaFold PAE"
+   ],
+   "plddt": 84.0
+  },
+  {
+   "label": "GAIN-B",
+   "name": "GAIN domain, subdomain B (with the cleavage site, GPS)",
+   "segments": [
+    [
+     760,
+     939
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 75.2
+  }
+ ],
  "residues": [
   {
    "seq": 1,

@@ -106,6 +106,120 @@
    1162
   ]
  ],
+ "domains": [
+  {
+   "label": "Domain",
+   "name": "Folded domain without a name",
+   "segments": [
+    [
+     75,
+     165
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 68.1
+  },
+  {
+   "label": "SEA",
+   "name": "SEA domain",
+   "segments": [
+    [
+     166,
+     273
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 81.6
+  },
+  {
+   "label": "Ig-like 1",
+   "name": "Immunoglobulin-like domain 1",
+   "segments": [
+    [
+     274,
+     368
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 79.8
+  },
+  {
+   "label": "Ig-like 2",
+   "name": "Immunoglobulin-like domain 2",
+   "segments": [
+    [
+     369,
+     466
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 74.9
+  },
+  {
+   "label": "Ig-like 3",
+   "name": "Immunoglobulin-like domain 3",
+   "segments": [
+    [
+     471,
+     561
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 83.8
+  },
+  {
+   "label": "Ig-like 4",
+   "name": "Immunoglobulin-like domain 4",
+   "segments": [
+    [
+     573,
+     724
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 80.5
+  },
+  {
+   "label": "GAIN-A",
+   "name": "GAIN domain, subdomain A",
+   "segments": [
+    [
+     725,
+     837
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 86.8
+  },
+  {
+   "label": "GAIN-B",
+   "name": "GAIN domain, subdomain B (with the cleavage site, GPS)",
+   "segments": [
+    [
+     842,
+     1003
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 75.9
+  }
+ ],
  "residues": [
   {
    "seq": 1,

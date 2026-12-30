@@ -50,6 +50,36 @@
    404
   ]
  ],
+ "domains": [
+  {
+   "label": "GAIN-A",
+   "name": "GAIN domain, subdomain A",
+   "segments": [
+    [
+     23,
+     77
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 83.0
+  },
+  {
+   "label": "GAIN-B",
+   "name": "GAIN domain, subdomain B (with the cleavage site, GPS)",
+   "segments": [
+    [
+     78,
+     239
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 80.5
+  }
+ ],
  "residues": [
   {
    "seq": 1,

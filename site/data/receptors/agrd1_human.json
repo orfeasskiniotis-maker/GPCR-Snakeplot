@@ -50,6 +50,51 @@
    704
   ]
  ],
+ "domains": [
+  {
+   "label": "PTX",
+   "name": "Pentraxin domain",
+   "segments": [
+    [
+     79,
+     276
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 62.3
+  },
+  {
+   "label": "GAIN-A",
+   "name": "GAIN domain, subdomain A",
+   "segments": [
+    [
+     277,
+     370
+    ]
+   ],
+   "sources": [
+    "TED",
+    "AlphaFold PAE"
+   ],
+   "plddt": 76.8
+  },
+  {
+   "label": "GAIN-B",
+   "name": "GAIN domain, subdomain B (with the cleavage site, GPS)",
+   "segments": [
+    [
+     371,
+     557
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 85.5
+  }
+ ],
  "residues": [
   {
    "seq": 1,

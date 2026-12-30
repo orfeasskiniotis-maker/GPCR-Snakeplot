@@ -51,6 +51,24 @@ def alphafold_model(accession):
     return CACHE / name, entry
 
 
+def alphafold_pae(model):
+    """AlphaFold's predicted aligned error for a model (the "model" part of a receptor's JSON), in A."""
+    import numpy as np
+    name = f"{model['id']}-predicted_aligned_error_v{model['version']}.json"
+    return np.array(json.loads(_get(f"{AFDB}/files/{name}", name))[0]["predicted_aligned_error"], dtype=float)
+
+
+def uniprot_entry(accession):
+    """The sequence and domains of a UniProt entry."""
+    fields = "sequence,ft_domain,ft_repeat,ft_coiled"
+    return json.loads(_get(f"https://rest.uniprot.org/uniprotkb/{accession}.json?fields={fields}", f"{accession}_uniprot.json"))
+
+
+def ted_domains(accession):
+    """The domains that TED (The Encyclopedia of Domains) cuts the AlphaFold model of an accession into."""
+    return json.loads(_get(f"https://ted.cathdb.info/api/v1/uniprot/summary/{accession}", f"{accession}_ted.json"))["data"]
+
+
 def gpcrdb_structures():
     """Every experimental GPCR structure GPCRdb knows: PDB code, receptor, class, state, resolution."""
     return json.loads(_get(f"{GPCRDB}/structure/", "gpcrdb_structures.json"))

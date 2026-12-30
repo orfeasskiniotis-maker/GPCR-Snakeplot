@@ -45,6 +45,24 @@ export async function createViewer3D(el, { onPick }) {
     .find(c => c.transform.transformer.definition.name === 'create-structure-focus-representation');
   await plugin.state.updateBehavior(focusBehavior.transform.transformer, old => { old.components = []; });
 
+  // Colours per residue, for the folded domains: paint() below fills painted[model] and switches to this colouring.
+  // Uploaded structures have numbers and chains of their own, hence the look-up through the model.
+  let painted = [], own = [], version = 0;   // own: the colouring a model was loaded with
+  const residueColor = (index, unit, element) => {
+    const h = unit.model.atomicHierarchy, m = models[index];
+    const label = h.residues?.label_seq_id.value(h.residueAtomSegments.index[element]);
+    return painted[index]?.get(m?.seqOf ? m.seqOf.get(label) : label) ?? 0xcccccc;
+  };
+  for (let index = 0; index < MAX_MODELS; index++) plugin.representation.structure.themes.colorThemeRegistry.add({
+    name: `page-${index}`, label: 'Folded domains', category: 'Misc', defaultValues: { version: 0 }, isApplicable: () => true,
+    getParams: () => ({ version: { type: 'number', defaultValue: 0 } }),
+    factory(ctx, props) {
+      return { factory: this.factory, granularity: 'group', props, description: 'Folded domains',
+        color: at => (at.kind === 'element-location' ? residueColor(index, at.unit, at.element)
+          : at.kind === 'bond-location' ? residueColor(index, at.aUnit, at.aUnit.elements[at.aIndex]) : 0xcccccc) };
+    },
+  });
+
   // White background (Mol* colours are 0xRRGGBB numbers).
   plugin.canvas3d?.setProps({ renderer: { backgroundColor: 0xffffff } });
 
@@ -69,9 +87,17 @@ export async function createViewer3D(el, { onPick }) {
       }
     }
     models = list;
+    painted = [];
+    own = list.map((m, i) => ribbon(i).map(c => c.representations[0]?.cell.transform.params.colorTheme)[0]);
     if (camera) plugin.canvas3d.camera.setState(camera, 0); else orient();
   }
   const current = () => plugin.managers.structure.hierarchy.current.structures;
+
+  // The Mol* components with the receptor's ribbon in model `index`.
+  const ribbon = index => {
+    const all = current()[index]?.components || [], ref = models[index]?.refs?.get(models[index].parts.find(p => p.kind === 'receptor').id);
+    return models[index]?.refs ? all.filter(c => c.cell.transform.ref === ref) : all.filter(c => ![...sticks.values()].includes(c.cell.transform.ref));
+  };
 
   // An uploaded structure: one Mol* "component" per part, so each can be hidden.
   async function loadUpload(m, color, comparing) {
@@ -264,6 +290,18 @@ export async function createViewer3D(el, { onPick }) {
       marked = atoms;
       drawSticks();
     },
+    // Colour the ribbon of model `index` by residue: Map(residue number -> 0xRRGGBB), or null for the colours it came with.
+    async paint(index, colors) {
+      if (!models[index] || (!colors && !painted[index])) return;
+      painted[index] = colors;
+      const theme = colors ? { color: `page-${index}`, colorParams: { version: ++version } } : { color: own[index].name, colorParams: own[index].params };
+      await plugin.managers.structure.component.updateRepresentationsTheme(ribbon(index), theme);
+    },
+    // Move the camera so that these residues are in view, with some of what is around them.
+    zoomTo(targets) {
+      const loci = lociFor(targets);
+      if (loci.length) plugin.managers.camera.focusLoci(loci, { extraRadius: 30, durationMs: 400 });
+    },
     highlight(targets) {
       plugin.managers.interactivity.lociHighlights.clearHighlights();
       lociFor(targets || []).forEach(loci => plugin.managers.interactivity.lociHighlights.highlight({ loci }));
@@ -271,6 +309,7 @@ export async function createViewer3D(el, { onPick }) {
   };
 }
 
+const MAX_MODELS = 5;   // four compared
 // Mol*'s colouring by atom (oxygen red, nitrogen blue, sulphur yellow) with this carbon colour.
 const atomColors = carbon => ({ color: 'element-symbol', colorParams: { carbonColor: { name: 'uniform', params: { value: carbon } } } });
 const PALE_GREY = 0xb4bac5;   // carbons of neighbours

@@ -70,6 +70,65 @@
    733
   ]
  ],
+ "domains": [
+  {
+   "label": "Domain",
+   "name": "Folded domain without a name",
+   "segments": [
+    [
+     60,
+     137
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 65.5
+  },
+  {
+   "label": "SEA",
+   "name": "SEA domain",
+   "segments": [
+    [
+     148,
+     256
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 87.2
+  },
+  {
+   "label": "GAIN-A",
+   "name": "GAIN domain, subdomain A",
+   "segments": [
+    [
+     268,
+     436
+    ]
+   ],
+   "sources": [
+    "TED",
+    "AlphaFold PAE"
+   ],
+   "plddt": 90.3
+  },
+  {
+   "label": "GAIN-B",
+   "name": "GAIN domain, subdomain B (with the cleavage site, GPS)",
+   "segments": [
+    [
+     437,
+     577
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 87.4
+  }
+ ],
  "residues": [
   {
    "seq": 1,

@@ -42,6 +42,22 @@
    216
   ]
  ],
+ "domains": [
+  {
+   "label": "Coiled coil",
+   "name": "Coiled coil",
+   "segments": [
+    [
+     354,
+     390
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 83.7
+  }
+ ],
  "residues": [
   {
    "seq": 1,

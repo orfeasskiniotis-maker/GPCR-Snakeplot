@@ -74,6 +74,78 @@
    982
   ]
  ],
+ "domains": [
+  {
+   "label": "Lectin",
+   "name": "SUEL-type lectin domain",
+   "segments": [
+    [
+     41,
+     130
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 89.8
+  },
+  {
+   "label": "OLF",
+   "name": "Olfactomedin-like domain",
+   "segments": [
+    [
+     135,
+     394
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 89.9
+  },
+  {
+   "label": "HormR",
+   "name": "Hormone receptor motif domain",
+   "segments": [
+    [
+     472,
+     512
+    ]
+   ],
+   "sources": [
+    "alignment with ADGRL3"
+   ],
+   "plddt": 87.5
+  },
+  {
+   "label": "GAIN-A",
+   "name": "GAIN domain, subdomain A",
+   "segments": [
+    [
+     524,
+     658
+    ]
+   ],
+   "sources": [
+    "AlphaFold PAE"
+   ],
+   "plddt": 89.0
+  },
+  {
+   "label": "GAIN-B",
+   "name": "GAIN domain, subdomain B (with the cleavage site, GPS)",
+   "segments": [
+    [
+     659,
+     837
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 82.3
+  }
+ ],
  "residues": [
   {
    "seq": 1,

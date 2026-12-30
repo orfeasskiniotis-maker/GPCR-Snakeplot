@@ -78,6 +78,92 @@
    1013
   ]
  ],
+ "domains": [
+  {
+   "label": "CUB",
+   "name": "CUB domain",
+   "segments": [
+    [
+     41,
+     149
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 87.1
+  },
+  {
+   "label": "PTX",
+   "name": "Pentraxin domain",
+   "segments": [
+    [
+     154,
+     356
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 84.5
+  },
+  {
+   "label": "SEA",
+   "name": "SEA domain",
+   "segments": [
+    [
+     410,
+     522
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 69.2
+  },
+  {
+   "label": "HormR",
+   "name": "Hormone receptor motif domain",
+   "segments": [
+    [
+     529,
+     578
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 73.5
+  },
+  {
+   "label": "GAIN-A",
+   "name": "GAIN domain, subdomain A",
+   "segments": [
+    [
+     583,
+     666
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 82.0
+  },
+  {
+   "label": "GAIN-B",
+   "name": "GAIN domain, subdomain B (with the cleavage site, GPS)",
+   "segments": [
+    [
+     670,
+     853
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 73.8
+  }
+ ],
  "residues": [
   {
    "seq": 1,
