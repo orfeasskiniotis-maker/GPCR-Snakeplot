@@ -62,6 +62,23 @@
    514
   ]
  ],
+ "domains": [
+  {
+   "label": "LRR",
+   "name": "Leucine-rich repeat domain",
+   "segments": [
+    [
+     27,
+     283
+    ]
+   ],
+   "sources": [
+    "UniProt",
+    "AlphaFold PAE"
+   ],
+   "plddt": 94.1
+  }
+ ],
  "residues": [
   {
    "seq": 1,

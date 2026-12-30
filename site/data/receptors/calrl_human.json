@@ -50,6 +50,22 @@
    282
   ]
  ],
+ "domains": [
+  {
+   "label": "HBD",
+   "name": "Hormone-binding domain",
+   "segments": [
+    [
+     35,
+     128
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 87.2
+  }
+ ],
  "residues": [
   {
    "seq": 1,

@@ -50,6 +50,37 @@
    648
   ]
  ],
+ "domains": [
+  {
+   "label": "VFT",
+   "name": "Venus flytrap domain",
+   "segments": [
+    [
+     53,
+     477
+    ]
+   ],
+   "sources": [
+    "TED",
+    "AlphaFold PAE"
+   ],
+   "plddt": 91.4
+  },
+  {
+   "label": "Coiled coil",
+   "name": "Coiled coil",
+   "segments": [
+    [
+     781,
+     819
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 77.2
+  }
+ ],
  "residues": [
   {
    "seq": 1,

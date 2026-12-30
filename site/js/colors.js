@@ -1,4 +1,5 @@
 // Fill colours for the residue beads.
+import { NO_DOMAIN } from './domains.js';
 
 // AlphaFold's standard pLDDT bands, the same ones Mol* uses in 3D.
 export const PLDDT_BANDS = [
@@ -99,6 +100,7 @@ export function fillFor(r, mode, partnerAas = []) {
     const c = COMPARE_CLASSES.find(k => k.key === compareClass([r.aa, ...partnerAas]));
     return { fill: c.color, stroke: c.edge, whiteText: false };
   }
+  if (mode === 'domain') return r.domain ? solid(r.domain.color) : { fill: NO_DOMAIN.fill, stroke: NO_DOMAIN.edge, whiteText: false };
   if (mode === 'hydro') return solid(hydroColor(r.aa));
   if (mode === 'charge') return solid((CHARGE_CLASSES.find(c => c.aas.includes(r.aa)) || CHARGE_CLASSES[3]).color);
   if (mode === 'type') return solid((TYPE_CLASSES.find(c => c.aas.includes(r.aa)) || { color: '#cccccc' }).color);

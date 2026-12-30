@@ -50,6 +50,11 @@ symbols; click one to see its residues. In a comparison a click opens the part f
 each one next to the others in its own colour. Selecting a residue, adding a highlight or
 switching on a motif opens the box that hides it; a box you close again gets a coloured outline.
 
+**Folded domains** in a long N- or C-terminus (79 receptors, such as the Venus flytrap of mGlu5) each get a shaded,
+named block when that part is open, with the linkers as thin lines between them. Click a block to see its residues,
+and its name to highlight the domain in 3D in the same colour. **Domain**, in the Colour row, colours all domains in the plot and in
+3D. Uploaded structures use the borders of their GPCR. See "Domain borders" below.
+
 **Disulfide**, in the Motifs row, draws every disulfide bond of the structure on screen as a gold line and
 marks its cysteines, also in 3D. Loops that are closed stay closed: the line then ends at the box. The button is there
 when a GPCR on screen has a bond.
@@ -85,6 +90,7 @@ pipeline/                Python: download data and write static JSON
   build_template.py      Class template: generic number -> fixed (x, y) slot
   experimental.py        Averages helix heights/phases over OPM-oriented structures
   secondary.py           Helices, strands and disulfide bonds of each AlphaFold model
+  domains.py             Folded domains in the termini, from UniProt, TED and AlphaFold's PAE
   build_receptor.py      One receptor's residues, pLDDT, model file and 3D camera
   superpose.py           Moves each model onto the class reference (Kabsch on TM C-alphas)
   batch_build.py         Every receptor of a class + site/data/index.json
@@ -103,6 +109,7 @@ site/                    Static website, no build step
   js/align.js            match a chain to a GPCR, superpose it on the AlphaFold model
   js/layout.js           helix residues from template slots; boxes and opened parts around them
   js/loops.js            folds an opened loop or terminus into coils, arrows and loose lines
+  js/domains.js          colours of the folded domains
   js/secondary.js        finds helices, strands and disulfides in uploaded structures
   js/snakeplot.js        SVG drawing and interaction (D3)
   js/viewer3d.js         Mol* viewer: load, focus, highlight, pick
@@ -141,6 +148,19 @@ One receptor: `python build_receptor.py <entry_name>` (then re-run
 batch_build.py, or add it to site/data/index.json by hand). Set GPCR_CACHE to
 keep the download cache somewhere else. A new class needs its own template and an
 entry in REFERENCE (build_receptor.py) and CLASS_SLUG (batch_build.py).
+
+## Domain borders
+
+`python domains.py` works them out for every receptor and writes them into its JSON file. They are estimates. UniProt comes first (curated names), then
+TED (cuts AlphaFold models into domains, with a CATH superfamily that is turned into a name). Residues that both leave out are
+added to the domain they are packed with, judged by AlphaFold's predicted aligned error (PAE). The HormR domain
+of four adhesion receptors is taken from a close relative by alignment. The tooltip of each domain names its sources. Choices to know about:
+
+- The two lobes of a Venus flytrap are one domain, because TED separates them in some receptors only.
+- GAIN-A is what TED or AlphaFold shows as folded right before UniProt's GAIN-B.
+- Leucine-rich repeats are joined into one domain.
+- Five regions are folded but no source names them: they are called "Domain".
+- Short loops have no domains of their own. A single helix in a terminus is not counted, except the coiled coils in UniProt.
 
 ## Uploaded structures stay private
 
@@ -204,5 +224,7 @@ are not committed.
 - Generic residue numbers, receptor families and segments:
   [GPCRdb](https://gpcrdb.org) (Pándy-Szekeres et al. 2023, NAR 51:D395).
 - Membrane orientation of experimental structures: [OPM](https://opm.phar.umich.edu).
+- Folded domains: [UniProt](https://www.uniprot.org) (CC BY 4.0), [TED, The Encyclopedia of Domains](https://ted.cathdb.info)
+  (Lau et al. 2024, Science 386:eadq4946) and the predicted aligned error of AlphaFold DB.
 - Sequences and accessions: [UniProt](https://www.uniprot.org).
 - Libraries: [D3](https://d3js.org) (ISC) and [Mol*](https://molstar.org) (MIT).

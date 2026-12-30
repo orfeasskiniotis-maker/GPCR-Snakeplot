@@ -5,7 +5,7 @@
 // no fixed slots. Each is a small box with its name until it is opened, and then a drawing of its
 // shape (loops.js). Every part has its own strip of the plot, above or below the helices it
 // joins, so that parts can be opened together without getting in each other's way.
-import { elementsOf, foldPart, isLong } from './loops.js';
+import { elementsOf, foldPart, foldRegions, isLong } from './loops.js';
 
 export const PARTS = ['N-term', 'ICL1', 'ECL1', 'ICL2', 'ECL2', 'ICL3', 'ECL3', 'C-term'];
 const CLEAR = 36;         // px between the helices and an opened part
@@ -15,8 +15,8 @@ const DOT_SCALE = 0.45;   // size of opened parts when 3 or 4 GPCRs are overlaid
 
 const cache = new WeakMap();
 // A receptor cut into { helix: [{r, x, y, front}], parts: Map(name -> part), plain: [part] }.
-// part: { name, side, before, after, residues, elements, long }, where before and after are the
-// helix beads it is joined to and side is -1 outside the cell (up) or +1 inside. plain: the few
+// part: { name, side, before, after, residues, elements, long, domains }, where before and after are the
+// helix beads it is joined to, domains says whether a terminus has folded domains, and side is -1 outside the cell (up) or +1 inside. plain: the few
 // residues that some receptors have between TM7 and helix 8. They are always drawn.
 export function partsOf(rec, template) {
   if (cache.has(rec)) return cache.get(rec);
@@ -39,7 +39,8 @@ export function partsOf(rec, template) {
     }
     part.residues.push(r);
   });
-  parts.forEach(p => { p.elements = elementsOf(rec, p.residues); p.long = isLong(p.elements); });
+  parts.forEach(p => { p.elements = elementsOf(rec, p.residues); p.long = isLong(p.elements);
+    p.domains = (!p.before || !p.after) && p.elements.some(e => e.residues[0].domain); });
   const out = { helix, parts, plain };
   cache.set(rec, out);
   return out;
@@ -60,7 +61,7 @@ export function whereIs(rec, template, seq) {
 // Returns { layouts: [{ helix, loops }] with the beads of each receptor, parts: [...], points },
 // where points covers everything drawn. A bead is {r, x, y, front, s}, s its scale. A part is
 //   { name, open: false, x, y, joins: [path], members: [{k, part}] }   or
-//   { name, open: true, x, y, blocks: [{ k, part, shapes, line, at }] }
+//   { name, open: true, x, y, blocks: [{ k, part, shapes, lines, joins, domains, links, s }] }
 // with x, y the centre of its box, and k the receptor's place in recs.
 export function layoutPlot(recs, template, opened) {
   const all = recs.map(rec => partsOf(rec, template));
@@ -70,6 +71,8 @@ export function layoutPlot(recs, template, opened) {
   const X = i => template.helices[i].X;
   const pitch = X(2) - X(1);
   const many = recs.length > 2;
+
+  const isOpen = part => e => !part.long || opened.elements.has(e.id);   // draw its residues?
 
   const parts = [];
   for (const name of PARTS) {
@@ -96,8 +99,8 @@ export function layoutPlot(recs, template, opened) {
     const room = isLoop ? pitch * 1.9 : Infinity;
     const folds = members.map(({ k, part }) => {
       const backwards = name === 'N-term';   // drawn from TM1 outwards
-      const fold = foldPart(backwards ? [...part.elements].reverse() : part.elements, { ends: isLoop ? 2 : 1, backwards,
-        isOpen: e => !part.long || opened.elements.has(e.id), maxWidth: isLoop ? room / (many ? DOT_SCALE * members.length : members.length) : Infinity });
+      const inOrder = backwards ? [...part.elements].reverse() : part.elements;
+      const fold = part.domains ? foldRegions(inOrder, { backwards, isOpen: isOpen(part), big: many ? 0.8 / DOT_SCALE : 1 }) : foldPart(inOrder, { ends: isLoop ? 2 : 1, backwards, isOpen: isOpen(part), maxWidth: isLoop ? room / (many ? DOT_SCALE * members.length : members.length) : Infinity });
       fold.shapes.forEach(s => { s.backwards = backwards; });
       return { k, part, fold };
     });
@@ -122,8 +125,11 @@ export function layoutPlot(recs, template, opened) {
         return `M${from.x},${from.y}C${from.x},${from.y + side * bend} ${to.x},${to.y - side * bend} ${to.x},${to.y}`;
       });
       const shapes = fold.shapes.map(shape => ({ ...shape, k, s, px: px(shape.x), y0: py(shape.v0), y1: py(shape.v1),
-        half: (shape.open ? 24 : 14) * s, py, flip: mirror ? -1 : 1, long: part.long }));
-      return { k, part, shapes, lines, joins, s };
+        half: (shape.half || (shape.open ? 24 : 14)) * s, py, flip: (mirror ? -1 : 1) * (shape.turn || 1), long: part.long }));
+      const domains = (fold.blocks || []).map(b => ({ ...b, k, s, x: px(b.x), half: b.half * s, strip: b.strip * s, y0: py(b.v0), y1: py(b.v1), side, long: part.long,
+        open: b.elements.some(isOpen(part)) }));
+      const links = (fold.links || []).map(points => points.map(p => ({ x: px(p.x), y: py(p.v) })));
+      return { k, part, shapes, lines, joins, domains, links, s };
     });
     const height = Math.max(...folds.map(f => f.fold.height)) * s;
     parts.push({ name, open: true, x: mirror ? left - full / 2 : (left + right) / 2, y: base + side * (height + 24), blocks, members,

@@ -82,6 +82,64 @@
    917
   ]
  ],
+ "domains": [
+  {
+   "label": "Domain",
+   "name": "Folded domain without a name",
+   "segments": [
+    [
+     162,
+     226
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 69.0
+  },
+  {
+   "label": "Ig-like",
+   "name": "Immunoglobulin-like domain",
+   "segments": [
+    [
+     242,
+     328
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 87.2
+  },
+  {
+   "label": "GAIN-A",
+   "name": "GAIN domain, subdomain A",
+   "segments": [
+    [
+     481,
+     598
+    ]
+   ],
+   "sources": [
+    "AlphaFold PAE"
+   ],
+   "plddt": 93.1
+  },
+  {
+   "label": "GAIN-B",
+   "name": "GAIN domain, subdomain B (with the cleavage site, GPS)",
+   "segments": [
+    [
+     599,
+     762
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 82.3
+  }
+ ],
  "residues": [
   {
    "seq": 1,

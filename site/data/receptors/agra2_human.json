@@ -82,6 +82,81 @@
    917
   ]
  ],
+ "domains": [
+  {
+   "label": "LRR",
+   "name": "Leucine-rich repeat domain",
+   "segments": [
+    [
+     41,
+     246
+    ]
+   ],
+   "sources": [
+    "UniProt",
+    "TED",
+    "AlphaFold PAE"
+   ],
+   "plddt": 86.5
+  },
+  {
+   "label": "Ig-like",
+   "name": "Immunoglobulin-like domain",
+   "segments": [
+    [
+     247,
+     344
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 88.3
+  },
+  {
+   "label": "HormR",
+   "name": "Hormone receptor motif domain",
+   "segments": [
+    [
+     353,
+     414
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 76.9
+  },
+  {
+   "label": "GAIN-A",
+   "name": "GAIN domain, subdomain A",
+   "segments": [
+    [
+     415,
+     593
+    ]
+   ],
+   "sources": [
+    "TED",
+    "AlphaFold PAE"
+   ],
+   "plddt": 82.4
+  },
+  {
+   "label": "GAIN-B",
+   "name": "GAIN domain, subdomain B (with the cleavage site, GPS)",
+   "segments": [
+    [
+     594,
+     759
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 74.8
+  }
+ ],
  "residues": [
   {
    "seq": 1,

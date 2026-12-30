@@ -57,6 +57,7 @@
           <button data-value="hydro" title="Kyte-Doolittle hydrophobicity">Hydrophobicity</button>
           <button data-value="charge">Charge</button>
           <button data-value="type">Residue type</button>
+          <button data-value="domain" title="Folded domains in the loops and ends, also in 3D">Domain</button>
           <button data-value="compare" class="compare-only">Compare</button>
         </div>
         <div class="group motif-group" id="motif-group">
@@ -86,14 +87,14 @@
           placeholder="Click residues, or type 113, 3x50, 6x48-6x52, ECL2">
         <input id="highlight-color" type="color" value="#e6375a" title="Highlight colour">
         <button type="submit" title="Highlight what is typed here or, if the box is empty, the residues you clicked">Add</button>
-        <button type="button" id="highlight-clear" title="Clear the highlights, the clicked residues and the motifs">Clear all</button>
+        <button type="button" id="highlight-clear" title="Clear the highlights, the clicked residues, the motifs and the domains highlighted in 3D">Clear all</button>
         <span id="highlight-status" class="highlight-status" role="status"></span>
         <div id="highlight-chips" class="chips"></div>
       </form>
       <div class="plots" id="plots">
       </div>
       <div id="legend" class="legend"></div>
-      <p class="hint">Hover a residue for details. Click it to select it and show it in 3D, Shift-click or Cmd-click to select several, and press Add to highlight them. Click a marked residue again to clear it. In 3D, side chains of selected and highlighted residues are coloured by atom (a glycine is a ball): oxygen red, nitrogen blue, sulphur yellow. Click a box such as ECL2 to open that loop, and its – to close it. Long ones open as an outline: click a piece to see its residues.</p>
+      <p class="hint">Hover a residue for details. Click it to select it and show it in 3D, Shift-click or Cmd-click to select several, and press Add to highlight them. Click a marked residue again to clear it. In 3D, side chains of selected and highlighted residues are coloured by atom (a glycine is a ball): oxygen red, nitrogen blue, sulphur yellow. Click a box such as ECL2 to open that loop, and its – to close it. Long ones open as an outline: click a piece to see its residues. Folded domains are shaded blocks: click one to see its residues, or its name to highlight it in 3D.</p>
       <p class="hint" id="template-note"></p>
     </section>
 
@@ -111,6 +112,7 @@
   <footer class="credits">
     Residue numbering and segments from <a href="https://gpcrdb.org" target="_blank" rel="noopener">GPCRdb</a>.
     Predicted structures from <a href="https://alphafold.ebi.ac.uk" target="_blank" rel="noopener">AlphaFold DB</a> (CC BY 4.0).
+    Folded domains from <a href="https://www.uniprot.org" target="_blank" rel="noopener">UniProt</a> (CC BY 4.0), <a href="https://ted.cathdb.info" target="_blank" rel="noopener">TED</a> and AlphaFold's predicted aligned error.
     Structures you upload stay in your browser.
     3D viewer: <a href="https://molstar.org" target="_blank" rel="noopener">Mol*</a>.
   </footer>

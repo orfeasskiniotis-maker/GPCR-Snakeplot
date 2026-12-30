@@ -32,8 +32,10 @@ const PAD = 24;  // margin around the drawing
 // frame for every receptor keeps the helices at the same place on screen when
 // switching tabs, which shows that the template slots really are shared.
 export function createSnakePlot(svgEl, receptor, template, {
-  onHover, onClick, onPart, onElement, frame = null, color = 'segment', label = 'aa', partners = [], overlay = false, motifs = [],
+  onHover, onClick, onPart, onElement, onDomain, onDomainName, onDomainHover, frame = null, color = 'segment', label = 'aa', partners = [], overlay = false, motifs = [],
   custom = [], colors = [],   // colors: overlay only, the receptor's and then each partner's
+  lit = new Set(),            // ids of the domains highlighted in 3D
+  // onDomain(elements): a domain's block was clicked. onDomainName(domain): its name. onDomainHover(domain, event), with null when it ends.
   opened = { parts: new Set(), elements: new Set() },   // see layoutPlot. onPart(name) and onElement(id): one was clicked
 }) {
   const all = overlay ? [receptor, ...partners] : [receptor];
@@ -52,7 +54,7 @@ export function createSnakePlot(svgEl, receptor, template, {
   // custom: the user's highlight groups, [{color, seqs: Map(key -> Set of seq)}].
   // A later group wins over an earlier one.
   // selected: one list of residue numbers per selected residue, see select() below.
-  const state = { color, label, motifs, custom, selected: [], opened, frame };
+  const state = { color, label, motifs, custom, selected: [], opened, frame, lit };
   const half = template.membrane_half_px;
   // Each partner's amino acid that belongs with residue r, for the compare colouring: by
   // generic number, or by residue number if the partner is the same GPCR.
@@ -218,10 +220,12 @@ export function createSnakePlot(svgEl, receptor, template, {
   // Their lines and shapes, drawn under the beads.
   function drawParts(parts, line) {
     const layer = svg.append('g');
+    const domains = parts.filter(p => p.open).flatMap(p => p.blocks.flatMap(b => b.domains));
+    drawDomains(layer, domains);
     parts.forEach(part => {
       if (!part.open) { layer.append('path').attr('class', 'chain').attr('d', part.joins.join('')); return; }
       part.blocks.forEach(b => layer.append('path').attr('class', 'chain loop-chain')
-        .style('stroke', overlay ? groupColors[b.k] : null).attr('d', b.joins.join('') + b.lines.map(points => line(points)).join('')));
+        .style('stroke', overlay ? groupColors[b.k] : null).attr('d', b.joins.join('') + [...b.lines, ...b.links].map(points => line(points)).join('')));
     });
     const shapes = parts.filter(p => p.open).flatMap(p => p.blocks.flatMap(b => b.shapes));
     const g = layer.selectAll('g.shape').data(shapes.filter(d => d.type !== 'C' || !d.open)).join('g')
@@ -243,15 +247,47 @@ export function createSnakePlot(svgEl, receptor, template, {
       .attr('transform', d => `translate(${d.px},${(d.y0 + d.y1) / 2}) scale(${d.s})`);
     symbols.append('rect').attr('class', 'hit').attr('x', d => d.px - d.half).attr('y', top).attr('width', d => 2 * d.half).attr('height', size)
       .attr('rx', 3).each(function (d) { mark(d3.select(this), d.element.residues, d.k); });
-    button(symbols, d => `element ${d.element.id}`, d => `${NAMES[d.type]}, ${span(d.element.residues)}. Click to show the residues`, d => onElement(d.element.id));
+    // In a domain they open all of it.
+    const loose = symbols.filter(d => !d.domain), blockOf = d => domains.find(b => b.elements.includes(d.element));
+    button(loose, d => `element ${d.element.id}`, d => `${NAMES[d.type]}, ${span(d.element.residues)}. Click to show the residues`,
+      d => onElement(...(d.element.all || [d.element]).map(e => e.id)));
+    symbols.filter(d => d.domain).on('click', (event, d) => { onDomainHover(null); onDomain(blockOf(d).elements, true); })
+      .on('mouseenter mousemove', (event, d) => onDomainHover(d.domain, event)).on('mouseleave', () => onDomainHover(null));
 
     // And a small "–" next to one that is open.
     const seen = new Set();
-    const back = layer.selectAll('g.fold-back').data(shapes.filter(d => d.long && d.open && !seen.has(d.element) && seen.add(d.element))).join('g')
+    const back = layer.selectAll(null).data(shapes.filter(d => d.long && d.open && !d.domain && !seen.has(d.element) && seen.add(d.element))).join('g')
       .attr('class', 'fold-back').attr('transform', d => `translate(${d.px - d.half - 1},${(d.y0 + d.y1) / 2}) scale(${Math.max(d.s, 0.7)})`);
     back.append('circle').attr('r', 6);
     back.append('path').attr('d', 'M-3,0H3');
     button(back, d => `element ${d.element.id}`, d => `Hide the residues of this ${NAMES[d.type].toLowerCase()}, ${span(d.element.residues)}`, d => onElement(d.element.id));
+  }
+
+  // Folded domains: a pale block under the shapes, with a strip for the name on the side away from the membrane.
+  function drawDomains(layer, domains) {
+    const top = d => Math.min(d.y0, d.y1), strip = d => (d.side < 0 ? top(d) : Math.max(d.y0, d.y1) - d.strip);
+    const g = layer.selectAll('g.domain').data(domains).join('g')
+      .attr('class', d => `domain${state.lit.has(d.domain.id) ? ' lit' : ''}`).style('--domain', d => d.domain.color);
+    [13, 30, 45, 50].forEach(p => g.style(`--domain-${p}`, d => d3.interpolateRgb('#ffffff', d.domain.color)(p / 100)));
+    const hover = sel => sel.on('mouseenter mousemove', (event, d) => onDomainHover(d.domain, event)).on('mouseleave', () => onDomainHover(null));
+    const body = g.append('rect').attr('class', 'domain-block').attr('rx', d => 8 * d.s)
+      .attr('x', d => d.x - d.half).attr('y', top).attr('width', d => 2 * d.half).attr('height', d => Math.abs(d.y1 - d.y0));
+    const toggles = body.filter(d => d.long && !d.open).classed('closed', true);
+    button(toggles, d => `domain ${d.domain.id} ${d.piece}`, d => `${d.domain.name}, ${span(allResidues(d))}. Click to show the residues`, d => onDomain(d.elements, true));
+    hover(body);
+    body.select('title').remove();   // the page's own tooltip says it
+    const name = g.append('g').attr('class', 'domain-name').attr('transform', d => `translate(${d.x - d.half},${strip(d)})`);
+    name.append('rect').attr('rx', 7).attr('width', d => 2 * d.half).attr('height', d => d.strip);
+    name.append('text').style('font-size', d => `${0.61 * d.strip}px`).attr('x', d => d.half).attr('y', d => d.strip / 2).text(d => d.label);
+    button(name, d => `domain name ${d.domain.id} ${d.piece}`, d => `${d.domain.name}: ${state.lit.has(d.domain.id) ? 'remove the highlight' : 'highlight'} in 3D`, d => onDomainName(d.domain));
+    hover(name);
+    name.select('title').remove();
+    name.attr('aria-pressed', d => String(state.lit.has(d.domain.id)));
+    const fold = g.filter(d => d.long && d.open).append('g').attr('class', 'fold-back')
+      .attr('transform', d => `translate(${d.x + d.half - 10 * d.s},${strip(d) + d.strip / 2}) scale(${d.s})`);
+    fold.append('circle').attr('r', 6);
+    fold.append('path').attr('d', 'M-3,0H3');
+    button(fold, d => `domain ${d.domain.id} ${d.piece}`, d => `Hide the residues of ${d.domain.label}`, d => onDomain(d.elements, false));
   }
 
   // The boxes with the names, on top of everything. A closed one opens its part; an open one, with a "–", closes it.
@@ -365,7 +401,7 @@ export function createSnakePlot(svgEl, receptor, template, {
 
   render();
   return {
-    // key: color, label, motifs, custom, opened or frame
+    // key: lit, color, label, motifs, custom, opened or frame
     set(key, value) { state[key] = value; render(); },
     // list: the selected residues. Each is a list of residue numbers: the one in the receptor
     // and, in an overlay, the one in each partner.
@@ -376,6 +412,7 @@ export function createSnakePlot(svgEl, receptor, template, {
 }
 
 const NAMES = { H: 'Helix', E: 'Strand', C: 'Flexible part' };
+const allResidues = d => d.elements.flatMap(e => e.residues).sort((a, b) => a.seq - b.seq);
 const span = residues => `residues ${residues[0].seq}–${residues[residues.length - 1].seq}`;
 
 // The box (in template px) that these points of a layout need, grown to cover `frame` if given.

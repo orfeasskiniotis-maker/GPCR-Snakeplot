@@ -106,6 +106,107 @@
    676
   ]
  ],
+ "domains": [
+  {
+   "label": "EGF-like 1",
+   "name": "EGF-like domain 1",
+   "segments": [
+    [
+     25,
+     66
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 71.5
+  },
+  {
+   "label": "EGF-like 2",
+   "name": "EGF-like domain 2",
+   "segments": [
+    [
+     67,
+     118
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 83.5
+  },
+  {
+   "label": "EGF-like 3",
+   "name": "EGF-like domain 3",
+   "segments": [
+    [
+     119,
+     162
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 84.3
+  },
+  {
+   "label": "EGF-like 4",
+   "name": "EGF-like domain 4",
+   "segments": [
+    [
+     163,
+     211
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 78.0
+  },
+  {
+   "label": "EGF-like 5",
+   "name": "EGF-like domain 5",
+   "segments": [
+    [
+     212,
+     260
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 81.7
+  },
+  {
+   "label": "GAIN-A",
+   "name": "GAIN domain, subdomain A",
+   "segments": [
+    [
+     266,
+     353
+    ]
+   ],
+   "sources": [
+    "TED",
+    "AlphaFold PAE"
+   ],
+   "plddt": 86.4
+  },
+  {
+   "label": "GAIN-B",
+   "name": "GAIN domain, subdomain B (with the cleavage site, GPS)",
+   "segments": [
+    [
+     354,
+     529
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 78.8
+  }
+ ],
  "residues": [
   {
    "seq": 1,

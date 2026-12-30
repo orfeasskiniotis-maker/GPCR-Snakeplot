@@ -66,6 +66,38 @@
    563
   ]
  ],
+ "domains": [
+  {
+   "label": "LDLa",
+   "name": "LDL receptor class A domain",
+   "segments": [
+    [
+     26,
+     63
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 79.1
+  },
+  {
+   "label": "LRR",
+   "name": "Leucine-rich repeat domain",
+   "segments": [
+    [
+     91,
+     396
+    ]
+   ],
+   "sources": [
+    "UniProt",
+    "TED",
+    "AlphaFold PAE"
+   ],
+   "plddt": 92.6
+  }
+ ],
  "residues": [
   {
    "seq": 1,

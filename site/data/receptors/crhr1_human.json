@@ -50,6 +50,22 @@
    258
   ]
  ],
+ "domains": [
+  {
+   "label": "HBD",
+   "name": "Hormone-binding domain",
+   "segments": [
+    [
+     41,
+     102
+    ]
+   ],
+   "sources": [
+    "AlphaFold PAE"
+   ],
+   "plddt": 81.8
+  }
+ ],
  "residues": [
   {
    "seq": 1,

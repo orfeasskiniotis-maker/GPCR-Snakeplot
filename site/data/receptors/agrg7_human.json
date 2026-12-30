@@ -62,6 +62,51 @@
    609
   ]
  ],
+ "domains": [
+  {
+   "label": "HormR",
+   "name": "Hormone receptor motif domain",
+   "segments": [
+    [
+     60,
+     135
+    ]
+   ],
+   "sources": [
+    "TED"
+   ],
+   "plddt": 91.3
+  },
+  {
+   "label": "GAIN-A",
+   "name": "GAIN domain, subdomain A",
+   "segments": [
+    [
+     144,
+     274
+    ]
+   ],
+   "sources": [
+    "TED",
+    "AlphaFold PAE"
+   ],
+   "plddt": 90.1
+  },
+  {
+   "label": "GAIN-B",
+   "name": "GAIN domain, subdomain B (with the cleavage site, GPS)",
+   "segments": [
+    [
+     275,
+     427
+    ]
+   ],
+   "sources": [
+    "UniProt"
+   ],
+   "plddt": 85.5
+  }
+ ],
  "residues": [
   {
    "seq": 1,
