@@ -317,7 +317,7 @@ function renderHeader() {
     link(`https://www.uniprot.org/uniprotkb/${rec.accession}`, `UniProt ${rec.accession}`),
     link(`https://alphafold.ebi.ac.uk/entry/${rec.accession}`, `AlphaFold ${(rec.base || rec).model.id}`)].join(' · ');
   // The page title goes into the browser history, so it never names an uploaded file.
-  document.title = `${[...new Set(recs.map(compareMode() ? gene : rec => rec.name))].join(', ')} · GPCR Snake Plot`;
+  document.title = `${[...new Set(recs.map(compareMode() ? gene : rec => rec.name))].join(', ')} · GPCR3D`;
   structureMenu.show(recs.map(rec => rec.key));
   if (compareMode()) {
     el('receptor-name').textContent = recs.map(short).join(', ');
@@ -880,7 +880,7 @@ function showIndex() {
   routeRequest++;   // drop a receptor that is still loading
   tabs.show([]);
   document.documentElement.dataset.view = 'index';
-  document.title = 'GPCR Snake Plot';
+  document.title = 'GPCR3D';
   tip.hidden = true;
   scrollTo(0, 0);
   document.getElementById('search').focus();
