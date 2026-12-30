@@ -6,6 +6,7 @@
  "class": "Class B2 (Adhesion)",
  "class_template": "B2",
  "family": "ADGRD",
+ "note": "in the AlphaFold model TM6 does not lie as in ADGRL3, so compare its numbers with care.",
  "model": {
   "file": "data/models/AF-Q6QNK2-F1.cif",
   "id": "AF-Q6QNK2-F1",

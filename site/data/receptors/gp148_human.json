@@ -6,6 +6,7 @@
  "class": "Class A (Rhodopsin)",
  "class_template": "A",
  "family": "Orphan receptors",
+ "note": "the numbers of TM5 may be 20 residues off, which is not corrected here. In the AlphaFold model C231, not P211, sits where 5x50 is in ADRB2. The numbers of TM7 may be 8 residues off, which is not corrected here. In the AlphaFold model T317, not M309, sits where 7x50 is in ADRB2.",
  "model": {
   "file": "data/models/AF-Q8TDV2-F1.cif",
   "id": "AF-Q8TDV2-F1",

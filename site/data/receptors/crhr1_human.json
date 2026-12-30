@@ -6,6 +6,7 @@
  "class": "Class B1 (Secretin)",
  "class_template": "B1",
  "family": "Corticotropin-releasing factor receptors",
+ "note": "in the AlphaFold model TM6 does not lie as in GLP1R, so compare its numbers with care.",
  "model": {
   "file": "data/models/AF-P34998-2-F1.cif",
   "id": "AF-P34998-2-F1",

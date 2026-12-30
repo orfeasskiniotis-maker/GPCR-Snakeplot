@@ -6,6 +6,7 @@
  "class": "Class B2 (Adhesion)",
  "class_template": "B2",
  "family": "ADGRG",
+ "note": "in the AlphaFold model TM6 lies about 4 residues away from its place in ADGRL3, though its 6x50 (G) is the usual one. Its shape may differ.",
  "model": {
   "file": "data/models/AF-Q9Y653-F1.cif",
   "id": "AF-Q9Y653-F1",

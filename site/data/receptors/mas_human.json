@@ -6,6 +6,7 @@
  "class": "Class A (Rhodopsin)",
  "class_template": "A",
  "family": "Orphan receptors",
+ "note": "in the AlphaFold model TM5 lies about 2 residues away from its place in ADRB2, though its 5x50 (P) is the usual one. Its shape may differ.",
  "model": {
   "file": "data/models/AF-P04201-F1.cif",
   "id": "AF-P04201-F1",

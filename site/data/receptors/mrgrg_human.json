@@ -6,6 +6,7 @@
  "class": "Class A (Rhodopsin)",
  "class_template": "A",
  "family": "Orphan receptors",
+ "note": "the numbers of TM5 may be 2 residues off, which is not corrected here. In the AlphaFold model L170, not R172, sits where 5x50 is in ADRB2.",
  "model": {
   "file": "data/models/AF-Q86SM5-F1.cif",
   "id": "AF-Q86SM5-F1",
