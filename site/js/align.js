@@ -1,6 +1,6 @@
 // Match an uploaded structure to a GPCR and place it in the site's 3D frame.
 //
-//   rankReceptors   which of the 387 GPCRs does this chain look like?
+//   rankReceptors   which of the 793 GPCRs does this chain look like?
 //   alignChain      which residue of that GPCR is each residue of the chain?
 //   fitOnto         the rotation and shift that puts it on the AlphaFold model
 //

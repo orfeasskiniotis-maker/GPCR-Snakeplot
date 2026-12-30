@@ -1,7 +1,7 @@
 """Collect every receptor's sequence into one small file.
 
 The upload feature compares the sequence of a user's structure with all
-receptors in the browser. Reading 387 receptor files for that would be 23 MB.
+receptors in the browser. Reading 793 receptor files for that would be 40 MB.
 
 Writes:
   site/data/sequences.json   {"adrb2_human": "MGQPGNG...", ...}

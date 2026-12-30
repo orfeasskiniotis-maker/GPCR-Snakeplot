@@ -29,6 +29,8 @@ REFERENCE = {
     "B2": "agrl3_human",   # latrophilin 3 (ADGRL3)
     "C": "grm5_human",     # mGlu5
     "F": "smo_human",      # Smoothened
+    "O1": "o51e2_human",   # OR51E2, the first olfactory receptor with a structure
+    "O2": "or1a1_human",   # OR1A1, a well-studied one with a confident model
     "T2": "t2r46_human",   # TAS2R46
 }
 
@@ -93,7 +95,8 @@ def build(entry_name):
     ss, disulfides = secondary(aligned, len(out_residues))
     data = {
         "entry_name": entry_name,
-        "name": plain(protein["name"]),
+        # GPCRdb has only the gene name for olfactory receptors, UniProt says "Olfactory receptor 1A1".
+        "name": af["uniprotDescription"] if gpcr_class in ("O1", "O2") else plain(protein["name"]),
         "gene": (protein.get("genes") or [""])[0],
         "accession": protein["accession"],
         "class": protein["receptor_class"],

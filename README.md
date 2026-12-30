@@ -1,14 +1,18 @@
 # GPCR3D (prototype)
 
-387 human non-olfactory GPCRs: Class A 286 (NPY6R, a pseudogene without a
-TM7, is skipped), B1 15, B2 28, C 22, F 11, T2 25. Five adhesion receptors
+793 human GPCRs: Class A 286 (NPY6R, a pseudogene without a
+TM7, is skipped), B1 15, B2 28, C 22, F 11, O1 57 and O2 349
+(the olfactory or smell receptors), T2 25. OR10J3 is skipped too, because its
+sequence has no TM7. Five adhesion receptors
 (CELSR1-3, ADGRG4, ADGRV1) have no full-length AlphaFold DB model and are
 missing. Each class has its own template keyed by GPCRdb generic numbers.
 For A, B1, C and F the helix heights and phases are averaged over
 inactive-state experimental structures placed in the membrane by OPM (one per
 receptor: A 64, B1 5, C 8, F 4). B2 and T2 have no usable inactive
 structures, so their templates are measured on one AlphaFold model (ADGRL3,
-TAS2R46) and the page says so under the plot. Every class has motif presets; the exceptions found on
+TAS2R46) and the page says so under the plot. O1 and O2 are measured on the
+models of OR51E2 and OR1A1 in the same way, but the height of their membrane
+comes from the only olfactory structure in OPM (8F76, OR51E2). Every class has motif presets; the exceptions found on
 individual receptors are listed in site/js/motifs.js. The site opens on
 ADRB2. Tabs along the top hold the open receptors: click one to view
 it, × to close it. **+ Add GPCR** is a pull-down with a search box that opens
@@ -218,7 +222,7 @@ every push to `main` (no build step). One-time setup: Settings > Pages >
 Source: **GitHub Actions**. All paths in the site are relative, so it works
 under the `/GPCR-Snakeplot/` sub-path.
 
-The AlphaFold models in `site/data/models/` (~150 MB, 387 files, largest
+The AlphaFold models in `site/data/models/` (~270 MB, 793 files, largest
 1.3 MB) are committed rather than fetched from AlphaFold DB at runtime: the
 pipeline superposes every model onto its class reference, so the files differ
 from the AlphaFold DB originals, and serving them from the same site avoids a

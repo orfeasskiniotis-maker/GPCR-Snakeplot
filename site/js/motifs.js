@@ -31,6 +31,11 @@
 //            in 17 (TAS2R3/4/38 L, R30/R40 R, R7 Y, R19 C, R41 F). LxxSL
 //            L5x61-S5x64-L5x65 in 24 (TAS2R14 M). HSxxL H7x49-S7x50-L7x53 in
 //            15; seven have P7x50 (TAS2R30/31/41/43/45/46/60).
+//
+// Classes O1 and O2 (olfactory, added 2026-12-30): the well-known conserved stretches of TM2, TM3, TM6 and TM7.
+// The usual amino acids were counted in all 57 and 350 human sequences of GPCRdb; one that at least 14% have
+// also counts as usual. R6x59 (75% of O1) holds the acid group of propionate in OR51E2 (Billesbolle et al.
+// 2023, Nature 615:742). Y6x55 is in 96% of O2 and in no more than 9% of O1.
 
 // usual: the amino acids that make up the motif, position by position ('ED' = either, '' = any). A residue
 // that is another one gets a dashed ring. In class B2, HETX is only held to its H and E.
@@ -57,6 +62,20 @@ export const MOTIFS = [
   // Class F (frizzled)
   { id: 'switch', name: 'R6x32–W7x55 switch', cls: 'F', color: '#d62f6c', generic: ['6x32', '7x55'], usual: ['R', 'W'] },
   { id: 'ktxxxw', name: 'KTxxxW', cls: 'F', color: '#2266cc', generic: ['8x49', '8x50', '8x54'], usual: ['K', 'T', 'W'] },
+  // Class O1 (olfactory families 51, 52 and 56)
+  { id: 'pmy', name: 'PMY (TM2)', cls: 'O1', color: '#2266cc', generic: ['2x38', '2x39', '2x40'], usual: ['P', 'M', 'YF'] },
+  { id: 'maydry', name: 'MAxDRYxAIC (TM3)', cls: 'O1', color: '#d62f6c', generic: ['3x46', '3x47', '3x48', '3x49', '3x50', '3x51', '3x52', '3x53', '3x54', '3x55'],
+    usual: ['M', 'AS', '', 'D', 'R', 'YF', '', 'A', 'I', 'C'] },
+  { id: 'kaftc', name: 'KAxxTCxSH (TM6)', cls: 'O1', color: '#0e8f7e', generic: ['6x32', '6x33', '6x36', '6x37', '6x39', '6x40'], usual: ['K', 'A', 'T', 'C', 'SA', 'H'] },
+  { id: 'acid', name: 'R6x59 acid contact', cls: 'O1', color: '#7b3fc4', generic: ['6x59'], usual: ['R'] },
+  { id: 'npxxy', name: 'PxxNPxxY (TM7)', cls: 'O1', color: '#8a6d00', generic: ['7x46', '7x49', '7x50', '7x53'], usual: ['P', 'N', 'P', 'Y'] },
+  // Class O2 (the other olfactory families)
+  { id: 'pmy', name: 'PMY (TM2)', cls: 'O2', color: '#2266cc', generic: ['2x38', '2x39', '2x40'], usual: ['P', 'M', 'Y'] },
+  { id: 'maydry', name: 'MAYDRYVAIC (TM3)', cls: 'O2', color: '#d62f6c', generic: ['3x46', '3x47', '3x48', '3x49', '3x50', '3x51', '3x52', '3x53', '3x54', '3x55'],
+    usual: ['M', 'AS', 'YF', 'D', 'R', 'Y', 'V', 'A', 'I', 'C'] },
+  { id: 'kaftc', name: 'KAFxTCxSH (TM6)', cls: 'O2', color: '#0e8f7e', generic: ['6x32', '6x33', '6x34', '6x36', '6x37', '6x39', '6x40'], usual: ['K', 'A', 'FL', 'T', 'C', 'SA', 'H'] },
+  { id: 'y655', name: 'Y6x55', cls: 'O2', color: '#7b3fc4', generic: ['6x55'], usual: ['Y'] },
+  { id: 'npxxy', name: 'PMLNPxxY (TM7)', cls: 'O2', color: '#8a6d00', generic: ['7x46', '7x47', '7x48', '7x49', '7x50', '7x53'], usual: ['P', 'ML', 'L', 'N', 'P', 'Y'] },
   // Class T2 (taste 2)
   { id: 'lxxxr', name: 'LxxxR (TM2)', cls: 'T2', color: '#2266cc', generic: ['2x46', '2x50'], usual: ['L', 'R'] },
   { id: 'fyxxk', name: 'FYxxK (TM3)', cls: 'T2', color: '#d62f6c', generic: ['3x49', '3x50', '3x53'], usual: ['F', 'Y', 'K'] },

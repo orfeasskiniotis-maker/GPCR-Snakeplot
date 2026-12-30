@@ -5,11 +5,12 @@ Writes:
   site/data/index.json   [{entry, name, gene, accession, family, ligand_type, mean_plddt}, ...]
   pipeline/cache/failed_<class>.json   receptors that could not be built, and why
 
-Usage:  python batch_build.py A      (or B1, B2, C, F, T2)
+Usage:  python batch_build.py A      (or B1, B2, C, F, O1, O2, T2)
 Takes a while the first time (about 290 receptors, ~120 MB of AlphaFold models);
 everything is cached, so re-runs are quick.
 """
 import json
+import re
 import sys
 import time
 import traceback
@@ -21,9 +22,9 @@ import check_numbering
 import domains
 import names
 
-# GPCRdb family slug of each class. Olfactory (O1, O2), vomeronasal and
-# unclassified receptors are left out, as in the roadmap.
-CLASS_SLUG = {"A": "001", "B1": "002", "B2": "003", "C": "004", "F": "006", "T2": "009"}
+# GPCRdb family slug of each class, in the order of the list on the site. O1 and O2 are the smell
+# (olfactory) receptors. Vomeronasal and unclassified receptors are left out.
+CLASS_SLUG = {"A": "001", "B1": "002", "B2": "003", "C": "004", "F": "006", "O1": "007", "O2": "008", "T2": "009"}
 SPECIES = "Homo%20sapiens"
 
 
@@ -42,6 +43,14 @@ def ligand_types(slug):
         for p in receptors_in(child["slug"]):
             out[p["entry_name"]] = child["name"]
     return out
+
+
+def place(r):
+    """Sort key of an index row. The olfactory families have numbers, so 2 comes before 10 there."""
+    names = [r["ligand_type"], r["family"], r["gene"]]
+    if r["class"] in ("O1", "O2"):
+        names = [[int(s) if s.isdigit() else s for s in re.split(r"(\d+)", name)] for name in names]
+    return [list(CLASS_SLUG).index(r["class"])] + names
 
 
 def main(gpcr_class):
@@ -75,8 +84,7 @@ def main(gpcr_class):
     out = build_receptor.SITE_DATA / "index.json"
     if out.exists():
         index += [r for r in json.loads(out.read_text()) if r.get("class") != gpcr_class]
-    order = list(CLASS_SLUG)
-    index.sort(key=lambda r: (order.index(r["class"]), r["ligand_type"], r["family"], r["gene"]))
+    index.sort(key=place)
     out.write_text(json.dumps(index, indent=1, ensure_ascii=False))
     build_sequences.main()
     domains.main()
